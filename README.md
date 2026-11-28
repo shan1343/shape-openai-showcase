@@ -5,8 +5,8 @@ SHAPE의 부원은 자신의 GPT·Codex와 기존 동아리 자료를 사용한�
 | 작업 입구 | 우리가 알고 싶은 것 |
 | --- | --- |
 | [웹 PR](https://github.com/shan1343/shape-openai-showcase/pull/11) | 기존 SHAPE 웹에서 어떤 활동을 찾고 실제로 어디까지 진행할 수 있는가? |
-| [교육 PR](https://github.com/shan1343/shape-openai-showcase/pull/12) | LeRobot·SO-101을 배우는 다음 조가 앞 조의 교안·코드·데이터로 어디까지 실습을 이어갈 수 있는가? |
-| [G1 연구 PR](https://github.com/shan1343/shape-openai-showcase/pull/13) | 기존 G1 연구에서 어떤 결과를 다시 확인하고 다음 실험에 쓸 수 있는가? 실물로 보여줄 근거는 어디까지인가? |
+| [교육 PR](https://github.com/shan1343/shape-openai-showcase/pull/12) | 8조 교육 활동에서 자료 찾기·준비·질문·인계를 어떻게 개선할 수 있는가? 현재는 AX 아이디어 수집 단계다. |
+| [G1 연구 PR](https://github.com/shan1343/shape-openai-showcase/pull/13) | SuperMimic을 참고해 G1 연구를 어떻게 소개할까? 현재는 출처와 발표 구상만 정리한다. |
 | [통합 PR](https://github.com/shan1343/shape-openai-showcase/pull/10) | 어떤 결과를 연결해야 13일 심사자와 22일 청중이 SHAPE의 변화와 GPT·Codex의 기여를 이해하는가? |
 
 ### 누구나 작업을 이어가는 방법
@@ -20,4 +20,4 @@ SHAPE의 부원은 자신의 GPT·Codex와 기존 동아리 자료를 사용한�
 
 에이전트에 줄 첫 요청 · “이 README와 해당 PR의 상단 요약·최신 댓글을 읽어. 안 끝난 일 중 다른 사람과 겹치지 않고 이번 세션에 확인할 수 있는 하나를 진행해. 변경한 것, 직접 확인한 근거, 다음 사람이 이어 할 행동을 PR 댓글용으로 정리해.”
 
-지금의 우선순위는 공통과 웹이다. 배경·원본·확인 범위는 [공통 문서](01-common.md), 제출과 발표의 판단 기준은 [통합 문서](04-integration.md)에 있다.
+현재 진행 대상은 웹과 통합이다. 교육·G1의 기존 기술 문서는 배경 자료이며 이번 회차의 범위는 각 PR 본문을 따른다. 배경·원본·확인 범위는 [공통 문서](01-common.md), 제출과 발표의 판단 기준은 [통합 문서](04-integration.md)에 있다.
