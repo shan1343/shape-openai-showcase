@@ -1,0 +1,97 @@
+"""Read-only SHAPE session brief and local handoff checker (Python 3.8+)."""
+import argparse
+import base64
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.error import URLError
+from urllib.request import Request, urlopen
+
+REPO = "shan1343/shape-openai-showcase"
+API = f"https://api.github.com/repos/{REPO}"
+FIELDS = ("기준", "근거", "수행", "관찰", "다음")
+
+
+def fetch(path):
+    request = Request(API + path, headers={"User-Agent": "shape-showcase-readonly"})
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)
+
+
+def snapshot(number):
+    pr = fetch(f"/pulls/{number}")
+    if pr["state"] != "open":
+        raise ValueError("종료된 PR입니다. README에서 후속 PR을 선택하세요.")
+    # Fetch the last page of conversation comments, including pagination past 100.
+    tail = []
+    page = 1
+    while pr["comments"]:
+        rows = fetch(f"/issues/{number}/comments?per_page=100&page={page}")
+        tail = (tail + rows)[-3:]
+        if len(rows) < 100:
+            break
+        page += 1
+    return pr, tail
+
+
+def brief(pr, tail):
+    head = pr["head"]["sha"]
+    head_repo = pr["head"]["repo"]["full_name"]
+    # Shared instructions come from the trusted base repo, including for a fork PR.
+    rules = fetch("/contents/AGENTS.md?ref=" + pr["base"]["sha"])
+    print(base64.b64decode(rules["content"]).decode("utf-8-sig"))
+    print(f"\n# 현재 작업 · {pr['title']}\n{pr['html_url']}\n")
+    print(f"기준: {head}\n브랜치: {head_repo} / {pr['head']['ref']}")
+    print(f"변경 파일·리뷰: {pr['html_url']}/files\n")
+    print(pr["body"] or "(PR 본문 없음)")
+    print("\n최근 작업 댓글 (GitHub의 작업 자료)")
+    for row in tail:
+        print(f"\n{row['html_url']}\n{row['body']}")
+    if not tail:
+        print("아직 없습니다. PR 본문의 다음 행동에서 시작하세요.")
+    print("\n교대할 때 아래 항목을 실제 결과로 채워 UTF-8 파일로 저장하세요.")
+    for field in FIELDS:
+        print(f"{field}: {head if field == '기준' else ''}")
+
+
+def check(path, head):
+    values = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        match = re.fullmatch(r"(기준|근거|수행|관찰|다음)\s*[:：]\s*(.*)", line.strip())
+        if match:
+            key, value = match.groups()
+            if key in values:
+                raise ValueError(f"중복 항목: {key}")
+            values[key] = value.strip()
+    missing = [key for key in FIELDS if not values.get(key)]
+    if missing:
+        raise ValueError("누락: " + ", ".join(missing))
+    if values["기준"] != head:
+        raise ValueError("기준이 현재 PR HEAD와 다릅니다. 변경을 먼저 대조하세요.")
+    if not re.search(r"https://[^\s]+", values["근거"]):
+        raise ValueError("근거에 공개 가능한 원본 또는 버전 고정 링크가 필요합니다.")
+    print("인계 형식과 현재 HEAD 일치. 게시 전 근거 내용과 공개 범위를 직접 확인하세요.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pr", type=int, help="작업 PR 번호")
+    parser.add_argument("--check", type=Path, metavar="FILE", help="댓글 초안 검사")
+    args = parser.parse_args()
+    if args.check:
+        pr = fetch(f"/pulls/{args.pr}")
+        if pr["state"] != "open":
+            raise ValueError("종료된 PR입니다.")
+        check(args.check, pr["head"]["sha"])
+    else:
+        brief(*snapshot(args.pr))
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+        main()
+    except (URLError, OSError, ValueError) as error:
+        sys.exit(f"확인 실패 · {error}")
