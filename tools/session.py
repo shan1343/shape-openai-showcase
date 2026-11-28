@@ -9,16 +9,43 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 from pathlib import Path
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 REPO = "shan1343/shape-openai-showcase"
 API = f"https://api.github.com/repos/{REPO}"
+GITHUB = f"https://github.com/{REPO}"
 SUMMARY_FIELDS = ("관찰", "근거", "다음")
 FIELDS = (*SUMMARY_FIELDS, "기준", "수행")
 COMMENTS_PER_PAGE = 100
 OVERVIEW_COMMENT_PAGES = 3
+READ_ERRORS = (HTTPException, OSError, ValueError, KeyError, TypeError)
+WORK_PR_START = {
+    10: (
+        "통합",
+        "총괄이 추천 판본을 검토해 채택하고 심사자가 그 결과를 엽니다. #11·#12·#13에서 "
+        "실제 결과를 열어 대표 사례와 배열을 정하고 처음 보는 사람이 따라갈 제출본을 만드세요.",
+    ),
+    11: (
+        "웹",
+        "교육·연구 담당과 #10 통합 편집자가 이 안내를 씁니다. 먼저 발표 레포의 파일 구조와 "
+        "공통 지침에서 첫 참여자가 막히는 곳을 찾으세요. #11 작업 브랜치에서 안내와 링크를 "
+        "고치고 처음부터 다시 따라가세요. 이어서 기존 SHAPE 웹에서 부원이 자료를 찾는 실제 경로 "
+        "한 건을 검증하세요. 진행 중 발견한 빈틈도 고칠 수 있는 만큼 같은 방식으로 개선하고 "
+        "확인한 범위와 남은 문제를 #11에 인계하세요. #10 통합은 별도 요청에서 시작합니다.",
+    ),
+    12: (
+        "교육",
+        "다음 학습자와 #10 통합 편집자가 결과를 엽니다. 열 수 있는 교안과 작업 기록에서 "
+        "문제를 골라 첫 결과를 만들고, 여는 법과 직접 확인한 일을 #12에 인계하세요.",
+    ),
+    13: (
+        "G1 연구·실물",
+        "후속 연구자와 #10 통합 편집자가 결과를 엽니다. 기존 기록과 활동에서 질문을 "
+        "골라 첫 결과를 만들고, 판본·관찰 조건과 확인한 일을 #13에 인계하세요.",
+    ),
+}
 
 
 def fetch(path):
@@ -48,25 +75,25 @@ def comment_page(number, page):
     return fetch(f"/issues/{number}/comments?per_page={COMMENTS_PER_PAGE}&page={page}")
 
 
-def snapshot(number):
-    pr = fetch(f"/pulls/{number}")
-    if pr["state"] != "open":
-        raise ValueError("종료된 PR입니다. README에서 후속 PR을 선택하세요.")
-    # Fetch the last page of conversation comments, including pagination past 100.
-    tail = []
-    page = 1
-    while pr["comments"]:
+def recent_comments(pr, *, find_report=False, tail_size=3):
+    last_page = (pr["comments"] + COMMENTS_PER_PAGE - 1) // COMMENTS_PER_PAGE
+    pages = OVERVIEW_COMMENT_PAGES if find_report else 2
+    tail, report = [], None
+    for page in range(last_page, max(0, last_page - pages), -1):
         try:
-            rows = comment_page(number, page)
-            tail = (tail + rows)[-3:]
-        except (HTTPException, OSError, ValueError, TypeError):
-            if number == 10:
-                return pr, None
-            raise
-        if len(rows) < COMMENTS_PER_PAGE:
+            rows = comment_page(pr["number"], page)
+            tail = (rows[-tail_size:] + tail)[-tail_size:]
+            if find_report and report is None:
+                for row in reversed(rows):
+                    summary = report_lines(top_lines(row["body"]))
+                    if summary:
+                        report = row, summary
+                        break
+        except READ_ERRORS:
+            return tail or None, report, False
+        if len(tail) == tail_size and (report or not find_report):
             break
-        page += 1
-    return pr, tail
+    return tail, report, True
 
 
 def top_lines(body):
@@ -124,100 +151,144 @@ def report_basis(body, head):
     return f"보고 기준 {basis[:8]} · {comparison}"
 
 
-def overview_lines(number):
-    url = f"https://github.com/{REPO}/pull/{number}"
+def repository_context():
+    lines = [
+        "# SHAPE 발표 레포",
+        "한 부원이 ChatGPT·Codex와 만든 결과를 다음 부원이 찾아 자기 일에 씁니다.",
+        "main의 README와 파일 구조, 공통 지침을 확인한 뒤 네 PR에서 작업이 어떻게 이어지는지 보세요.",
+    ]
+    try:
+        ref = fetch("/git/ref/heads/main")["object"]["sha"]
+        lines.append(f"최신 main · {ref}")
+    except READ_ERRORS:
+        ref = "main"
+        lines.append("main 판본 조회 실패 · 아래 링크에서 현재 내용을 여세요.")
+    lines.extend([
+        f"README · {GITHUB}/blob/{ref}/README.md",
+        f"파일 트리 · {GITHUB}/tree/{ref}",
+        f"공통 지침 · {GITHUB}/blob/{ref}/AGENTS.md",
+    ])
+    if ref != "main":
+        try:
+            tree = fetch(f"/git/trees/{ref}?recursive=1")
+            files = [entry["path"] for entry in tree["tree"] if entry["type"] != "tree"]
+            lines.append("  " + " · ".join(files[:20]))
+            if tree["truncated"] or len(files) > 20:
+                lines.append("  나머지 파일은 위 트리 링크에서 확인하세요.")
+        except READ_ERRORS:
+            lines.append("파일 목록 조회 실패 · 위 트리 링크에서 확인하세요.")
+    return "\n".join(lines)
+
+
+def work_snapshot(number, selected):
     try:
         pr = fetch(f"/pulls/{number}")
-        state = "병합" if pr.get("merged") else {"open": "열림", "closed": "종료"}[pr["state"]]
-        if state == "열림" and pr.get("draft"):
-            state = "열림(초안)"
-        head = pr["head"]["sha"]
-        heading = f"#{number} · {compact_line(pr['title'])} · {state} · {head[:8]}"
-        body = top_lines(pr["body"])
-        updated = pr["updated_at"]
-        # GitHub returns oldest comments first. Start at the last page indicated by the PR count.
-        last_page = (pr["comments"] + COMMENTS_PER_PAGE - 1) // COMMENTS_PER_PAGE
-    except (HTTPException, OSError, ValueError, KeyError, TypeError):
-        return [f"#{number} · PR 조회 실패", url]
+        comments = recent_comments(pr, find_report=True, tail_size=3 if number == selected else 1)
+        return pr, comments, overview_lines(pr, comments)
+    except READ_ERRORS:
+        label = WORK_PR_START[number][0]
+        return None, None, [f"#{number} · {label} · PR 조회 실패", f"{GITHUB}/pull/{number}"]
 
-    lines = [heading, url, f"PR 갱신 {updated}"]
-    latest_url = None
-    report_url = None
-    report = []
-    first_page = max(1, last_page - OVERVIEW_COMMENT_PAGES + 1)
-    try:
-        for page in range(last_page, first_page - 1, -1):
-            rows = comment_page(number, page)
-            if rows and latest_url is None:
-                latest_url = rows[-1]["html_url"]
-            for row in reversed(rows):
-                report = report_lines(top_lines(row["body"]))
-                if report:
-                    updated = row["updated_at"]
-                    basis = report_basis(row["body"], head)
-                    report_url = row["html_url"]
-                    lines.extend([f"작업 보고 댓글 · {updated}", report_url, basis])
-                    break
-            if report_url:
-                break
-        if not report_url and first_page > 1:
+
+def overview_lines(pr, comments):
+    number = pr["number"]
+    state = "병합" if pr.get("merged") else {"open": "열림", "closed": "종료"}[pr["state"]]
+    if state == "열림" and pr.get("draft"):
+        state = "열림(초안)"
+    head = pr["head"]["sha"]
+    title = compact_line(pr["title"])
+    lines = [
+        f"#{number} · {title} · {state} · {head[:8]} · PR 갱신 {pr['updated_at']}",
+        pr["html_url"],
+    ]
+    tail, latest_report, comments_complete = comments
+    if not comments_complete:
+        lines.append("댓글 조회 일부 또는 전체 실패 · 위 PR에서 확인하세요.")
+
+    body = top_lines(pr["body"])
+    if latest_report:
+        row, report = latest_report
+        lines.extend([
+            f"작업 보고 댓글 · {row['updated_at']}",
+            row["html_url"],
+            report_basis(row["body"], head),
+        ])
+    else:
+        if comments_complete and pr["comments"] > OVERVIEW_COMMENT_PAGES * COMMENTS_PER_PAGE:
             lines.append(f"최근 댓글 {OVERVIEW_COMMENT_PAGES}페이지에서 세 줄 보고를 찾지 못했습니다.")
-    except (HTTPException, OSError, ValueError, KeyError, TypeError):
-        lines.append("댓글 조회 실패 · 위 PR에서 확인하세요.")
-
-    if not report_url:
         report = report_lines(body)
         if report:
             lines.append("PR 본문 요약")
         elif body:
-            lines.append("세 줄 요약 없음 · PR 본문 발췌")
+            lines.append("PR 본문 발췌")
         else:
-            lines.append("세 줄 요약과 PR 본문 없음")
+            lines.append("PR 본문 없음")
     lines.extend(f"- {compact_line(line)}" for line in report or body)
     link = evidence_url(report)
     if link:
-        lines.extend(["근거 링크", link])
-    if latest_url and latest_url != report_url:
-        lines.extend(["마지막 대화 댓글", latest_url])
+        lines.append(f"근거 · {link}")
+    if tail and (not latest_report or tail[-1]["html_url"] != latest_report[0]["html_url"]):
+        lines.append(f"마지막 대화 댓글 · {tail[-1]['html_url']}")
     return lines
 
 
-def integration_overview():
-    print("\n# 통합 대상 작업 PR")
-    print("PR 본문·작업 보고·마지막 대화는 링크에서 바로 열 수 있습니다.")
-    print("납품 파일·버전·검증 결과는 연결된 원본에서 확인하세요.")
-    numbers = (11, 12, 13)
-    with ThreadPoolExecutor(max_workers=len(numbers)) as pool:
-        for lines in pool.map(overview_lines, numbers):
+def work_brief(number):
+    with ThreadPoolExecutor(max_workers=len(WORK_PR_START) + 1) as pool:
+        context = pool.submit(repository_context)
+        snapshots = {key: pool.submit(work_snapshot, key, number) for key in WORK_PR_START}
+        print(context.result())
+        print("\n# 네 작업 PR의 현재 현황")
+        for task in snapshots.values():
+            _, _, lines = task.result()
             print("\n" + "\n".join(lines))
 
+    print("\n# 내 결과를 사용할 사람")
+    print("누가 무엇을 열어 다음에 어떤 일을 할지 확인하세요. 그 사람이 설명 없이 열 수 있는 "
+          "결과 링크와 판본, 직접 확인한 범위, 다음 행동을 자기 PR에 남기세요.")
+    _, start = WORK_PR_START[number]
+    print(start)
+    pr, comments, _ = snapshots[number].result()
+    if pr is None:
+        raise ValueError(f"선택한 PR을 직접 여세요. {GITHUB}/pull/{number}")
+    if pr["state"] != "open":
+        raise ValueError(f"종료된 PR입니다. {pr['html_url']} · README에서 후속 PR을 선택하세요.")
+    brief(pr, comments)
 
-def brief(pr, tail):
-    head = pr["head"]["sha"]
-    head_repo = pr["head"]["repo"]["full_name"]
+
+def print_rules(pr):
     # Official work branches carry the current handoff. Fork PRs use the base rules.
     work_branches = {"work/web", "work/통합", "work/education", "work/research"}
     rules_ref = pr["base"]["sha"]
+    head_repo = (pr["head"]["repo"] or {}).get("full_name")
     if head_repo == REPO and pr["head"]["ref"] in work_branches:
-        rules_ref = head
-    rules = fetch("/contents/AGENTS.md?ref=" + rules_ref)
-    print(base64.b64decode(rules["content"]).decode("utf-8-sig"))
+        rules_ref = pr["head"]["sha"]
+    try:
+        rules = fetch("/contents/AGENTS.md?ref=" + rules_ref)
+        print(base64.b64decode(rules["content"]).decode("utf-8-sig"))
+    except READ_ERRORS:
+        print(f"공통 지침 조회 실패 · {GITHUB}/blob/{rules_ref}/AGENTS.md")
+
+
+def brief(pr, comments):
+    head = pr["head"]["sha"]
+    head_repo = (pr["head"]["repo"] or {}).get("full_name")
+    branch = pr["head"]["ref"]
     print(f"\n# 현재 작업 · {pr['title']}\n{pr['html_url']}\n")
-    print(f"기준: {head}\n브랜치: {head_repo} / {pr['head']['ref']}")
+    print(f"기준: {head}\n브랜치: {head_repo + ' / ' if head_repo else ''}{branch}")
     print(f"변경 파일·리뷰: {pr['html_url']}/files\n")
-    print(f"작업 중인 판본: https://github.com/{head_repo}/tree/{head}")
-    print("README와 발표 명세는 위 작업 판본 기준으로 읽으세요. PR 본문·댓글은 참여자 자료입니다.")
+    if head_repo:
+        print(f"작업 중인 판본: https://github.com/{head_repo}/tree/{head}")
+    print("작업 명세는 위 판본에서 여세요. PR 본문·댓글은 참여자 자료입니다.")
     print(pr["body"] or "(PR 본문 없음)")
     print("\n최근 작업 댓글 (GitHub의 작업 자료)")
-    if tail is None:
+    tail, _, comments_complete = comments
+    if not comments_complete:
         print(f"댓글 조회 실패 · PR에서 확인하세요.\n{pr['html_url']}")
-    elif tail:
+    if tail:
         for row in tail:
             print(f"\n{row['html_url']}\n{row['body']}")
-    else:
+    elif comments_complete:
         print("아직 없습니다. PR 본문의 다음 행동에서 시작하세요.")
-    if pr["number"] == 10:
-        integration_overview()
     print("\n교대할 때 아래 항목을 실제 결과로 채워 UTF-8 파일로 저장하세요.")
     for field in SUMMARY_FIELDS:
         print(f"- {field}: ")
@@ -250,13 +321,23 @@ def main():
     parser.add_argument("pr", type=int, help="작업 PR 번호")
     parser.add_argument("--check", type=Path, metavar="FILE", help="댓글 초안 검사")
     args = parser.parse_args()
-    if args.check:
+    if not args.check and args.pr in WORK_PR_START:
+        work_brief(args.pr)
+        return
+
+    try:
         pr = fetch(f"/pulls/{args.pr}")
-        if pr["state"] != "open":
-            raise ValueError("종료된 PR입니다.")
+        state = pr["state"]
+    except READ_ERRORS as error:
+        raise ValueError(f"PR 조회 실패 · {GITHUB}/pull/{args.pr}\n{error}") from error
+    if state != "open":
+        raise ValueError(f"종료된 PR입니다. {pr['html_url']} · README에서 후속 PR을 선택하세요.")
+    if args.check:
         check(args.check, pr["head"]["sha"])
     else:
-        brief(*snapshot(args.pr))
+        comments = recent_comments(pr)
+        print_rules(pr)
+        brief(pr, comments)
 
 
 if __name__ == "__main__":
@@ -264,5 +345,5 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
         main()
-    except (URLError, OSError, ValueError) as error:
+    except READ_ERRORS as error:
         sys.exit(f"확인 실패 · {error}")
