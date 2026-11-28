@@ -1,38 +1,44 @@
 # SHAPE · OpenAI 쇼케이스
 
-**자기 역할의 [시작 문장](#에이전트를-시작하는-네-문장)을 복사해 평소 쓰는 에이전트에 건넨다.** 네 사람이 공유할 [두 쪽짜리 팀 안내 PDF](docs/team-guide.pdf)에도 같은 문장이 있다. GitHub 초대를 수락하면 네 작업 브랜치 어디에서든 기여할 수 있다. 팀의 진행 상황과 인계는 PR에 기록한다.
+**총괄과 세 담당자 모두 [레포 전체와 네 PR](#네-사람이-처음-열-곳)에서 시작한다.** 팀원은 자기 역할의 [시작 문장](#에이전트를-시작하는-네-문장)을 평소 쓰는 에이전트에 건네면 된다. 네 사람이 공유할 [두 쪽짜리 팀 안내 PDF](docs/team-guide.pdf)에도 같은 문장이 있다. GitHub 초대를 수락하면 네 작업 브랜치 어디에서든 기여할 수 있다. 팀의 진행 상황과 인계는 PR에 기록한다.
 
 한 부원이 에이전트와 만든 교안이나 실험 기록을 다음 부원이 찾아 자기 일에 쓸 수 있을까? SHAPE가 이미 쓰는 웹은 그 자료를 찾는 입구다. 발표에서는 학생이 겪은 어려움, ChatGPT·Codex가 실제로 도운 일, 다음 학생에게 남은 결과를 보여준다.
 
 | 역할과 작업 입구 | 본인이 정할 일 | 에이전트와 완성해 넘길 것 |
 | --- | --- | --- |
-| [총괄 · #10](https://github.com/shan1343/shape-openai-showcase/pull/10) | 일과 목표를 맡기고 통합을 시작할 시점을 정한다. | 편집 책임자가 추천한 판본을 직접 열어 최종 채택, 공개 범위와 main 병합을 결정한다. 소유자 계정으로 병합하고, 팀 대표가 확정본을 접수해 #10에 기록한다. |
-| [웹 · #11](https://github.com/shan1343/shape-openai-showcase/pull/11) | 기존 SHAPE 웹에서 활동 입구 하나를 고른다. | 원본을 직접 열어 부원이 따라갈 경로, 보이는 결과, 필요한 권한과 다음 행동을 #11에 남긴다. Slack·캘린더는 화면 안내와 실제 전달을 구별한다. |
+| [총괄 · #10](https://github.com/shan1343/shape-openai-showcase/pull/10) | 네 PR의 판본·빈틈을 보고 목표를 배정하고 통합을 시작할 시점을 정한다. | 편집 책임자가 추천한 판본을 직접 열어 최종 채택, 공개 범위와 main 병합을 결정한다. 소유자 계정으로 병합하고, 팀 대표가 확정본을 접수해 #10에 기록한다. |
+| [웹 · #11](https://github.com/shan1343/shape-openai-showcase/pull/11) | 레포와 SHAPE 웹의 전체 구조를 살펴 자료를 찾거나 넘길 때 막히는 부분을 고친 뒤 활동 입구 하나를 고른다. | 원본을 직접 열어 부원이 따라갈 경로, 보이는 결과, 필요한 권한과 다음 행동을 #11에 남긴다. Slack·캘린더는 화면 안내와 실제 전달을 구별한다. |
 | [통합 편집 · #10](https://github.com/shan1343/shape-openai-showcase/pull/10) | 통합을 맡으면 웹 담당자가 전체 편집을 책임진다. 첫 화면의 메시지와 대표 사례 후보, 장면 순서, 뺄 내용을 직접 정한다. | 심사자가 실제 작업물까지 따라갈 제출본을 만든다. 권한 안에서 부족한 근거를 찾아 확인하고 필요한 설명·그림을 직접 만든다. 가장 좋은 판본을 열 수 있는 링크와 채택 이유를 총괄에게 건넨다. |
 | [교육 · #12](https://github.com/shan1343/shape-openai-showcase/pull/12) | 최신 인계와 자신이 열 수 있는 자료를 보고 함께 풀 문제와 결과물의 형식을 정한다. | 첫 결과를 열어 다음 사람이 무엇을 할 수 있는지 확인한다. 결과물·여는 법과 실제로 확인한 부분을 #12에 남긴다. |
 | [G1 연구·실물 · #13](https://github.com/shan1343/shape-openai-showcase/pull/13) | 자신이 가진 작업 기록에서 다시 확인하고 싶은 질문을 고른다. | 첫 결과와 근거가 된 판본·조건·위치를 #13에 남긴다. 다음 부원이 같은 결과를 다시 찾거나 이어서 확인할 지점을 적는다. |
 
 교육과 G1 담당자는 자기 자료에 맞춰 주제와 형식을 고른다. 받은 목표 안에서 생기는 빈틈은 각자 채운다. 원자료가 필요하면 해당 담당에게 직접 묻고, 답이 오는 동안 다른 근거나 새로 만든 결과로 작업을 이어간다. 인계할 때는 자기 PR에 실제 결과 링크와 **끝낸 일 · 확인한 근거 · 다음 행동**을 남긴다.
 
+## 네 사람이 처음 열 곳
+
+[main의 파일 목록](https://github.com/shan1343/shape-openai-showcase) → [README의 비전·일정](https://github.com/shan1343/shape-openai-showcase#readme) → [공통 지침](https://github.com/shan1343/shape-openai-showcase/blob/main/AGENTS.md) → [통합 #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [웹 #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [교육 #12](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 #13](https://github.com/shan1343/shape-openai-showcase/pull/13)
+
+총괄도 같은 순서로 시작한다. 각 PR에서 최근에 누가 무엇을 확인했고 어느 판본을 넘겼는지 살핀다. **내가 만들 결과를 다음에 누가 열고 무엇을 할 수 있어야 하는지** 답이 잡히면 자기 역할로 들어간다. 별도의 조사 보고서는 필요하지 않다.
+
 ## 에이전트를 시작하는 네 문장
 
-**같은 사람이 웹과 통합을 맡아도 한 번에 PR 하나만 연다.** 먼저 #11을 보내면 웹 경로 한 건을 확인하고 그 PR에서 끝낸다. 전체 이야기를 잡고 제출본을 만들 때 총괄이 #10을 별도로 보낸다. 다른 팀의 결과가 오기 전에도 통합을 맡길 수 있다. 교육과 G1은 서로 독립적이다. 아래에서 역할 하나의 인용문 전체를 복사한다.
+**네 PR을 함께 읽고, 작업은 배정된 PR에서 한다.** 웹 담당은 먼저 전체 비전과 실제 안내를 대조해 막힌 경로·지침을 바로 고치고 다시 따라가 본다. 이어서 #11에서 웹 사례 한 건을 검증한다. 전체 이야기를 잡고 제출본을 만들 때 총괄이 #10을 별도로 보낸다. 다른 팀의 결과가 오기 전에도 통합을 맡길 수 있다. 교육과 G1은 서로 독립적이다. 아래에서 역할 하나의 인용문 전체를 복사한다.
 
 **웹만 시작 · #11**
 
-> https://github.com/shan1343/shape-openai-showcase/pull/11 이 PR의 지침과 최신 인계를 적용하고 웹 작업만 시작해줘. 기존 SHAPE 웹에서 부원이 자료를 찾아 이어 가는 경로 하나를 직접 따라가고, 열어 본 링크와 확인한 결과, 다음 행동을 #11에 넘길 형태로 정리해줘.
+> https://github.com/shan1343/shape-openai-showcase/pull/11 레포 전체와 네 PR의 최신 인계를 먼저 읽어줘. 발표 비전에 맞춰 작업 구조와 지침에서 막히는 곳을 고치고 다시 따라가 봐. 그다음 기존 SHAPE 웹 경로 하나를 검증해 결과와 다음 행동을 #11에 남겨줘.
 
 **통합 편집 시작 · #10**
 
-> https://github.com/shan1343/shape-openai-showcase/pull/10 이 PR과 최신 인계를 적용해 통합을 시작해줘. 발표의 핵심과 장면 순서를 잡고, 빈 곳은 직접 조사하거나 만들어 확인해줘. 처음 보는 사람이 따라갈 수 있는 제출본으로 다듬고, 추천하는 판본과 그 이유를 보여줘.
+> https://github.com/shan1343/shape-openai-showcase/pull/10 레포 전체와 네 PR의 최신 인계를 먼저 읽어줘. 통합 편집을 시작해 대표 사례와 장면 순서를 정하고, 빈 곳을 보강해 처음 보는 사람이 열어볼 제출본과 추천 이유를 보여줘.
 
 **교육 시작 · #12**
 
-> https://github.com/shan1343/shape-openai-showcase/pull/12 이 PR의 지침과 최신 인계를 내 작업에 적용하고 바로 시작해줘. 내가 열 수 있는 자료에서 이어갈 일을 잡아 첫 결과를 만들고, 여는 방법과 확인한 내용, 다음 행동을 남겨줘.
+> https://github.com/shan1343/shape-openai-showcase/pull/12 레포 전체와 네 PR의 최신 인계를 먼저 읽어줘. 내 자료에서 교육 문제를 골라 첫 결과를 만들고, 다음 부원이 직접 써 볼 방법과 확인한 내용을 #12에 남겨줘.
 
 **G1 시작 · #13**
 
-> https://github.com/shan1343/shape-openai-showcase/pull/13 이 PR의 지침과 최신 인계를 내 작업에 적용하고 바로 시작해줘. 내가 열 수 있는 자료에서 이어갈 일을 잡아 첫 결과를 만들고, 여는 방법과 확인한 내용, 다음 행동을 남겨줘.
+> https://github.com/shan1343/shape-openai-showcase/pull/13 레포 전체와 네 PR의 최신 인계를 먼저 읽어줘. 내 연구·실물 기록에서 질문을 골라 첫 결과를 만들고, 근거와 다음 사람이 이어서 확인할 방법을 #13에 남겨줘.
 
 ## 세 작업이 한 제출본으로 모이는 과정
 
@@ -66,4 +72,4 @@
 
 [웹 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/web/WEB.md) · [교육 PR](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 연구·실물 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/research/G1.md) · [통합 명세와 병합 순서](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/04-integration.md#main-병합-규칙) · [에이전트 공통 지침](AGENTS.md)
 
-터미널에서는 최신 작업 브랜치에서 `python tools/session.py 11`을 실행한다. 총괄은 10, 교육은 12, G1은 13으로 바꾼다. 모바일에서는 같은 번호의 PR을 열면 된다. [PDF 편집 원본](docs/team-guide.html)은 A4·100%·여백 없음·머리글/바닥글 끔·배경 그래픽 켬으로 인쇄한 뒤 두 쪽과 링크를 확인한다.
+터미널에서는 최신 main 또는 작업 브랜치에서 `python tools/session.py 11`을 실행한다. 총괄은 10, 교육은 12, G1은 13으로 바꾼다. 모바일에서는 같은 번호의 PR을 열면 된다. [PDF 편집 원본](docs/team-guide.html)은 A4·100%·여백 없음·머리글/바닥글 끔·배경 그래픽 켬으로 인쇄한 뒤 두 쪽과 링크를 확인한다.

@@ -1,6 +1,6 @@
 # 통합 · 12월 15일 제출과 22일 발표
 
-총괄은 학생에게 보여줄 목표와 각 담당의 시작 자료를 정한다. 웹 담당은 #11에서 기존 SHAPE 웹을 통해 부원이 활동이나 자료를 찾는 경로를 완성한다. 통합 편집은 같은 담당자에게 #10으로 별도로 부탁한다. 팀 일정과 작업 시작 문장은 README에서 확인한다. [웹 PR #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [통합 PR #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [통합 작업 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/04-integration.md) · [행사와 제출](README.md#행사와-제출)
+총괄은 학생에게 보여줄 목표와 각 담당의 시작 자료를 정한다. 웹 담당은 전체 구조와 네 인계를 읽고 작업 지침의 막힘을 고친 뒤 #11에서 기존 SHAPE 웹을 통해 부원이 활동이나 자료를 찾는 경로를 완성한다. 통합 편집은 같은 담당자에게 #10으로 별도로 부탁한다. 팀 일정과 작업 시작 문장은 README에서 확인한다. [웹 PR #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [통합 PR #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [통합 작업 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/04-integration.md) · [행사와 제출](README.md#행사와-제출)
 
 ## 발표자를 고르는 관점
 
