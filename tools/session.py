@@ -246,6 +246,9 @@ def work_brief(number):
           "결과 링크와 판본, 직접 확인한 범위, 다음 행동을 자기 PR에 남기세요.")
     _, start = WORK_PR_START[number]
     print(start)
+    if number == 11:
+        print("웹 #11은 첫 소개를 완성한 뒤에도 전체 동선과 레포 구조·지침을 점검하고 필요한 개선을 직접 적용·재검증한다. 다음 작업과 종료 기준은 웹 명세를 따른다.")
+        print("https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/web/WEB.md#웹-작업을-시작하면-이어서-할-일")
     pr, comments, _ = snapshots[number].result()
     if pr is None:
         raise ValueError(f"선택한 PR을 직접 여세요. {GITHUB}/pull/{number}")
