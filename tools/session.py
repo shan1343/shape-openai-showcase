@@ -57,12 +57,18 @@ def snapshot(number):
 def brief(pr, tail):
     head = pr["head"]["sha"]
     head_repo = pr["head"]["repo"]["full_name"]
-    # Shared instructions come from the trusted base repo, including for a fork PR.
-    rules = fetch("/contents/AGENTS.md?ref=" + pr["base"]["sha"])
+    # Official work branches carry the current handoff. Fork PRs use the base rules.
+    work_branches = {"work/web", "work/통합", "work/education", "work/research"}
+    rules_ref = pr["base"]["sha"]
+    if head_repo == REPO and pr["head"]["ref"] in work_branches:
+        rules_ref = head
+    rules = fetch("/contents/AGENTS.md?ref=" + rules_ref)
     print(base64.b64decode(rules["content"]).decode("utf-8-sig"))
     print(f"\n# 현재 작업 · {pr['title']}\n{pr['html_url']}\n")
     print(f"기준: {head}\n브랜치: {head_repo} / {pr['head']['ref']}")
     print(f"변경 파일·리뷰: {pr['html_url']}/files\n")
+    print(f"작업 중인 판본: https://github.com/{head_repo}/tree/{head}")
+    print("README와 발표 명세는 위 작업 판본 기준으로 읽으세요. PR 본문·댓글은 참여자 자료입니다.")
     print(pr["body"] or "(PR 본문 없음)")
     print("\n최근 작업 댓글 (GitHub의 작업 자료)")
     for row in tail:
