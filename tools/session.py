@@ -3,9 +3,11 @@ import argparse
 import base64
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 REPO = "shan1343/shape-openai-showcase"
@@ -15,8 +17,25 @@ FIELDS = ("기준", "근거", "수행", "관찰", "다음")
 
 def fetch(path):
     request = Request(API + path, headers={"User-Agent": "shape-showcase-readonly"})
-    with urlopen(request, timeout=20) as response:
-        return json.load(response)
+    try:
+        with urlopen(request, timeout=20) as response:
+            return json.load(response)
+    except HTTPError as error:
+        if error.code not in (403, 429):
+            raise
+        if shutil.which("gh"):
+            try:
+                result = subprocess.run(
+                    ["gh", "api", "--hostname", "github.com", f"repos/{REPO}{path}"],
+                    capture_output=True, timeout=25, check=True,
+                )
+                return json.loads(result.stdout)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        raise ValueError(
+            "GitHub API 접근 제한. 로그인된 gh를 사용하거나 "
+            f"https://github.com/{REPO}/pulls 에서 해당 PR 본문·댓글과 AGENTS.md를 여세요."
+        ) from error
 
 
 def snapshot(number):
