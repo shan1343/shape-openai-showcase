@@ -5,11 +5,13 @@ SHAPE가 웹 운영·교육·로봇 연구에서 이미 해온 일과 ChatGPT·C
 | 작업 입구 | 우리가 알고 싶은 것 |
 | --- | --- |
 | [웹 PR](https://github.com/shan1343/shape-openai-showcase/pull/11) | 기존 SHAPE 웹에서 어떤 활동을 찾고 실제로 어디까지 진행할 수 있는가? |
-| [교육 PR](https://github.com/shan1343/shape-openai-showcase/pull/12) | 8조 교육 활동에서 자료 찾기·준비·질문·인계를 어떻게 개선할 수 있는가? 현재는 AX 아이디어 수집 단계다. |
-| [G1 연구 PR](https://github.com/shan1343/shape-openai-showcase/pull/13) | SuperMimic을 참고해 G1 연구를 어떻게 소개할까? 현재는 출처와 발표 구상만 정리한다. |
+| [교육 PR](https://github.com/shan1343/shape-openai-showcase/pull/12) | 참여자가 자기 에이전트와 직접 겪은 교육 문제에서 주제를 고른다. 8조·SO-101은 바꿀 수 있는 예시다. |
+| [G1 연구 PR](https://github.com/shan1343/shape-openai-showcase/pull/13) | 참여자가 자기 연구 경험과 원본에서 첫 질문을 정한다. SuperMimic·run7·실물은 선택지다. |
 | [통합 PR](https://github.com/shan1343/shape-openai-showcase/pull/10) | 어떤 결과를 연결해야 13일 심사자와 22일 청중이 SHAPE의 변화와 GPT·Codex의 기여를 이해하는가? |
 
 **바로 시작** · [웹 제작·인계 명세](WEB.md)에서 사례를 고르고 [통합 제작 명세](04-integration.md)에서 신청·발표 형태를 확인한다. 교육과 G1은 해당 PR 본문에 초안만 둔다.
+
+**역할과 결정** · 웹·통합 담당은 #11의 공개 근거를 #10의 발표 문장으로 편집한다. 교육·연구 담당은 각자 자기 에이전트와 주제부터 다시 정해 #12·#13에 제안한다. 총괄은 #10에서 대표 사례·공개 범위·제출본을 최종 결정한다. [발표자 선정 관점](04-integration.md#발표자를-고르는-관점)
 
 ### 누구나 작업을 이어가는 방법
 
