@@ -12,7 +12,8 @@ from urllib.request import Request, urlopen
 
 REPO = "shan1343/shape-openai-showcase"
 API = f"https://api.github.com/repos/{REPO}"
-FIELDS = ("기준", "근거", "수행", "관찰", "다음")
+SUMMARY_FIELDS = ("관찰", "근거", "다음")
+FIELDS = (*SUMMARY_FIELDS, "기준", "수행")
 
 
 def fetch(path):
@@ -76,14 +77,15 @@ def brief(pr, tail):
     if not tail:
         print("아직 없습니다. PR 본문의 다음 행동에서 시작하세요.")
     print("\n교대할 때 아래 항목을 실제 결과로 채워 UTF-8 파일로 저장하세요.")
-    for field in FIELDS:
-        print(f"{field}: {head if field == '기준' else ''}")
+    for field in SUMMARY_FIELDS:
+        print(f"- {field}: ")
+    print(f"\n기준: {head}\n수행: ")
 
 
 def check(path, head):
     values = {}
     for line in path.read_text(encoding="utf-8-sig").splitlines():
-        match = re.fullmatch(r"(기준|근거|수행|관찰|다음)\s*[:：]\s*(.*)", line.strip())
+        match = re.fullmatch(r"(?:-\s+)?(기준|근거|수행|관찰|다음)\s*[:：]\s*(.*)", line.strip())
         if match:
             key, value = match.groups()
             if key in values:
@@ -96,6 +98,8 @@ def check(path, head):
         raise ValueError("기준이 현재 PR HEAD와 다릅니다. 변경을 먼저 대조하세요.")
     if not re.search(r"https://[^\s]+", values["근거"]):
         raise ValueError("근거에 공개 가능한 원본 또는 버전 고정 링크가 필요합니다.")
+    if tuple(values)[:3] != SUMMARY_FIELDS:
+        print("게시할 때 관찰·근거·다음을 맨 위 세 줄에 두세요.")
     print("인계 형식과 현재 HEAD 일치. 게시 전 근거 내용과 공개 범위를 직접 확인하세요.")
 
 
