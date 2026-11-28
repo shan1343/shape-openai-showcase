@@ -1,6 +1,8 @@
 # 웹 · 기존 SHAPE 운영 사례 제작 명세
 
-12월 13일 공개 레포에 실을 **기존 웹 기능 대표 사례 한 건**을 완성한다. 심사자가 공개 링크만으로 부원이 하던 일, 제작 당시 팀과 AI가 맡은 부분, 실제로 확인된 결과를 따라갈 수 있게 한다. 선정되면 22일 발표자가 같은 경로와 근거를 화면에서 설명한다. 이번 제작물은 기존 화면·기록을 연결한 사례와 발표 동선이다. [웹 작업 PR #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [통합 PR #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [공통 배경](01-common.md)
+웹 담당은 기존 웹에서 원본까지의 경로와 AI 기여를 확인하고, 통합 담당은 교육·G1 결과를 연결한다. [현재 웹 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/web/WEB.md)에서 Slack·캘린더 등의 확인 범위와 후속 작업을 읽을 수 있다.
+
+12월 15일 공개 레포에 실을 **기존 웹 기능 대표 사례 한 건**을 완성한다. 심사자가 공개 링크만으로 부원이 하던 일, 제작 당시 팀과 AI가 맡은 부분, 실제로 확인된 결과를 따라갈 수 있게 한다. 선정되면 22일 발표자가 같은 경로와 근거를 화면에서 설명한다. 이번 제작물은 기존 화면·기록을 연결한 사례와 발표 동선이다. [웹 작업 PR #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [통합 PR #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [공통 배경](README.md#원본과-확인-범위)
 
 웹 사례를 고를 때는 그 기능으로 누가 무엇을 새롭게 해냈고 누구에게 도움이 됐는지부터 확인한다. [발표자 선정 관점](04-integration.md#발표자를-고르는-관점)에 맞는 제작 경험이 다른 화면에서 더 선명하면 후보를 바꾼다.
 
