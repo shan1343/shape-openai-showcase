@@ -9,6 +9,8 @@ SHAPE가 웹 운영·교육·로봇 연구에서 이미 해온 일과 ChatGPT·C
 | [G1 연구 PR](https://github.com/shan1343/shape-openai-showcase/pull/13) | SuperMimic을 참고해 G1 연구를 어떻게 소개할까? 현재는 출처와 발표 구상만 정리한다. |
 | [통합 PR](https://github.com/shan1343/shape-openai-showcase/pull/10) | 어떤 결과를 연결해야 13일 심사자와 22일 청중이 SHAPE의 변화와 GPT·Codex의 기여를 이해하는가? |
 
+**바로 시작** · [웹 제작·인계 명세](WEB.md)에서 사례를 고르고 [통합 제작 명세](04-integration.md)에서 신청·발표 형태를 확인한다. 교육과 G1은 해당 PR 본문에 초안만 둔다.
+
 ### 누구나 작업을 이어가는 방법
 
 에이전트 시작 명령은 `python tools/session.py 11`이다. 통합은 10, 교육은 12, G1은 13을 넣는다. 터미널이 없으면 아래 PR 절차를 그대로 따른다. [하네스 사용법](AGENTS.md)
