@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAPE 쇼케이스 팀 작업 안내</title>
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+html{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:#172928;background:#e6ebea;font-size:11pt;line-height:1.48;word-break:keep-all}
+body{margin:0}
+.sheet{width:210mm;height:297mm;margin:0 auto 10px;background:white;padding:14mm 16mm 10mm;display:flex;flex-direction:column;break-after:page}
+.sheet:last-child{break-after:auto}
+.mast,.foot,.section-title,.date-strip,.resource,.role,.prompt{display:flex}
+.mast,.foot{justify-content:space-between;align-items:center}
+.mast{padding-bottom:2.6mm;border-bottom:1.6pt solid #155c55;font-size:9.2pt;color:#3a5250}
+.mast strong{font-family:Arial,sans-serif;letter-spacing:1.15pt;color:#0e4943;font-size:13pt}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:29pt;line-height:1.25;letter-spacing:-1.3pt;margin:6mm 0 2.5mm}
+h2{font-size:13.5pt;letter-spacing:-.4pt;margin:4.2mm 0 2mm}
+.lede{font-size:12pt;line-height:1.55;letter-spacing:-.2pt}
+a{color:#0b625b;text-decoration:underline;text-underline-offset:2px}
+.date-strip{background:#eaf3f0;padding:2.5mm 3.5mm;gap:3.5mm;margin:3.5mm 0 1.4mm}
+.date-strip>div{flex:1;font-size:10pt}
+.date-strip strong{display:block;font-family:Arial,sans-serif;font-size:15pt;color:#144f49;margin-bottom:.7mm}
+.date-strip>div+div{border-left:1px solid #a8c8c1;padding-left:3.5mm}
+.role-intro{font-size:10.1pt;margin:0 0 2mm;color:#334d47}
+.role{border-top:1px solid #c8d6d3;padding:2.8mm 0;gap:4mm}
+.role:last-child{border-bottom:1px solid #c8d6d3}
+.role dt,.resource dt,.prompt dt{flex:0 0 33mm;font-weight:700}
+.role dt{font-size:12pt;line-height:1.45}
+.role dt small{display:block;font-size:9.4pt;font-weight:500}
+.role dd{flex:1;font-size:10.8pt;line-height:1.48}
+.role dd b{color:#155b54}
+.flow{border-left:2.5pt solid #5e9187;padding:0 0 0 3.8mm;line-height:1.53;font-size:10.5pt}
+.foot{margin-top:auto;padding-top:2.3mm;border-top:1px solid #afc3bf;font-size:8.9pt;color:#425c57}
+.appendix h1{font-size:24pt;margin:4.8mm 0 1.5mm}
+.appendix .lede{font-size:10.6pt}
+.appendix h2{margin:4mm 0 1.5mm}
+.prompt,.resource{border-top:1px solid #ccd7d4;gap:3mm}
+.prompt{padding:1.65mm 0}
+.prompt dt,.resource dt{font-size:10.7pt}
+.prompt dd,.resource dd{flex:1;font-size:10.6pt;line-height:1.48}
+.address{display:block;font:10pt/1.45 Arial,sans-serif;text-underline-offset:1.2px;margin-bottom:.5mm}
+.resource{padding:1.55mm 0}
+.resource a{font-weight:600}
+.note{font-size:9.7pt;color:#334d47;margin:1.8mm 0 0}
+@media print{html{background:white}body{margin:0}.sheet{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media screen and (max-width:800px){.sheet{width:100%;height:auto;min-height:100vh;padding:20px 5vw}.role dt,.resource dt,.prompt dt{flex-basis:22%}.foot{margin-top:20px}.address{overflow-wrap:anywhere}.date-strip{gap:8px}}
+</style></head>
+<body>
+<!-- 편집 원본. 두 section은 각각 인쇄 한 쪽이다. 판본의 상태는 PR에서 갱신한다. -->
+<section class="sheet" aria-label="네 역할의 작업 안내">
+<header class="mast"><strong>SHAPE</strong><span>서울대학교 · OpenAI Student Collective 쇼케이스</span></header>
+<h1>쇼케이스 팀 작업 안내</h1>
+<p class="lede">한 부원이 에이전트와 만든 자료로 다음 부원이 무엇을 할 수 있을까요?<br>우리가 겪은 문제, ChatGPT·Codex에 맡긴 일, 실제로 남은 결과를 보여줍니다.</p>
+<div class="date-strip">
+<div><strong>12.13</strong>팀 내부 검수·제출 가능본 확정</div>
+<div><strong>12.15</strong>팀 제출일 · 대표 1회 접수</div>
+<div><strong>12.22</strong>선정 시 약 10분 발표</div>
+</div>
+<h2>내 역할에서 시작하기</h2>
+<p class="role-intro">아래는 첫 결과의 예시입니다. 각자 겪은 문제와 열 수 있는 자료에 맞춰 질문과 결과물을 고릅니다.</p>
+<dl>
+<div class="role"><dt>총괄<small><a href="https://github.com/shan1343/shape-openai-showcase/pull/10">통합 PR #10</a></small></dt><dd>각 PR의 결과를 직접 열어 대표 사례와 공개 범위를 정합니다. <b>첫 결과</b>는 후보별 근거·남은 질문·채택 판단을 담은 메모입니다. 채택한 작업을 먼저 반영하고 #10의 제출본을 확인합니다.</dd></div>
+<div class="role"><dt>웹·통합<small><a href="https://github.com/shan1343/shape-openai-showcase/pull/11">웹 #11</a> · <a href="https://github.com/shan1343/shape-openai-showcase/pull/10">통합 #10</a></small></dt><dd>SHAPE 웹을 입구로, 한 부원이 남긴 자료를 다음 부원이 열어 해볼 일을 연결합니다. #11에서 공개 경로·실제 AI 기여를 확인하고 #10에서 교육·G1 결과를 README와 발표에 엮습니다. 장비 예약 30초 대사는 한 예입니다. Slack 예약 알림이나 공유 캘린더 연동을 제안할 수 있으며, 운영 화면 안내와 실제 전달 확인 기록을 구분합니다.</dd></div>
+<div class="role"><dt>교육<small><a href="https://github.com/shan1343/shape-openai-showcase/pull/12">교육 PR #12</a></small></dt><dd>직접 배우거나 설명할 때 막혔던 문제 하나를 고릅니다. <b>첫 결과 예시</b>는 MIT 공개 강의의 진자 에너지를 설명하는 편집 가능한 PPTX와 진자가 최고점에 도달하는 데 필요한 에너지를 구하는 문제입니다. 예제와 풀이를 검토한 뒤 다음 스터디에서 새 문제를 풀어보게 합니다.</dd></div>
+<div class="role"><dt>G1 연구·실물<small><a href="https://github.com/shan1343/shape-openai-showcase/pull/13">G1 PR #13</a></small></dt><dd>논문·선행연구 또는 실물 실험에서 확인할 질문 하나를 고릅니다. <b>첫 결과 예시</b>는 폰 입력·로봇 응답 기록에서 통신 지연의 측정 지점과 조건을 표시한 한 장입니다. 확인한 기록을 바탕으로 다음 실물 시험에서 잴 구간을 정합니다. SuperMimic은 실물 조건과 리허설 결과를 보고 행사에 넣을지 팀이 정합니다.</dd></div>
+</dl>
+<h2>서로 넘길 때</h2>
+<p class="flow">GitHub 초대를 한 번 수락하면 쓰기 권한이 열립니다. 자료 공유와 팀 연락은 각 작업 PR에서 합니다.<br>자기 PR 댓글에 <b>관찰</b>(확인한 결과) · <b>근거</b>(판본·위치·여는 법) · <b>다음</b>(후속 작업이나 결정)을 씁니다. 필요한 자료는 상대 PR에 직접 묻고, 공개 가능한 판본은 원저자·AI 기여·한계와 함께 #10에 연결합니다. 선정 시 확인된 기존 클립이나 정지 화면은 팀이 발표 자료로 고를 수 있습니다.</p>
+<footer class="foot"><span>팀원용 · 2026.11.29 기준</span><span>에이전트 시작 문장과 자료　 /　 1</span></footer></section>
+
+<section class="sheet appendix" aria-label="에이전트용 참고 자료">
+<header class="mast"><strong>SHAPE</strong><span>팀 작업 안내 · 부록</span></header>
+<h1>에이전트에 처음 건넬 것</h1>
+<p class="lede">자기 역할의 링크와 문장을 함께 복사해 GPT·Claude·Gemini에 붙입니다. 다음 세션도 같은 PR에서 최신 본문과 인계를 먼저 읽습니다.</p>
+<dl>
+<div class="prompt"><dt>총괄</dt><dd><a class="address" href="https://github.com/shan1343/shape-openai-showcase/pull/10">https://github.com/shan1343/shape-openai-showcase/pull/10</a>작업 PR 세 개의 최신 결과를 열고 채택 후보와 공개 가능한 근거를 비교해줘. 내가 결정할 사항과 병합 전 최종 변경을 보여줘.</dd></div>
+<div class="prompt"><dt>웹·통합</dt><dd><a class="address" href="https://github.com/shan1343/shape-openai-showcase/pull/11">https://github.com/shan1343/shape-openai-showcase/pull/11</a><a class="address" href="https://github.com/shan1343/shape-openai-showcase/pull/10">https://github.com/shan1343/shape-openai-showcase/pull/10</a>다음 부원이 SHAPE 웹에서 자료를 열어 해볼 행동을 고르고, 공개 경로와 실제 AI 기여를 확인해줘. 교육·G1 결과는 #10의 README와 발표 원고에 엮어줘.</dd></div>
+<div class="prompt"><dt>교육</dt><dd><a class="address" href="https://github.com/shan1343/shape-openai-showcase/pull/12">https://github.com/shan1343/shape-openai-showcase/pull/12</a>내가 막혔던 개념과 보여줄 자료 형식을 함께 골라줘. 편집 가능한 PPTX는 한 예야. 설명·예제·풀 문제를 담고 원자료와 풀이를 확인해줘.</dd></div>
+<div class="prompt"><dt>G1 연구·실물</dt><dd><a class="address" href="https://github.com/shan1343/shape-openai-showcase/pull/13">https://github.com/shan1343/shape-openai-showcase/pull/13</a>내 자료에서 논문·선행연구·실물·통신 지연 중 하나를 골라 질문과 첫 결과를 정해줘. 지연을 골랐다면 측정 지점과 조건·기록을 확인해줘.</dd></div>
+</dl>
+<h2>작업하다 필요한 원본</h2>
+<dl>
+<div class="resource"><dt>전체 흐름</dt><dd><a href="https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/README.md">역할·일정</a>　<a href="https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/AGENTS.md">공통 지침·포크와 인계</a>　<a href="https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/04-integration.md#main-병합-규칙">최종 병합 순서</a><br>최신 통합 브랜치에서 <code>python tools/session.py 10</code>을 실행하면 작업 PR 세 개의 판본과 보고를 한 번에 읽을 수 있습니다.</dd></div>
+<div class="resource"><dt>웹 장면</dt><dd><a href="https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/web/WEB.md">웹 제작 명세</a>　<a href="https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/04-integration.md#30초-도입">30초 도입 대사</a>　<a href="https://www.snu-shape.com/equipment/b1e438bc-e9e0-4870-b673-f683f7dade4b">운영 장비 안내</a>　<a href="https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/docs/images/portfolio/booking-flow.png">예약 네 컷 · 원자료 제작자</a><br>운영 화면은 AI Worker의 자격 안내입니다. 원자료 제작자의 로컬 샘플 마지막 컷에는 OMY 1호기 신청 상태가 ‘대기’로 표시됩니다.</dd></div>
+<div class="resource"><dt>교육 예시</dt><dd><a href="https://ocw.mit.edu/courses/6-832-underactuated-robotics-spring-2009/">MIT 공개 강의 · Underactuated Robotics</a>　<a href="https://github.com/shan1343/shape-openai-showcase/pull/12">교육 작업 PR</a><br>강의에서 고른 개념이 실제 풀이에 쓰이는지 확인할 수 있는 문제를 붙입니다.</dd></div>
+<div class="resource"><dt>G1 예시</dt><dd><a href="https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/research/G1.md">G1 작업 안내</a>　<a href="https://sesepark.github.io/smartphone-g1-teleop/#replay">run7 재생기</a>　<a href="https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/paper/KRoC2027_handheld_smartphone_G1_teleoperation.pdf">공개 논문 원고</a>　<a href="https://github.com/HybridRobotics/supermimic/tree/5fb92297ab4fe3d86629d9f0c635334791bb0d5f">SuperMimic 원본</a><br>재생 기록의 목표값과 실측값을 구별하고 논문 상태는 확인한 단계로 씁니다.</dd></div>
+<div class="resource"><dt>행사·신청</dt><dd><a href="https://snu-student-collective.pages.dev/showcase/">행사 공개 안내</a>　<a href="https://forms.gle/g3Zet1xRAJbaAFyh8">대표 신청 폼 · 로그인 필요</a><br>팀 대표가 12월 15일에 한 번 신청하고 접수 결과를 #10에 공유합니다.</dd></div>
+</dl>
+<p class="note"><b>자료가 막히면</b> 확인하지 못한 주장은 보류하고 공개 가능한 자료로 작업을 이어갑니다. 내부 자료와 작업 노트는 접근이 허용된 공간에 둡니다. 새 세션에서는 작업 PR과 그 노트를 함께 엽니다.</p>
+<footer class="foot"><span>진행 상황은 각 PR의 최신 본문과 댓글에서 확인</span><span>참고 자료　 /　 2</span></footer></section></body></html>
