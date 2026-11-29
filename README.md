@@ -14,6 +14,12 @@ SHAPE가 이미 해 온 교육·연구·운영을 다른 학생에게 소개하�
 
 교육과 G1은 독립적으로 진행한다. 담당자가 최근 작업과 이전 판본을 에이전트와 열어보고 무엇을 공유할지 정한다. AI는 선택한 일에 맞춰 설명 초안, 슬라이드 전후 비교, 자료 배치처럼 바로 써 볼 결과를 만든다. 사람은 사실·기여·공개 범위를 확인하고 자기 PR에 남긴다.
 
+## 언제 어느 PR을 시작하나
+
+지금 세 사람이 #11 웹, #12 교육, #13 G1을 동시에 시작한다. 각 PR은 기존 활동을 GitHub에서 곧바로 읽을 수 있는 사례로 편집한다. 제목과 짧은 설명에 학생의 선택과 AI가 도운 일을 담고, 공개 가능한 작업물이나 전후 장면을 연결한다. 웹은 기존 사이트에서 고른 활동의 화면·캡션·근거를 한 판본으로 넘긴다.
+
+공개 가능한 첫 사례가 하나라도 열리면 총괄이 같은 웹 담당자에게 #10 시작 문장을 건넨다. #10에서 팀 전체 README와 신청서 답변을 한 번 편집하고, 뒤늦게 온 사례도 같은 판본에 반영한다. 총괄은 12월 13일 내부 검수에서 추천본을 열어 채택과 공개 범위를 결정한다. 15일에는 대표가 확정된 링크와 답변을 제출한다. 22일 무대에 선정되면 #10에서 같은 자료를 발표 슬라이드와 현장 순서로 편집한다.
+
 ## 네 사람이 처음 열 곳
 
 [main의 파일 목록](https://github.com/shan1343/shape-openai-showcase) → [README의 비전·일정](https://github.com/shan1343/shape-openai-showcase#readme) → [공통 지침](https://github.com/shan1343/shape-openai-showcase/blob/main/AGENTS.md) → [통합 #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [웹 #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [교육 #12](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 #13](https://github.com/shan1343/shape-openai-showcase/pull/13)
