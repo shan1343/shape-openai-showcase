@@ -52,6 +52,30 @@
 - **기능과 현재 상태:** 부원은 장비 14종을 웹에서 선착순으로 예약하고 바로 확정받는다. 사용 전후 사진은 Slack 스레드나 웹에 올린다. 외부 팀의 구글 캘린더 일정도 같은 시간표에 들어온다. (2026-11-29 운영 화면 기준)
 - **ChatGPT·Codex 기여:** 11월 12~14일 Codex가 외부 팀 예약 연동, 예약 안내 문구 정리, 장비별 사진 면제를 구현·테스트·배포했다. 규칙의 범위와 예외는 학생이 대화 중 정정하며 정했다. ChatGPT 사용 기록은 이번에 확인하지 않았다.
 
+## 네 경로 점검 · 2026-11-30
+
+총괄이 11월 29일 지정한 다음 범위다. 11월 30일 운영 사이트를 비로그인 데스크톱(1440px)으로 열었고, 바깥 도착지는 익명 요청으로 확인했다. 회원 화면은 이번에 열지 못했다.
+
+| 경로 | 시작 → 도착 | 접근 조건 | 판정 |
+| --- | --- | --- | --- |
+| 대회 → 공개 성과 | [대회 로드맵](https://www.snu-shape.com/roadmap/competition)에서 ‘2026 마트 기반 환경 휴머노이드 챌린지 본선 (대구 EXCO) 11. 13.–11. 14.’ → [서울대 기계공학부 학부뉴스 11월 25일](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11088/?mod=document&uid=22492) | 모두 공개 | **도착.** 공지에 ‘제21회 국제로봇콘테스트’의 ‘마트 환경 기반 휴머노이드 로봇 경진대회’ 종합 우승, 시뮬레이션 293.8/300점과 실물 경기 1위, 학부생 8명 팀이 적혀 있다. 단, 사이트 안에는 이 결과로 가는 링크가 없다. 아래 ‘사이트에서 어긋난 곳’ 1·2를 본다. |
+| SHAPE-UP → 팀 결과 | [SHAPE-UP 로드맵](https://www.snu-shape.com/roadmap/shape-up)(정기 미팅 1~7, 1월 30일 Demo Day) → [SHAPE-UP 결과물](https://www.snu-shape.com/shape-up) · [관련 링크](https://www.snu-shape.com/links)의 [SHAPE GitHub](https://github.com/snu-shape) | 결과물 화면은 공개. 팀 저장소는 조직 회원만 | **보류.** 결과물 화면과 [영문 Projects](https://www.snu-shape.com/research/projects)는 비어 있다. GitHub 조직의 `2026-2-shape-up-*` 저장소 5개는 모두 비공개이고, 익명에게는 공개 저장소 4개(`ai_worker`, `cyclo_lab`, `unitree_rl_gym_mimic`, `humanoid-challenge-env`)만 보인다. 2026-2 팀 결과는 1월 최종 제출 전이라, 12월 15일 제출본에는 일정과 진행 방식까지만 쓸 수 있다. |
+| 교육 → 교육자료 | [교육 로드맵](https://www.snu-shape.com/roadmap/education) W8 ‘모방학습 ②’(11. 26.) → [교육 자료](https://www.snu-shape.com/education-materials) | 자료 목록은 로그인한 회원만 | **보류.** 비로그인 목록은 비어 있다. 운영 원본에서 교육자료는 자료실(`resources`)의 한 종류이고 로드맵 회차를 가리키는 필드가 없어, 같은 회차인지는 자료 제목으로만 맞출 수 있다. 교육 원본 저장소(비공개)의 11월 기록은 SO-101 Reach 강화학습 실습이고 W8 모방학습 자료는 찾지 못했다. 회차 대조는 교육 담당이 [#12](https://github.com/shan1343/shape-openai-showcase/pull/12)에서 확인한다. |
+| 연구 소개 → 연구 웹 | [Research](https://www.snu-shape.com/research) → [Robots](https://www.snu-shape.com/research/robots) · [Software](https://www.snu-shape.com/research/software) · [Team](https://www.snu-shape.com/research/team) · [Publications](https://www.snu-shape.com/research/publications) | 모두 공개 | **도착, 일부 빈 화면.** Robots에는 AI Worker 등 실제 보유 플랫폼의 사양과 이용 조건이, Software에는 마트 챌린지와 RoboCup@Home이 함께 쓰는 모듈 구성이 있다. Publications는 논문·대회 제출물·대회 결과가 모두 비어 있다. G1 연구 웹은 [#13](https://github.com/shan1343/shape-openai-showcase/pull/13)의 자료로 잇는다. |
+
+### 사이트에서 어긋난 곳
+
+운영 사이트의 콘텐츠·코드라서 이 레포에서는 고치지 않았다. 고칠지는 웹 담당이 정한다.
+
+1. 마트 챌린지 종합 우승(11월 13~14일)이 [SHAPE 뉴스](https://www.snu-shape.com/news)(마지막 글 11월 6일)와 [언론보도](https://www.snu-shape.com/news/press)(마지막 기사 9월 1일)에 없다.
+2. [Publications](https://www.snu-shape.com/research/publications)의 ‘Competition results’가 “No results available”이다.
+3. [Research](https://www.snu-shape.com/research)의 “70 MEMBERS”는 코드에 고정된 대체값이고, [Team](https://www.snu-shape.com/research/team)은 “49 members.”다.
+4. 대회 로드맵의 일정 이름이 ‘마트 **환경 기반**’(기술지원)과 ‘마트 **기반 환경**’(예선·본선)으로 섞여 있다. 공식 명칭은 ‘마트 환경 기반 휴머노이드 로봇 경진대회’다.
+
+### 다음 사례 후보
+
+[SHAPE 자료](https://www.snu-shape.com/resources)의 ‘SHAPE 디자인 자료’(9월 2일)는 “발표자료·포스터·웹 화면을 만들 때 Claude 나 Codex 에 그대로 올려 주면 사이트와 같은 얼굴의 결과가 나옵니다”라고 안내한다. 부원이 AI로 동아리 양식의 결과물을 직접 만들게 한 자료라 Empowerment 쪽 사례가 될 수 있다. 실제로 부원이 쓴 결과물을 확보하면 장비 예약 다음 사례로 편집한다.
+
 교육·G1 자료가 오기 전에도 웹의 공개 화면으로 시작할 수 있다. 아래 장비 화면과 [30초 도입](04-integration.md#30초-도입)은 읽어볼 위치를 정해 알려준 예시다. Slack 예약 스레드의 안내까지 보여줄 필요가 있는 경우 해당 기록을 열 수 있는 사람이 대상·시점·공개 범위를 확인한다.
 
 ## 웹 작업을 시작하면 이어서 할 일
