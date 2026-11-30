@@ -1,6 +1,6 @@
 # Codex로 SHAPE의 장표·발표자 메모·실습을 준비하기
 
-로봇 수업에서 슬라이드 예제 하나를 바꾸면 발표자 메모와 실습 코드의 숫자도 맞춰야 한다. 서울대학교 로봇 동아리 SHAPE 교육팀은 Codex로 같은 예제를 담은 장표·메모·Colab을 만들고, 숫자가 일치하는지 확인했다. 교육팀장이 초안을 고치며 확정한 설명 방식은 Skill에 담아 다음 주차에 적용했다.
+서울대학교 로봇 동아리 SHAPE 교육팀은 Codex와 함께 **학기 교육 과정과 주차별 학습 목표를 기획하고, 참고할 강의와 논문을 골랐다.** 선정한 자료를 입문자 수준에 맞게 풀어 장표·발표자 메모·Colab으로 만들고, 세 자료의 예제와 숫자가 일치하는지 확인했다. 교육팀장이 확정한 설명 방식은 Skill에 담아 다음 주차에 적용했다.
 
 ## W4 시연 · 장표의 숫자를 직접 실행하기
 
@@ -11,6 +11,15 @@
 *W4 PPT 41~42쪽과 41쪽 발표자 메모를 발췌했다. 실습 화면에는 공개용 노트북의 두 조건을 실행한 결과를 담았다. 장표는 소수점 셋째 자리, 노트북은 넷째 자리까지 표시한다. 두 조건은 새 로컬 CPU Kernel에서 확인했다. 강의 참고 자료는 Alexander Amini와 Ava Amini의 [MIT 6.S191: Introduction to Deep Learning](https://introtodeeplearning.com/)이다.*
 
 교육팀장이 정한 흐름은 **Score를 구하고 → Attention Weight로 바꾸고 → Value를 합하는 것**이었다. Codex는 이 순서를 장표의 계산, 발표자가 짚을 숫자와 멘트, 학생이 실행할 코드에 각각 반영했다. 기존 수업용 노트북에는 장표와 같은 Weight·Output이 나오는지 대조하는 검산도 넣었다. 공개판은 그 계산과 변경 실험을 발췌해 Python 표준 라이브러리로 실행할 수 있게 만들었다.
+
+## 학기 교육 기획과 Reference 선정
+
+교육팀장은 신입 부원이 로봇과 AI의 기초를 익힌 후 실제 로봇 실습으로 이어갈 수 있도록 교육 목표를 정했다. Codex와 **로봇 기초·AI 기초 → Reinforcement Learning → Imitation Learning → 실제 로봇 적용**으로 이어지는 학기 구성을 잡고, 주차별 학습 목표와 이론·실습 순서를 구체화했다.
+
+주차별 기획에서 Codex는 공개 강의 자료와 논문 후보를 찾아, 학생과 강사가 실제로 열어볼 수 있는지와 설명 수준이 수업에 맞는지를 비교했다. 교육팀장은 이 비교를 바탕으로 중심 Reference와 반드시 설명할 범위를 확정했다. Codex는 그 내용을 강의 순서와 예제로 구체화했다.
+
+- **W2 로봇 운동학.** 여러 대안을 검토해 UIUC의 Robotics Review를 중심으로 정하고, Jacobian·Singularity 같은 개념은 *Modern Robotics*로 대조했다. 강의에서는 입문자가 로봇 팔의 움직임에서 계산으로 넘어갈 수 있도록 같은 자세의 그림과 수식을 연결했다. [UIUC Robotics Review](https://saurabhg.web.illinois.edu/teaching/ece598sg1/sp2025/slides/05-robo.pdf) · [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)
+- **W3 Neural Networks·CNN.** MIT 6.S191의 Lecture 1·3을 중심으로 Neural Networks에서 학습·일반화·CNN으로 이어지는 순서를 잡았다. 교육팀장이 Matrix 곱, 편미분, Chain rule의 중간 설명을 보강하기로 했고, Codex는 해당 계산을 여러 장에 나눠 SHAPE 예제로 풀었다. [MIT 6.S191](https://introtodeeplearning.com/)
 
 ## W3 피드백이 W4 장표가 되기까지
 
