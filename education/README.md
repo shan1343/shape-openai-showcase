@@ -1,16 +1,6 @@
 # Codex로 SHAPE의 장표·발표자 메모·실습을 준비하기
 
-서울대학교 로봇 동아리 SHAPE 교육팀은 **PPT를 만들기 전, 신입 부원 교육의 첫 기획부터 Codex와 함께했다.** 학기 커리큘럼을 짜고, 주차별 학습 목표와 난이도를 나누고, 이론·실습 일정과 수업 시간을 배치하고, 참고할 강의와 논문 후보를 찾았다. 선정한 자료는 장표·발표자 메모·Colab으로 만들고 예제와 숫자가 일치하는지 확인했다. 교육팀장이 확정한 설명 방식은 Skill에 담아 다음 주차에 적용했다.
-
-## W4 시연 · 장표의 숫자를 직접 실행하기
-
-**[Attention 실습 노트북 열기](w4-attention.ipynb).** Jupyter에서 열거나 [Colab에 업로드](https://colab.research.google.com/)한 뒤 첫 코드 셀을 실행한다. `BANK_QUERY = 1.0`을 `2.0`으로 바꾸고 **같은 셀**을 다시 실행하면 `money Weight`가 **`0.7054 → 0.8789`**로 바뀐다. Key와 Value는 그대로이고 Query만 바뀐다.
-
-![W4 Attention PPT 계산, 발표자 메모 한 줄, Query를 바꾼 공개용 노트북의 실행 결과](assets/w4-ppt-colab.png)
-
-*W4 PPT 41~42쪽과 41쪽 발표자 메모를 발췌했다. 실습 화면에는 공개용 노트북의 두 조건을 실행한 결과를 담았다. 장표는 소수점 셋째 자리, 노트북은 넷째 자리까지 표시한다. 두 조건은 새 로컬 CPU Kernel에서 확인했다. 강의 참고 자료는 Alexander Amini와 Ava Amini의 [MIT 6.S191: Introduction to Deep Learning](https://introtodeeplearning.com/)이다.*
-
-교육팀장이 정한 흐름은 **Score를 구하고 → Attention Weight로 바꾸고 → Value를 합하는 것**이었다. Codex는 이 순서를 장표의 계산, 발표자가 짚을 숫자와 멘트, 학생이 실행할 코드에 각각 반영했다. 기존 수업용 노트북에는 장표와 같은 Weight·Output이 나오는지 대조하는 검산도 넣었다. 공개판은 그 계산과 변경 실험을 발췌해 Python 표준 라이브러리로 실행할 수 있게 만들었다.
+서울대학교 로봇 동아리 SHAPE 교육팀은 **신입 부원 교육의 첫 기획부터 Codex와 함께했다.** 학기 목표와 주차별 일정을 잡고 Reference를 고른 뒤, 강의안을 장표·발표자 메모·Colab 실습으로 구체화했다.
 
 ## 첫 교육 기획부터 주차별 일정과 Reference 선정까지
 
@@ -20,6 +10,18 @@
 
 - **W2 로봇 운동학.** 여러 대안을 검토해 UIUC의 Robotics Review를 중심으로 정하고, Jacobian·Singularity 같은 개념은 *Modern Robotics*로 대조했다. 강의에서는 입문자가 로봇 팔의 움직임에서 계산으로 넘어갈 수 있도록 같은 자세의 그림과 수식을 연결했다. [UIUC Robotics Review](https://saurabhg.web.illinois.edu/teaching/ece598sg1/sp2025/slides/05-robo.pdf) · [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)
 - **W3 Neural Networks·CNN.** MIT 6.S191의 Lecture 1·3을 중심으로 Neural Networks에서 학습·일반화·CNN으로 이어지는 순서를 잡았다. 교육팀장이 Matrix 곱, 편미분, Chain rule의 중간 설명을 보강하기로 했고, Codex는 해당 계산을 여러 장에 나눠 SHAPE 예제로 풀었다. [MIT 6.S191](https://introtodeeplearning.com/)
+
+## W4 시연 · 수업 기획에서 장표와 실습으로
+
+W4에서는 기획에서 정한 Attention 계산을 장표와 발표자 메모에 담고, Colab에서 학생이 직접 조건을 바꿔 볼 수 있게 했다.
+
+**[Attention 실습 노트북 열기](w4-attention.ipynb).** Jupyter에서 열거나 [Colab에 업로드](https://colab.research.google.com/)한 뒤 첫 코드 셀을 실행한다. `BANK_QUERY = 1.0`을 `2.0`으로 바꾸고 **같은 셀**을 다시 실행하면 `money Weight`가 **`0.7054 → 0.8789`**로 바뀐다. Key와 Value는 그대로이고 Query만 바뀐다.
+
+![W4 Attention PPT 계산, 발표자 메모 한 줄, Query를 바꾼 공개용 노트북의 실행 결과](assets/w4-ppt-colab.png)
+
+*W4 PPT 41~42쪽과 41쪽 발표자 메모를 발췌했다. 실습 화면에는 공개용 노트북의 두 조건을 실행한 결과를 담았다. 장표는 소수점 셋째 자리, 노트북은 넷째 자리까지 표시한다. 두 조건은 새 로컬 CPU Kernel에서 확인했다. 강의 참고 자료는 Alexander Amini와 Ava Amini의 [MIT 6.S191: Introduction to Deep Learning](https://introtodeeplearning.com/)이다.*
+
+교육팀장은 Score를 구하고 Attention Weight로 바꾼 뒤 Value를 합하는 순서로 설명하기로 했다. Codex는 같은 숫자와 설명 순서를 장표·메모·코드에 반영했다. 기존 수업용 노트북에는 장표와 같은 Weight·Output이 나오는지 대조하는 검산도 넣었다. 공개판은 그 계산과 변경 실험을 발췌해 Python 표준 라이브러리로 실행할 수 있게 만들었다.
 
 ## W3 피드백이 W4 장표가 되기까지
 
@@ -41,12 +43,6 @@ W4 BPTT 보강 때 Codex는 이 원칙을 시간축에 적용했다. 같은 그�
 
 **템플릿은 표지·Section divider·본문의 배치를, Skill은 설명 순서와 검증 방법을 맡는다.** Codex가 다음 주차를 제작할 때 디자인과 교육팀의 피드백을 각각 다시 쓸 수 있게 했다. W3 Colab에서 확정한 **완성 코드, 상세 주석, 조건 하나를 바꾸는 실험**도 W4 실습에 적용했다.
 
-## 앞으로 자동화할 일 · 예제 변경부터 재검증까지
-
-지금은 Codex로 장표와 메모를 수정하고, 실습을 실행하고, 결과를 대조하는 작업을 필요할 때 각각 실행한다. 다음 목표는 **공통 예제 한 곳을 바꾸면 영향을 받는 장표·메모·실습 셀을 찾고, 수정안과 검증 기록을 함께 준비하는 것**이다.
-
-첫 적용 후보는 W6 PPO의 Gridworld다. 이전 확률 `0.25`, 새 확률 `0.30`과 `0.40`을 공통 입력으로 두고, 장표와 실습이 Ratio `1.2`와 `1.6`을 일관되게 표시하는지 대조한다. 바뀐 장표와 새 CPU Kernel의 실행 기록을 함께 남기고, 교육팀장이 내용과 난이도를 검토해 학생용 판본을 결정한다.
-
 ## 다른 주차의 제작과 검증 사례
 
 | 장면 | Codex에 맡긴 일과 확인한 결과 |
@@ -63,5 +59,11 @@ W4 BPTT 보강 때 Codex는 이 원칙을 시간축에 적용했다. 같은 그�
 
 - **RL · W5 강화학습 실습 1.** Ubuntu와 SO-101 Teleoperation 준비부터 Isaac Lab 설치, PPO 시뮬레이션 학습 경로까지 구성했다. LeRobot 실기 환경과 Isaac Lab 학습 환경의 역할과 버전을 구분했다. Reach 정책의 실기 배포와 Jetson 환경 구성은 교안의 후속 작업으로 남아 있다.
 - **IL · SO-101 카메라 연결부터 ACT 모방학습까지.** 카메라 미리보기, 종이컵 집기 시연 수집, 데이터셋 확인, ACT 학습, 로봇에서 시험하는 절차를 적었다. 확인한 데이터가 부족하면 시연을 보강하는 경로도 포함했다.
+
+## 앞으로 자동화할 일 · 예제 변경부터 재검증까지
+
+지금은 Codex로 장표와 메모를 수정하고, 실습을 실행하고, 결과를 대조하는 작업을 필요할 때 각각 실행한다. 다음 목표는 **공통 예제 한 곳을 바꾸면 영향을 받는 장표·메모·실습 셀을 찾고, 수정안과 검증 기록을 함께 준비하는 것**이다.
+
+첫 적용 후보는 W6 PPO의 Gridworld다. 이전 확률 `0.25`, 새 확률 `0.30`과 `0.40`을 공통 입력으로 두고, 장표와 실습이 Ratio `1.2`와 `1.6`을 일관되게 표시하는지 대조한다. 바뀐 장표와 새 CPU Kernel의 실행 기록을 함께 남기고, 교육팀장이 내용과 난이도를 검토해 학생용 판본을 결정한다.
 
 [SHAPE 교육 로드맵](https://www.snu-shape.com/roadmap/education) · [OpenAI 쇼케이스 교육 PR #12](https://github.com/shan1343/shape-openai-showcase/pull/12)
