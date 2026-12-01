@@ -55,7 +55,7 @@
 
 ### 발표 블록
 
-#10이 [발표 진행안](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/submission/stage.md)의 5:00–8:00에 그대로 쓰도록 만든 장면이다.
+#10이 [발표 진행안](submission/stage.md)의 5:00–8:00에 그대로 쓰도록 만든 장면이다.
 
 | 순서 | 발표자가 할 말 | 열 화면 | 끊기면 |
 | --- | --- | --- | --- |
