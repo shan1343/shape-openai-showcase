@@ -154,7 +154,7 @@ def repository_context():
     lines = [
         "# SHAPE 발표 레포",
         "SHAPE가 해 온 활동에서 학생이 AI와 만든 과정이나 결과를 골라 다른 부원에게 소개합니다.",
-        "main의 README와 파일 구조, 공통 지침을 확인한 뒤 네 PR에서 작업이 어떻게 이어지는지 보세요.",
+        "main의 팀 작업 안내와 파일 구조, 공통 지침을 확인한 뒤 네 PR에서 작업이 어떻게 이어지는지 보세요. 루트 README는 외부 공개용 제출본입니다.",
     ]
     try:
         ref = fetch("/git/ref/heads/main")["object"]["sha"]
@@ -163,7 +163,8 @@ def repository_context():
         ref = "main"
         lines.append("main 판본 조회 실패 · 아래 링크에서 현재 내용을 여세요.")
     lines.extend([
-        f"README · {GITHUB}/blob/{ref}/README.md",
+        f"팀 작업 안내 · {GITHUB}/blob/{ref}/docs/team-guide.md",
+        f"공개 README · {GITHUB}/blob/{ref}/README.md",
         f"파일 트리 · {GITHUB}/tree/{ref}",
         f"공통 지침 · {GITHUB}/blob/{ref}/AGENTS.md",
     ])
