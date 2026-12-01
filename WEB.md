@@ -27,7 +27,7 @@
 
 ### 학생이 내린 판단
 
-- **승인 병목을 없앴다.** 첫 판(8월)은 운영진이 신청을 하나씩 승인했다. 부원이 100명 가까이 되는 동아리에서 예약 담당 한 사람이 매번 승인하는 구조를 줄이기로 하고, 8월 29일 “장비 예약을 스스로 굴러가게 하고, 겹친 신청만 사람에게 남긴다”는 변경을 넣었다. 이어서 10월 28일부터는 모든 예약을 선착순 즉시 확정으로 바꿨다. 라이센스·사용 제한·캘린더 겹침은 서버가 확인하고, 사람은 사진 기록 누락만 경고·정지로 관리한다.
+- **승인 병목을 없앴다.** 첫 판(8월)은 운영진이 신청을 하나씩 승인했다. 2기 부원 70명([동아리 홈](https://www.snu-shape.com/) 공개값)이 장비를 나눠 쓰는데 예약 담당 한 사람이 매번 승인하는 구조를 줄이기로 하고, 8월 29일 “장비 예약을 스스로 굴러가게 하고, 겹친 신청만 사람에게 남긴다”는 변경을 넣었다. 이어서 10월 28일부터는 모든 예약을 선착순 즉시 확정으로 바꿨다. 라이센스·사용 제한·캘린더 겹침은 서버가 확인하고, 사람은 사진 기록 누락만 경고·정지로 관리한다.
 - **부원이 이미 쓰는 곳으로 옮겼다.** 10월 26일부터 확정 알림을 동아리 Slack 예약 채널에 올린다. 예약마다 스레드가 생기고, 사용 전후 사진은 그 스레드 댓글로 올려도 웹 기록과 양쪽으로 맞춰진다.
 - **웹 계정이 없는 외부 팀을 받았다 (11월 12일).** 협력하는 외부 팀은 공유 구글 캘린더에만 일정을 적는다. 웹 담당이 정한 규칙은 다섯 가지다. ① AI Worker에만 있던 캘린더 연동을 OMY로 넓힌다. ② 정해진 팀 접두어로 시작하는 일정만 외부 팀의 OMY 예약으로 보고 나머지는 AI Worker 예약으로 본다. ③ 외부 예약이 OMY 두 대를 모두 막지 않도록 2호기에 기본 배정한다. ④ 접두어의 대소문자와 한글 표기 오타도 받는다. ⑤ 외부 팀은 웹 계정 없이 Slack 채널에만 초대해 사진을 올리게 한다. 첫 요청에는 대상 장비가 빠져 있었고, 대화 중 OMY라고 정정하면서 ①~④가 차례로 정해졌다.
 - **예외도 규칙으로 처리했다 (11월 14일).** RTX PRO 6000 워크스테이션 1호기는 사진 제출 의무에서 빼고, 이 때문에 받았던 과거 경고 1건을 지웠다.
@@ -42,7 +42,8 @@
 | 이번 소개 · 11월 29일 | Claude Code | 원본 커밋과 Codex 기록 대조, 운영 화면 비로그인 캡처, 이 절의 초안 작성. 공개 범위는 웹 담당이 위임한 기준(요약과 숫자만 공개하고 비공개 링크·세션 원문·내부 ID는 제외)으로 편집했다. | 이 커밋 |
 
 - **확인함:** 위 네 화면을 11월 29일 비로그인 상태에서 데스크톱(1440px)과 iPhone 13 폭으로 열었다. 운영 원본에서 즉시 확정 안내 문구(`frontend/src/lib/booking.ts`)와 Slack 연동 문서를 대조했다.
-- **확인 안 함:** 로그인 후 실제 신청·확정, Slack 메시지와 캘린더 등록은 실제 예약이 생기므로 실행하지 않았다. 지금 운영 중인 배포의 SHA도 대조하지 않았다. 예약 건수와 이용 부원 수는 운영 DB 집계를 이번 세션에서 실행하지 못해 미확인이다.
+- **확인 안 함:** 로그인 후 실제 신청·확정, Slack 메시지와 캘린더 등록은 실제 예약이 생기므로 실행하지 않았다. 예약 건수와 이용 부원 수는 운영 DB 집계를 이번 세션에서 실행하지 못해 미확인이다.
+- **운영 배포 판본 (12월 1일 확인):** 운영 백엔드의 상태 응답과 Vercel의 최신 운영 배포가 모두 비공개 원본 `4c3bb76`(12월 1일)이다. 위 커밋 집계의 기준인 `21866b6`(11월 26일) 뒤에 들어온 커밋 3개는 감사에서 찾은 결함 수정이고, 즉시 확정 안내 문구는 그대로다.
 - **공개본과 차이:** 공개 스냅숏 [`sesepark/shape-new-web@1302390`](https://github.com/sesepark/shape-new-web/tree/1302390cb3e0f9f88a256c205c98af9c209a1071)에는 Slack·외부 예약 코드가 없다. 그 부분은 운영 화면과 위 요약으로만 설명한다.
 - **로컬 샘플 주의:** 아래 ‘공개 자료로 편집한 예시’의 11월 12일 로컬 샘플은 신청 상태가 ‘대기’로 보인다. 현재 운영은 즉시 확정이므로, 샘플을 쓸 때 “로컬 샘플 화면”이라고 캡션에 적는다.
 
@@ -52,6 +53,31 @@
 - **기능과 현재 상태:** 부원은 장비 14종을 웹에서 선착순으로 예약하고 바로 확정받는다. 사용 전후 사진은 Slack 스레드나 웹에 올린다. 외부 팀의 구글 캘린더 일정도 같은 시간표에 들어온다. (2026-11-29 운영 화면 기준)
 - **ChatGPT·Codex 기여:** 11월 12~14일 Codex가 외부 팀 예약 연동, 예약 안내 문구 정리, 장비별 사진 면제를 구현·테스트·배포했다. 규칙의 범위와 예외는 학생이 대화 중 정정하며 정했다. ChatGPT 사용 기록은 이번에 확인하지 않았다.
 
+### 발표 블록
+
+#10이 [발표 진행안](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/submission/stage.md)의 5:00–8:00에 그대로 쓰도록 만든 장면이다.
+
+| 순서 | 발표자가 할 말 | 열 화면 | 끊기면 |
+| --- | --- | --- | --- |
+| 1 | “로봇 팔과 GPU 14종을 70명이 나눠 쓰는데, 처음엔 예약마다 운영진 한 사람이 승인했어요. 지금은 빈 시간을 고르면 바로 확정됩니다.” | [AI Worker 예약 양식](https://www.snu-shape.com/equipment/reserve?equipment=b1e438bc-e9e0-4870-b673-f683f7dade4b) | [11월 29일 캡처](docs/evidence/equipment-reserve-20261129.png) |
+| 2 | “라이센스·사용 제한·시간 겹침은 서버가 보고, 사람은 사진 기록이 빠진 경우만 봅니다.” | 같은 화면의 **예약 규칙** 버튼 | 위 ‘학생이 내린 판단’ 목록 |
+| 3 | “웹 계정이 없는 외부 팀 규칙은 Codex와 대화하며 정했는데, 요청을 네 번 고쳤습니다.” | 위 ‘AI가 맡은 일과 확인 범위’ 표 | 같은 표 |
+
+로그인한 화면은 쓰지 않는다. 회원 이름과 예약자 정보가 보이기 때문이다.
+
+## 입구 지도 · 2026-12-01
+
+운영 사이트(`4c3bb76`)의 모든 고정 경로를 로그아웃한 브라우저로 열어 누가 무엇을 볼 수 있는지 나눴다. 처음 온 학생에게 보낼 링크는 ‘공개’ 열에서만 고른다.
+
+| 구분 | 경로 | 로그아웃 상태에서 보이는 것 |
+| --- | --- | --- |
+| 공개 | 홈, [동아리 소개](https://www.snu-shape.com/about)·인사말·조직도·[부원](https://www.snu-shape.com/members)·협력기관·연락·오시는 길, [보유 장비](https://www.snu-shape.com/equipment)와 장비 상세, [소식](https://www.snu-shape.com/news)·[언론보도](https://www.snu-shape.com/news/press), [로드맵](https://www.snu-shape.com/roadmap) 네 갈래, [SHAPE-UP 결과물](https://www.snu-shape.com/shape-up), [관련 링크](https://www.snu-shape.com/links), 영문 [Research](https://www.snu-shape.com/research) 일곱 쪽 | 내용 전체 |
+| 공개 화면 · 회원 동작 | [예약 양식](https://www.snu-shape.com/equipment/reserve?equipment=b1e438bc-e9e0-4870-b673-f683f7dade4b) | 시간표는 열리고 “예약 신청은 로그인한 승인 회원만 할 수 있습니다”가 보인다. |
+| 공개 화면 · 회원 자료 | [SHAPE 자료](https://www.snu-shape.com/resources), [교육 자료](https://www.snu-shape.com/education-materials) | 공개 자료만 보인다. “회원 전용 자료는 로그인 후 확인하세요.” 교육 자료는 빈 목록이다. |
+| 회원 | [예약 현황](https://www.snu-shape.com/equipment/status), 결과물 올리기, 마이페이지 | “로그인이 필요합니다. Google 로그인 후 운영진 승인을 기다려 주세요.” |
+| 회원 · 로그인으로 이동 | 지원서(`/apply`), 내 지원서 | 로그인 화면으로 넘어간다. |
+| 운영진 | 운영진 관리(`/admin`) | 로그인 안내. 로그인 뒤에도 운영진 권한이 있어야 열린다. |
+
 ## 네 경로 점검 · 2026-11-30
 
 총괄이 11월 29일 지정한 다음 범위다. 11월 30일 운영 사이트를 비로그인 데스크톱(1440px)으로 열었고, 바깥 도착지는 익명 요청으로 확인했다. 회원 화면은 이번에 열지 못했다.
@@ -60,7 +86,7 @@
 | --- | --- | --- | --- |
 | 대회 → 공개 성과 | [대회 로드맵](https://www.snu-shape.com/roadmap/competition)에서 ‘2026 마트 기반 환경 휴머노이드 챌린지 본선 (대구 EXCO) 11. 13.–11. 14.’ → [서울대 기계공학부 학부뉴스 11월 25일](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11088/?mod=document&uid=22492) | 모두 공개 | **도착.** 공지에 ‘제21회 국제로봇콘테스트’의 ‘마트 환경 기반 휴머노이드 로봇 경진대회’ 종합 우승, 시뮬레이션 293.8/300점과 실물 경기 1위, 학부생 8명 팀이 적혀 있다. 단, 사이트 안에는 이 결과로 가는 링크가 없다. 아래 ‘사이트에서 어긋난 곳’ 1·2를 본다. |
 | SHAPE-UP → 팀 결과 | [SHAPE-UP 로드맵](https://www.snu-shape.com/roadmap/shape-up)(정기 미팅 1~7, 1월 30일 Demo Day) → [SHAPE-UP 결과물](https://www.snu-shape.com/shape-up) · [관련 링크](https://www.snu-shape.com/links)의 [SHAPE GitHub](https://github.com/snu-shape) | 결과물 화면은 공개. 팀 저장소는 조직 회원만 | **보류.** 결과물 화면과 [영문 Projects](https://www.snu-shape.com/research/projects)는 비어 있다. GitHub 조직의 `2026-2-shape-up-*` 저장소 5개는 모두 비공개이고, 익명에게는 공개 저장소 4개(`ai_worker`, `cyclo_lab`, `unitree_rl_gym_mimic`, `humanoid-challenge-env`)만 보인다. 2026-2 팀 결과는 1월 최종 제출 전이라, 12월 15일 제출본에는 일정과 진행 방식까지만 쓸 수 있다. |
-| 교육 → 교육자료 | [교육 로드맵](https://www.snu-shape.com/roadmap/education) W8 ‘모방학습 ②’(11. 26.) → [교육 자료](https://www.snu-shape.com/education-materials) | 자료 목록은 로그인한 회원만 | **보류.** 비로그인 목록은 비어 있다. 운영 원본에서 교육자료는 자료실(`resources`)의 한 종류이고 로드맵 회차를 가리키는 필드가 없어, 같은 회차인지는 자료 제목으로만 맞출 수 있다. 교육 원본 저장소(비공개)의 11월 기록은 SO-101 Reach 강화학습 실습이고 W8 모방학습 자료는 찾지 못했다. 회차 대조는 교육 담당이 [#12](https://github.com/shan1343/shape-openai-showcase/pull/12)에서 확인한다. |
+| 교육 → 교육자료 | [교육 로드맵](https://www.snu-shape.com/roadmap/education) W8 ‘모방학습 ②’(11. 26.) → [교육 자료](https://www.snu-shape.com/education-materials) | 자료 목록은 로그인한 회원만 | **보류.** 비로그인 목록은 비어 있다. 운영 원본에서 교육자료는 자료실(`resources`)의 한 종류이고 로드맵 회차를 가리키는 필드가 없어, 같은 회차인지는 자료 제목으로만 맞출 수 있다. 교육 원본 저장소(비공개)의 11월 기록은 SO-101 Reach 강화학습 실습이고 W8 모방학습 자료는 찾지 못했다. 회차 대조는 교육 담당이 [#12](https://github.com/shan1343/shape-openai-showcase/pull/12)에서 확인한다. 11월 29일 팀원이 남긴 [빈 교육 자료 목록](docs/evidence/education-materials-20261129.png)과 [W8 회차 창](docs/evidence/education-week8-20261129.png)도 같은 상태다. 로드맵 회차에는 참여 부원이 기록돼 있지 않다. |
 | 연구 소개 → 연구 웹 | [Research](https://www.snu-shape.com/research) → [Robots](https://www.snu-shape.com/research/robots) · [Software](https://www.snu-shape.com/research/software) · [Team](https://www.snu-shape.com/research/team) · [Publications](https://www.snu-shape.com/research/publications) | 모두 공개 | **도착, 일부 빈 화면.** Robots에는 AI Worker 등 실제 보유 플랫폼의 사양과 이용 조건이, Software에는 마트 챌린지와 RoboCup@Home이 함께 쓰는 모듈 구성이 있다. Publications는 논문·대회 제출물·대회 결과가 모두 비어 있다. G1 연구 웹은 [#13](https://github.com/shan1343/shape-openai-showcase/pull/13)의 자료로 잇는다. |
 
 ### 사이트에서 어긋난 곳
@@ -69,7 +95,7 @@
 
 1. 마트 챌린지 종합 우승(11월 13~14일)이 [SHAPE 뉴스](https://www.snu-shape.com/news)(마지막 글 11월 6일)와 [언론보도](https://www.snu-shape.com/news/press)(마지막 기사 9월 1일)에 없다.
 2. [Publications](https://www.snu-shape.com/research/publications)의 ‘Competition results’가 “No results available”이다.
-3. [Research](https://www.snu-shape.com/research)의 “70 MEMBERS”는 코드에 고정된 대체값이고, [Team](https://www.snu-shape.com/research/team)은 “49 members.”다.
+3. [Research](https://www.snu-shape.com/research)의 “70 MEMBERS”와 [Team](https://www.snu-shape.com/research/team)의 “49 members.”가 다르다. 12월 1일 다시 보니 오류는 아니다. 70은 국문 홈이 공개한 2기 부원 수(정회원 30·준회원 40)이고, 49는 부원 카드가 등록된 사람 수다. 제출본에는 홈의 70명을 쓴다.
 4. 대회 로드맵의 일정 이름이 ‘마트 **환경 기반**’(기술지원)과 ‘마트 **기반 환경**’(예선·본선)으로 섞여 있다. 공식 명칭은 ‘마트 환경 기반 휴머노이드 로봇 경진대회’다.
 
 ### 다음 사례 후보
@@ -109,7 +135,7 @@
 
 [공통 원본과 확인 범위](README.md#원본과-확인-범위)에서 블록별 원본과 공개 범위를 확인한다.
 
-- 팀이 11월 27일 안내한 최신 확인 경로는 [snuhumanoid/shape_new_web](https://github.com/snuhumanoid/shape_new_web)이다. 11월 29일 익명 및 당시 작업 계정에서 404였으며 사유는 미확인이다. 특정 구현이나 배포 버전을 인용할 때는 접근 가능한 팀원이 해당 브랜치·커밋·파일과 배포 확인 범위를 살펴보고, #11에 승인된 요약을 남긴다.
+- 팀이 11월 27일 안내한 최신 확인 경로는 [snuhumanoid/shape_new_web](https://github.com/snuhumanoid/shape_new_web)이다. 동아리 조직의 비공개 운영 원본이라 익명으로는 404다. 웹 담당 계정으로는 열리고, 이 문서의 커밋 집계와 배포 판본은 그 계정으로 확인했다. 특정 구현이나 배포 버전을 인용할 때는 접근 가능한 팀원이 해당 브랜치·커밋·파일과 배포 확인 범위를 살펴보고, #11에 승인된 요약을 남긴다.
 - 운영 화면의 안내를 직접 인용하고, 구현을 설명할 때는 그 기능의 공개 스냅숏을 확인한다. 운영 예약 양식에는 상세 내용이 Slack 예약 스레드에 표시된다는 안내가 있다. 로봇 예약에는 공유 캘린더 자동 반영 안내도 있다. `sesepark/shape-new-web`의 11월 28일 main `1302390cb3e0f9f88a256c205c98af9c209a1071`에서는 예약 자격, 접수, 승인 상태, 웹 알림의 구현을 확인했다. 운영 화면의 안내와 공개 코드의 구현을 각각 인용하고, 실제 Slack 발송·캘린더 생성이나 운영 배포 SHA는 대응하는 기존 기록이 확인될 때만 설명한다. [운영 예약 양식](https://www.snu-shape.com/equipment/reserve?equipment=b1e438bc-e9e0-4870-b673-f683f7dade4b) · [공개 스냅숏](https://github.com/sesepark/shape-new-web/tree/1302390cb3e0f9f88a256c205c98af9c209a1071) · [예약 접수](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/routers/member.py#L540) · [승인·반려](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/routers/admin.py#L689) · [웹 알림](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/notifications.py)
 
 ## 흩어진 기록에서 발표할 일을 찾는 순서
