@@ -3,7 +3,9 @@
 SHAPE는 서울대학교 기계공학부 소속 휴머노이드 로봇 동아리다. 2026년 4월에 창립했고 2기 부원은 70명(정회원 30·준회원 40)이다([동아리 홈](https://www.snu-shape.com/), 12월 1일 기준). 학기마다 신입 부원을 위한 로봇·AI 수업을 열고, 로봇 팔과 GPU 장비를 함께 쓴다. 이 레포는 학생들이 AI와 함께 바꾼 두 가지 일을 보여 준다.
 
 1. **[수업 준비](#1-수업-준비--강사가-짚은-숫자를-학생이-직접-바꾼다)** · 교육팀이 한 학기 커리큘럼을 Codex와 설계했다. 매주 장표·발표자 메모·실습 코드가 같은 예제 숫자를 쓰게 만들고 서로 맞는지 검산하는 일을 Codex에 맡겼다. 한 번 고친 설명 방식은 다음 주차에도 다시 쓴다.
-2. **[장비 운영](#2-장비-운영--운영진-승인-없이-돌아가는-예약)** · 장비 예약 담당 학생이 운영진 승인 단계를 없애고, 무엇을 서버가 확인하고 무엇을 사람에게 남길지 정했다. 동아리 웹 커밋의 절반 가까이(215개 중 103개)를 Claude Code와 함께 썼고, 11월의 외부 팀 예약 연동 등은 Codex가 구현했다.
+2. **[장비 운영](#2-장비-운영--운영진-승인-없이-돌아가는-예약)** · 장비 예약 담당 학생이 운영진 승인 단계를 없애고, 무엇을 서버가 확인하고 무엇을 사람에게 남길지 정했다. 웹 계정이 없는 외부 팀의 예약 규칙은 학생이 Codex와 대화하며 정했고, 구현·테스트·배포는 Codex가 맡았다. 동아리 웹의 바탕은 Claude Code와 함께 만들었다(커밋 215개 중 103개).
+
+> **1분 안에 해 보기** · [Colab에서 W4 예제](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb)를 열고 첫 코드 셀의 `BANK_QUERY = 1.0`을 `2.0`으로 바꿔 실행한다. `money`의 비중이 `0.7054`에서 `0.8789`로 바뀐다. 교육팀이 Codex로 강의 장표·발표자 메모·실습 코드를 같은 숫자로 만든 예제다. 여러분 동아리에서 따라 할 방법은 [맨 아래](#여러분-동아리에서-해-볼-것)에 있다.
 
 ## 1. 수업 준비 · 강사가 짚은 숫자를 학생이 직접 바꾼다
 
@@ -13,7 +15,7 @@ SHAPE는 서울대학교 기계공학부 소속 휴머노이드 로봇 동아리
 
 *W4 Attention 수업. 왼쪽은 강의 장표와 발표자 메모 발췌, 오른쪽은 같은 예제를 실행한 공개 노트북 출력이다.*
 
-**직접 바꿔 보기.** [Colab에서 W4 예제](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb)를 열고 첫 코드 셀을 실행하면 `bank`가 `money`에 주는 비중(`money Weight`)이 `0.7054`로 나온다. `BANK_QUERY = 1.0`을 `2.0`으로 바꿔 다시 실행하면 `0.8789`가 된다. 강사가 장표로 설명한 계산을 학생이 손으로 바꿔 볼 수 있다. Colab에서 실행하려면 Google 로그인이 필요하다. 코드는 Python 표준 라이브러리(`math`)만 쓰므로 [GitHub에서 노트북](https://github.com/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb)의 코드 셀을 복사해 아무 Python에서 실행해도 같은 값이 나온다.
+**직접 바꿔 보기.** 수업 실습을 쇼케이스용으로 옮긴 공개 노트북이다. [Colab에서 W4 예제](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb)를 열고 첫 코드 셀을 실행하면 `bank`가 `money`에 주는 비중(`money Weight`)이 `0.7054`로 나온다. `BANK_QUERY = 1.0`을 `2.0`으로 바꿔 다시 실행하면 `0.8789`가 된다. 강사가 장표로 설명한 계산을 학생이 손으로 바꿔 볼 수 있다. Colab에서 실행하려면 Google 로그인이 필요하다. 코드는 Python 표준 라이브러리(`math`)만 쓰므로 [GitHub에서 노트북](https://github.com/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb)의 코드 셀을 복사해 아무 Python에서 실행해도 같은 값이 나온다.
 
 **교육팀이 정한 것**
 - **계산은 학생이 손으로 따라갈 수 있어야 한다.** W3에서 신입 부원이 행렬 곱과 연쇄 법칙을 직접 따라가도록 중간 계산을 SHAPE 예제로 풀어 여러 장에 나눴다.
@@ -37,6 +39,8 @@ SHAPE는 양팔 로봇 AI Worker, 로봇 팔 OMY 두 대, GPU 워크스테이션
 3. **이 장비 예약하기**를 누르면 예약 양식이 열린다. **예약 규칙** 버튼에서 사진 기록과 정지 규칙을 본다.
 
 **예약 담당 학생이 정한 것**
+
+날짜는 동아리 웹 저장소에 해당 변경이 들어간 날이다.
 
 | 날짜 | 결정 |
 | --- | --- |
@@ -91,9 +95,4 @@ SHAPE는 11월 13–14일 대구 EXCO에서 열린 제21회 국제로봇콘테�
 
 ## 팀 작업 기록
 
-이 README와 발표자료는 SHAPE 쇼케이스 팀 네 명이 PR에서 나눠 만든 결과를 한데 엮은 것이다. 작업 과정은 아래에 그대로 남아 있다.
-
-- [팀 작업 안내](docs/team-guide.md)와 [공통 지침](AGENTS.md): 역할, 일정, 인계 방식
-- 영역별 작업 기록: [웹](WEB.md) · [통합 편집](04-integration.md) · [G1 연구](G1.md)
-- 제출 준비: [신청 폼 답변](submission/form-answers.md) · [검수 묶음](submission/review.md) · [발표 진행안](submission/stage.md)
-- 작업 PR: [통합 #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [웹 #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [교육 #12](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 #13](https://github.com/shan1343/shape-openai-showcase/pull/13)
+이 README와 발표자료는 SHAPE 쇼케이스 팀 네 명이 나눠 만든 결과를 엮은 것이다. 역할 분담과 인계, 검수 기록은 [팀 작업 안내](docs/team-guide.md)와 [통합 PR #10](https://github.com/shan1343/shape-openai-showcase/pull/10)에 남아 있다.

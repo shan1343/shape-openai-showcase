@@ -3,7 +3,10 @@
 Clones template slides, swaps text while keeping each run's formatting, adds
 pictures, speaker notes, and two hidden slots (education final, G1) for later.
 
-usage: python tools/build_deck.py TEMPLATE IMGDIR OUT.pptx
+usage: python tools/build_deck.py TEMPLATE IMGDIR OUT.pptx [--with-slots]
+
+--with-slots appends two hidden slides marking where the education (#12) and G1 (#13)
+scenes go. The published deck is built without them.
 
 TEMPLATE is the SHAPE official deck template (shape-ppt-template-2026-09.pptx, kept by
 the club, not in this repo). IMGDIR holds the education images from #12
@@ -17,10 +20,14 @@ import sys
 from PIL import Image
 from pptx import Presentation
 from pptx.oxml.ns import qn
+from pptx.enum.text import PP_ALIGN
 from pptx.util import Emu, Inches
 
 TEMPLATE, IMGDIR, OUT = sys.argv[1:4]
+WITH_SLOTS = "--with-slots" in sys.argv[4:]
 REPO = "https://github.com/shan1343/shape-openai-showcase"
+COLAB = ("https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/"
+         "ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb")
 
 prs = Presentation(TEMPLATE)
 src = list(prs.slides)
@@ -94,6 +101,24 @@ def picture(slide, path, left, top, width, height, remove=None):
     slide.shapes.add_picture(path, left + (width - pw) // 2, top + (height - ph) // 2, pw, ph)
 
 
+def qr(slide, url, left, top, size):
+    import qrcode
+    path = f"{IMGDIR}/qr-{abs(hash(url))}.png"
+    img = qrcode.make(url, border=2)
+    img.save(path)
+    slide.shapes.add_picture(path, left, top, size, size)
+
+
+def caption(slide, text, left, top, width, ref):
+    """A one-line text box styled like ref's first run."""
+    box = slide.shapes.add_textbox(left, top, width, Inches(0.35))
+    box.text_frame.text = text
+    run = box.text_frame.paragraphs[0].runs[0]
+    rpr = ref.text_frame.paragraphs[-1].runs[0]._r.find(qn("a:rPr"))
+    run._r.replace(run._r.get_or_add_rPr(), copy.deepcopy(rpr))
+    return box
+
+
 def notes(slide, text):
     slide.notes_slide.notes_text_frame.text = text
 
@@ -157,10 +182,13 @@ box = shape(s, "사진 자리")
 picture(s, f"{IMGDIR}/w4-ppt-colab.png", box.left, box.top, box.width, box.height, remove=box)
 fill(shape(s, "사진 설명"), [
     (0, ["같은 숫자, 세 가지 자료"]),
-    (1, ["Codex가 강의 장표·발표자 메모·Colab 실습을 같은 예제로 만들고, 셋의 계산이 맞는지 검산했습니다."]),
+    (1, ["Codex가 장표·발표자 메모·실습 코드를 같은 예제로 만들고 계산을 맞췄습니다. 공개 노트북은 그 실습을 쇼케이스용으로 옮긴 판입니다."]),
     (2, ["직접 바꿔 보기"]),
-    (3, ["BANK_QUERY를 1.0에서 2.0으로 바꾸면 bank가 money에 주는 비중이 0.7054에서 0.8789로 커집니다."]),
+    (3, ["BANK_QUERY를 1.0에서 2.0으로 바꾸면 money의 비중이 0.7054에서 0.8789로 커집니다."]),
 ])
+desc = shape(s, "사진 설명")
+qr(s, COLAB, Inches(11.6), Inches(5.55), Inches(0.9))
+caption(s, "Colab에서 직접 열기 →", Inches(9.05), Inches(5.85), Inches(2.45), desc).text_frame.paragraphs[0].alignment = PP_ALIGN.RIGHT
 notes(s, "장표에서 강사가 짚는 숫자는 0.7054입니다. 학생은 Colab에서 Query 하나를 1에서 2로 바꿔 봅니다. 0.8789가 됩니다. 설명을 들은 계산을 자기 손으로 바꿔 보는 거죠.\n[화면] 시간이 되면 Colab에서 BANK_QUERY = 2.0으로 바꿔 실행한다. 런타임은 미리 연결해 둔다. 네트워크가 안 되면 이 장의 그림 오른쪽 출력으로 같은 말을 한다.")
 
 # 7 W3 피드백
@@ -282,7 +310,7 @@ rows = [
     ("사례", "도구", "한 일", "근거"),
     ("수업 준비", "Codex", "일정·자료 후보 비교, 장표·메모·실습 코드 제작, 계산 대조, 렌더 비교", "교육 사례 페이지, 공개 노트북"),
     ("장비 운영", "Claude Code", "동아리 웹 커밋 215개 중 103개 공동 작성, 자동 확정 첫 단계", "커밋의 공동작성 표시"),
-    ("장비 운영", "Codex", "11월 12~14일 외부 팀 연동, 안내 문구, 사진 면제, 운영 배포", "Codex 세션 기록, 커밋 6개"),
+    ("장비 운영", "Codex", "11월 4일·12–14일 예약 오류 전수조사, 외부 팀 연동, 안내 문구, 사진 면제, 운영 배포", "Codex 세션 기록, 커밋 6개"),
     ("두 사례", "ChatGPT", "쓰지 않았습니다", "—"),
 ]
 for ri, row in enumerate(rows):
@@ -304,7 +332,7 @@ for ri, row in enumerate(rows):
                 run._r.replace(run._r.find(qn("a:rPr")), copy.deepcopy(ref_rpr))
 for ci, w in enumerate([1.5, 1.6, 5.6, 3.0]):
     tbl.columns[ci].width = Inches(w)
-one(shape(s, "표 설명"), "10월의 Slack 연동·즉시 확정 커밋은 어떤 도구를 썼는지 기록이 없어 표에서 뺐습니다.")
+one(shape(s, "표 설명"), "9월 21일–11월 5일(10월 Slack 연동·즉시 확정 포함)과 11월 20–21일 커밋은 어떤 도구를 썼는지 기록이 없어 표에서 뺐습니다.")
 notes(s, "AI가 한 일과 확인한 범위는 도구별로 나눠 적었습니다. 수업은 Codex와 만들었고, 웹은 커밋의 절반 가까이를 Claude Code와 썼고 11월 외부 팀 연동은 Codex가 했습니다. 확인하지 못한 건 확인하지 못했다고 적었어요.")
 
 # 17 해 볼 것
@@ -324,28 +352,30 @@ one(shape(s, "Text Placeholder 2"), "github.com/shan1343/shape-openai-showcase")
 btn = shape(s, "단추")
 one(btn, "레포 열기")
 btn.click_action.hyperlink.address = REPO
+qr(s, REPO, Inches(10.3), Inches(2.6), Inches(2.0))
 notes(s, "README에 오늘 본 화면과 근거, 확인한 범위가 그대로 있습니다. 감사합니다.")
 
-# 숨긴 자리는 맨 끝에 둔다(쪽 번호가 건너뛰지 않게)
-# 9 교육 최종본 자리 (숨김)
-s = dup(5)
-one(shape(s, "제목"), "[숨김] 교육 최종본 자리")
-fill(shape(s, "본문"), [
-    (0, ["교육 #12 최종본이 오면 이 장을 8번 장(제작 지침) 뒤로 옮겨 담당자가 고른 장면 하나를 넣고 숨김을 푼다. 실습 재사용이나 LeRobot SO-101 적용처럼 새로 확인된 장면이 후보다."]),
-    (1, ["넣기 전에 확인할 것: 공개 가능한 판본과 쪽, 당시 Codex·ChatGPT가 한 일의 근거, 수업에서 실제로 쓴 범위. 자리와 순서는 submission/review.md의 ‘교육·G1 추가 통합’을 따른다."]),
-])
-hide(s)
-notes(s, "숨긴 장. 발표 모드에서는 보이지 않는다.")
+# 숨긴 자리는 맨 끝에 둔다(쪽 번호가 건너뛰지 않게). 공개본에는 넣지 않는다.
+if WITH_SLOTS:
+    # 9 교육 최종본 자리 (숨김)
+    s = dup(5)
+    one(shape(s, "제목"), "[숨김] 교육 최종본 자리")
+    fill(shape(s, "본문"), [
+        (0, ["교육 #12 최종본이 오면 이 장을 8번 장(제작 지침) 뒤로 옮겨 담당자가 고른 장면 하나를 넣고 숨김을 푼다. 실습 재사용이나 LeRobot SO-101 적용처럼 새로 확인된 장면이 후보다."]),
+        (1, ["넣기 전에 확인할 것: 공개 가능한 판본과 쪽, 당시 Codex·ChatGPT가 한 일의 근거, 수업에서 실제로 쓴 범위. 자리와 순서는 submission/review.md의 ‘교육·G1 추가 통합’을 따른다."]),
+    ])
+    hide(s)
+    notes(s, "숨긴 장. 발표 모드에서는 보이지 않는다.")
 
-# 15 G1 자리 (숨김)
-s = dup(5)
-one(shape(s, "제목"), "[숨김] G1 연구 장면 자리")
-fill(shape(s, "본문"), [
-    (0, ["G1 #13 판본이 오면 이 장을 ‘AI가 한 일’ 장 앞으로 옮겨 연구 장면 하나를 넣고 숨김을 푼다. 이 장이 들어가면 ‘AI가 한 일’ 설명은 한 문장으로 줄인다."]),
-    (1, ["넣기 전에 확인할 것: 공동저자의 공개 동의, 투고·채택과 시뮬레이션·실물 중 확인한 단계, 원저자 결과와 팀이 한 일의 구분, 당시 AI 기여 근거. 특히 ChatGPT를 쓴 장면이면 폼의 ChatGPT 문항도 함께 고친다."]),
-])
-hide(s)
-notes(s, "숨긴 장. 발표 모드에서는 보이지 않는다.")
+    # 15 G1 자리 (숨김)
+    s = dup(5)
+    one(shape(s, "제목"), "[숨김] G1 연구 장면 자리")
+    fill(shape(s, "본문"), [
+        (0, ["G1 #13 판본이 오면 이 장을 ‘AI가 한 일’ 장 앞으로 옮겨 연구 장면 하나를 넣고 숨김을 푼다. 이 장이 들어가면 ‘AI가 한 일’ 설명은 한 문장으로 줄인다."]),
+        (1, ["넣기 전에 확인할 것: 공동저자의 공개 동의, 투고·채택과 시뮬레이션·실물 중 확인한 단계, 원저자 결과와 팀이 한 일의 구분, 당시 AI 기여 근거. 특히 ChatGPT를 쓴 장면이면 폼의 ChatGPT 문항도 함께 고친다."]),
+    ])
+    hide(s)
+    notes(s, "숨긴 장. 발표 모드에서는 보이지 않는다.")
 
 # remove the original template slides
 sld = prs.slides._sldIdLst
@@ -353,5 +383,10 @@ for sid in list(sld)[:N_TEMPLATE]:
     prs.part.drop_rel(sid.rId)
     sld.remove(sid)
 
+cp = prs.core_properties
+cp.title = "SHAPE · OpenAI 쇼케이스 발표자료 (2026.12.22)"
+cp.author = "SHAPE"
+cp.subject = "Codex로 수업을 준비하고, AI와 만든 웹으로 장비를 나눕니다"
+cp.keywords = "SHAPE, OpenAI Student Collective, Codex"
 prs.save(OUT)
 print("slides", len(prs.slides), "hidden", sum(1 for s in prs.slides if s._element.get("show") == "0"))
