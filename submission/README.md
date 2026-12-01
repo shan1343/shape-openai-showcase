@@ -62,7 +62,7 @@ SHAPE는 양팔 로봇 AI Worker, 로봇 팔 OMY 두 대, GPU 워크스테이션
 
 ## 확인한 범위
 
-- **수업 준비:** 공개 노트북의 계산(`0.7054`, `0.8789`)을 다시 실행해 같은 값을 얻었다. 사례 페이지와 Colab 링크를 비로그인으로 열었다. 강의 원본 PPT, 제작 Skill, SO-101 교안 원문, 수업 후 학생 반응은 교육 담당의 기록을 따랐다.
+- **수업 준비:** 공개 노트북의 계산(`0.7054`, `0.8789`)을 다시 실행해 같은 값을 얻었다. 사례 페이지와 Colab 링크를 비로그인으로 열었다. 회원 전용 교육 자료실에서 W1~W8 자료의 제목·게시일·첨부 종류를 확인했다. 강의 원본 PPT, 제작 Skill, SO-101 교안 원문, 수업 후 학생 반응은 교육 담당의 기록을 따랐다.
 - **장비 운영:** 예약 화면을 비로그인 상태로 데스크톱과 iPhone 13 폭에서 열었다(11월 29일, 12월 1일). 12월 1일 운영 사이트는 비공개 저장소의 최신 커밋으로 배포돼 있었다. 실제 예약이 생기므로 로그인 후 신청·확정과 Slack·캘린더 등록은 실행하지 않았다. 예약 건수와 이용 부원 수는 아직 집계하지 않았다.
 - **공개 스냅숏과 다른 점:** 예약 담당 학생이 공개한 [`sesepark/shape-new-web@1302390`](https://github.com/sesepark/shape-new-web/tree/1302390cb3e0f9f88a256c205c98af9c209a1071)은 이전 판본이다. Slack·외부 팀 예약 코드가 없고, 로컬 샘플에서는 신청 상태가 ‘대기’로 보인다. 지금 운영 화면은 즉시 확정이다.
 
@@ -72,7 +72,7 @@ SHAPE는 양팔 로봇 AI Worker, 로봇 팔 OMY 두 대, GPU 워크스테이션
 | --- | --- | --- |
 | 학생이 직접 내린 판단은 무엇인가? | 수업: [W3 피드백을 W4에 다시 쓴 장면](https://github.com/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/README.md#w3에서-한-번-고친-설명을-w4에서도-썼다) · 장비: [예약 담당 학생이 정한 것](#2-장비-운영--운영진-승인-없이-돌아가는-예약) | 수업은 교육팀장의 요청과 고친 장표의 전후 그림, 장비는 날짜별 규칙이다. |
 | AI와 사람은 일을 어떻게 나눴나? | [AI가 한 일](#ai가-한-일) | 도구마다 확인한 근거를 따로 적었다. 근거가 없는 기간은 표에서 뺐다. |
-| 수업 자료가 실제 수업에 쓰였나? | [교육 로드맵](https://www.snu-shape.com/roadmap/education)의 W2~W8 회차와 [W4 노트북](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb) | 회차 일정은 공개돼 있고 노트북 계산은 다시 실행해 맞췄다. 수업 당일의 사용과 학생 반응은 교육 담당의 기록을 따랐다. |
+| 수업 자료가 실제 수업에 쓰였나? | [교육 로드맵](https://www.snu-shape.com/roadmap/education)의 W2~W8 회차와 [W4 노트북](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb) | 회차 일정은 공개돼 있고 노트북 계산은 다시 실행해 맞췄다. 동아리 웹의 회원 전용 교육 자료실에는 W1~W8 강의 슬라이드가 회차와 같은 제목으로 올라 있고, W4 슬라이드와 실습 노트북은 수업 당일인 10월 15일에 올라왔다(12월 1일 회원 로그인으로 확인). 학생 반응은 교육 담당의 기록을 따랐다. |
 | 예약은 실제로 운영 중인가? | [AI Worker 예약 양식](https://www.snu-shape.com/equipment/reserve?equipment=b1e438bc-e9e0-4870-b673-f683f7dade4b) | 비로그인으로 볼 수 있는 시간표와 즉시 확정 안내까지다. 예약 건수는 아직 집계하지 않았다. |
 | ChatGPT는 어디에 썼나? | [AI가 한 일](#ai가-한-일)의 ChatGPT 행 | 두 사례에서는 쓰지 않았다. |
 
