@@ -22,7 +22,7 @@ SHAPE가 이미 해 온 교육·연구·운영을 다른 학생에게 소개하�
 
 ## 네 사람이 처음 열 곳
 
-[main의 파일 목록](https://github.com/shan1343/shape-openai-showcase) → [README의 비전·일정](https://github.com/shan1343/shape-openai-showcase#readme) → [공통 지침](https://github.com/shan1343/shape-openai-showcase/blob/main/AGENTS.md) → [통합 #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [웹 #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [교육 #12](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 #13](https://github.com/shan1343/shape-openai-showcase/pull/13)
+[main의 파일 목록](https://github.com/shan1343/shape-openai-showcase) → [이 팀 안내](https://github.com/shan1343/shape-openai-showcase/blob/main/docs/team-guide.md) → [공통 지침](https://github.com/shan1343/shape-openai-showcase/blob/main/AGENTS.md) → [통합 #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [웹 #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [교육 #12](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 #13](https://github.com/shan1343/shape-openai-showcase/pull/13)
 
 총괄도 같은 순서로 시작한다. 각 PR에서 최근에 누가 무엇을 확인했고 어느 판본을 넘겼는지 살핀다. **내가 만들 결과를 다음에 누가 열고 무엇을 할 수 있어야 하는지** 답이 잡히면 자기 역할로 들어간다. 에이전트가 내 판본을 못 찾으면 그 파일이나 폴더의 위치를 내 작업 공간에서 한 번 짚어 준다. 공개 PR에는 공유 가능한 결과와 여는 법을 남긴다.
 
@@ -76,6 +76,6 @@ SHAPE가 이미 해 온 교육·연구·운영을 다른 학생에게 소개하�
 - **G1.** [공개 run7 재생기](https://sesepark.github.io/smartphone-g1-teleop/#replay)의 45.449초, 왼팔 68.8°는 제어 목표다. 실물에서 관찰한 움직임은 팀의 해당 회차 기록으로 설명한다. 연구 결과와 행사 시연은 각각 준비된 만큼 연결한다.
 - **원본 접근.** GitHub는 코드와 판본, Notion·Drive는 교안과 연구 기록, Slack은 당시 결정과 운영 기능을 확인할 곳이다. Edu 계정은 각자의 작업 도구다. 이 목록 밖에 있는 자기 교안, 개인 레포, 실험 로그, 작업 대화도 본인이 허용받은 환경에서 먼저 검색한다. 기존 판본에서 쓸 부분을 고르고 부족한 부분만 만든다. 공개 PR에는 공유 가능한 결과와 확인 범위를 넘긴다. 발표 레포의 쓰기 권한은 다른 서비스의 권한과 별개다.
 
-[웹 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/web/WEB.md) · [교육 PR](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 연구·실물 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/research/G1.md) · [통합 명세와 병합 순서](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/%ED%86%B5%ED%95%A9/04-integration.md#main-병합-규칙) · [에이전트 공통 지침](../AGENTS.md)
+[웹 명세](../WEB.md) · [교육 PR](https://github.com/shan1343/shape-openai-showcase/pull/12) · [G1 연구·실물 명세](https://github.com/shan1343/shape-openai-showcase/blob/refs/heads/work/research/G1.md) · [통합 명세와 병합 순서](../04-integration.md#main-병합-규칙) · [에이전트 공통 지침](../AGENTS.md)
 
 터미널에서는 최신 main 또는 작업 브랜치에서 `python tools/session.py 11`을 실행한다. 총괄은 10, 교육은 12, G1은 13으로 바꾼다. 모바일에서는 같은 번호의 PR을 열면 된다. [PDF 편집 원본](team-guide.html)은 A4·100%·여백 없음·머리글/바닥글 끔·배경 그래픽 켬으로 인쇄한 뒤 두 쪽과 링크를 확인한다.
