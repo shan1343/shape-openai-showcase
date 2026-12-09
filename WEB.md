@@ -1,3 +1,4 @@
+> 지난 진행 기록이다. 지금 작업 방식은 루트 AGENTS.md를 따른다.
 # 웹 · 기존 SHAPE 활동과 웹 화면 소개
 
 **#11 단독 실행** · 기존 사이트의 활동, 기능, 화면 또는 웹을 만든 과정 가운데 구성원에게 바로 보여줄 것을 고른다. 누가 무엇을 볼 수 있는지 소개 문장으로 만들고 첫 링크와 화면에서 볼 위치, 확인 범위를 #11에 남긴다. #10의 README·신청서 편집은 별도 통합 요청으로 시작한다. [웹 PR #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [통합 PR #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [행사와 제출](README.md#행사와-제출)

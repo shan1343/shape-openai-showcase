@@ -1,3 +1,4 @@
+# 지난 진행 기록이다. 지금 작업 방식은 루트 AGENTS.md를 따른다.
 """Read-only SHAPE session brief and local handoff checker (Python 3.8+)."""
 import argparse
 import base64

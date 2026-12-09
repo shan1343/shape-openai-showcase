@@ -1,3 +1,4 @@
+> 지난 진행 기록이다. 지금 작업 방식은 루트 AGENTS.md를 따른다.
 # 통합 · 12월 13일 검수, 15일 제출, 22일 발표
 
 SHAPE가 이미 해 온 활동과 그 활동을 만든 과정을 펼쳐 놓고, 동아리 구성원과 처음 보는 학생에게 보여줄 실제 장면을 고른다. 총괄은 목표와 처음 열 자료를 정한다. #10 담당은 각자 고른 결과와 제작 과정, 이번에 AI와 정리한 소개를 열어 보고 실제 원고와 화면으로 편집한다. [웹 PR #11](https://github.com/shan1343/shape-openai-showcase/pull/11) · [통합 PR #10](https://github.com/shan1343/shape-openai-showcase/pull/10) · [행사와 제출](README.md#행사와-제출)
