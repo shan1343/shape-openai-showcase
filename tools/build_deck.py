@@ -1,3 +1,4 @@
+# 지난 진행 기록이다. 지금 작업 방식은 루트 AGENTS.md를 따른다.
 """Build the SHAPE showcase deck from the official SHAPE template.
 
 Clones template slides, swaps text while keeping each run's formatting, adds
