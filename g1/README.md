@@ -1,0 +1,57 @@
+# G1 · 학부생 셋이 스마트폰 세 대로 Unitree G1 상체를 원격조작하고 KRoC 2027에 투고했다
+
+SHAPE의 G1 연구는 공개된 동작 추종 연구를 공부하는 데서 시작해 시뮬레이션, 정책 통합, 실물 원격조작으로 이어졌다. 11월 22일에는 손에 든 휴대폰 두 대와 허리 벨트의 한 대로 갠트리에 매단 G1의 상체를 실시간으로 움직였다. 이 과정을 정리한 논문을 KRoC 2027에 투고했고, 실험 기록과 웹 재생기를 공개했다.
+
+[장 조각 16–19 (PPTX)](slides/g1.pptx) · [웹 재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문·실험 기록 저장소](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657)
+
+## 16장 · G1 연구
+
+| 저장소 | 공개 범위 | 여기서 쓰는 것 |
+| --- | --- | --- |
+| [sesepark/smartphone-g1-teleop](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) | 공개 | 논문 PDF, 실물 실행 기록, 웹 재생기, [논문 수치와 근거](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/EVIDENCE.md) |
+| [sesepark/g1-project](https://github.com/sesepark/g1-project/tree/7c3c3abc7610276295ea367a6b67f00156c9f36a) | 공개 | 10월 26일 MuJoCo [시뮬레이션 기록 재생](https://github.com/sesepark/g1-project/blob/7c3c3abc7610276295ea367a6b67f00156c9f36a/docs/videos/simulation.mp4), 11월 2일 실물 원격조작 사진 |
+| [ukjae001/g1_sim2real](https://github.com/ukjae001/g1_sim2real/tree/f0ff3a69dad1d4c334d2024b2579e61fe04db55a) | 공개 | MuJoCo·강화학습 실행 환경 |
+| snu-shape/2026-2-shape-up-g1 | 비공개 | 2026년 2학기 SHAPE-UP G1 팀 저장소. 이름과 설명만 적는다 |
+
+## 17장 · 연구 흐름
+
+| 단계 | 한 일 | 근거 |
+| --- | --- | --- |
+| 문헌 | 사람 동작을 휴머노이드가 따라가게 하는 연구(SONIC, BeyondMimic, SuperMimic)를 읽었다 | [SuperMimic 원저자 코드](https://github.com/HybridRobotics/supermimic/tree/5fb92297ab4fe3d86629d9f0c635334791bb0d5f), [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) |
+| 정책 통합 | SONIC 정책을 공통 실행기와 운영 화면에 붙였다 | 팀 비공개 저장소의 Codex 브랜치 커밋(10월 17–20일) |
+| 시뮬레이션 | MuJoCo에서 10 m 주행을 통과했고, 컵 조작은 당시 10회 중 0회 성공이었다 | [g1-project 검증 표](https://github.com/sesepark/g1-project/blob/7c3c3abc7610276295ea367a6b67f00156c9f36a/README.md#verification-status) |
+| 원격조작 | 스마트폰 입력을 G1 목표 자세로 바꿔 실물에서 실행했다 | 아래 18장 |
+
+SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1 실행기·운영 화면·폰 입력에 연결하고 실물에서 확인한 것이다.
+
+## 18장 · 스마트폰 원격조작
+
+<img src="assets/teleop-web-replay-20261122.jpg" alt="11월 22일 폰 3대 실행을 다시 보는 웹 재생기 화면" width="640">
+
+*11월 22일 마지막 폰 3대 실행(run 7)의 [웹 재생기](https://sesepark.github.io/smartphone-g1-teleop/). 사람 자세와 G1 목표 자세는 추정 서버가 기록한 값이며 로봇을 측정한 값은 아니다.*
+
+| 확인한 것 | 값 | 근거 |
+| --- | --- | --- |
+| 입력 | iOS 폰 두 대(양손), Android 폰 한 대(허리 벨트) | run 7 `session.json` |
+| SONIC 목표 자세 전송 | 50 Hz, 0.35초 지연 | run 7 `sonic-live.json` |
+| 자동 정지 | 프레임 간격 0.2초 초과 시 추정 초기화, 0.5초 무전송 시 정지 | run 7 기록과 컨트롤러 결과 |
+| 마지막 실행 길이 | 컨트롤러가 168.3초 동안 프레임을 받았다 | [EVIDENCE.md 4절](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/EVIDENCE.md#4-real-robot-demonstration) |
+
+공개 재생기에서 보이는 동작은 기록 재생이다. 팀이 실물에서 확인한 동작은 11월 21일 한 팔 시연과 11월 22일 폰 3대 실행(7회)이며, 갠트리에 매단 상태의 상체 추종이다. 12월 22일 발표장 실물 시연 여부는 총괄이 20장에서 정한다. 논문 그림 2(현장 사진, 얼굴 흐림)는 [원본 저장소](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/figures/fig2_real_g1.jpg)에 링크만 두고, 발표 틀 v2의 18장에 이미 실린 그대로 쓴다.
+
+<img src="assets/teleop-system-20261125.png" alt="폰 입력에서 G1 컨트롤러까지의 실시간 파이프라인 그림" width="560">
+
+*논문 그림 1. 폰 IMU 수신부터 시간 동기화, IMUCoCo 자세 추정, 팔 방향 IK, SONIC 컨트롤러까지. 설정값만 담은 손 그림이다.*
+
+## 19장 · KRoC 2027
+
+<img src="assets/kroc2027-paper-p1-20261125.png" alt="KRoC 2027 투고 원고 첫 쪽" width="420">
+
+*투고 원고 첫 쪽(11월 25일 판본). 제목 "손에 든 스마트폰으로 G1 휴머노이드 상체 원격조작 / Hand-Held Smartphone Teleoperation of a G1 Humanoid Upper Body", 저자 안상현·강재욱·박세환.*
+
+상태는 **투고**다. 공개 저장소의 [논문 안내](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/paper/README.md)에 11월 25일 판본을 투고용으로 저자에게 보냈다고 적혀 있다. 채택·발표 여부는 아직 확인하지 않았다.
+
+## 도구 기록
+
+- **당시(10–11월):** 정책 통합 커밋은 팀 비공개 저장소의 `codex/` 브랜치에 있다(10월 17–20일). 논문 공부에 ChatGPT를 쓴 기록은 이번에 찾지 못해 17장에서 ChatGPT 표시를 뺐다.
+- **이번 발표 편집(12월 11일):** 웹 담당이 공개 저장소의 논문·EVIDENCE·재생기를 대조해 장 조각과 이 문서를 만들었다. 논문 첫 쪽은 공개 PDF에서 렌더링했다.
