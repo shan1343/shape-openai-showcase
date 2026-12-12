@@ -15,12 +15,15 @@ SHAPE의 G1 연구는 공개된 동작 추종 연구를 공부하는 데서 시�
 
 ## 17장 · 연구 흐름
 
-| 단계 | 한 일 | 근거 |
+| 날짜 | 한 일과 판단 | 근거 |
 | --- | --- | --- |
-| 문헌 | 사람 동작을 휴머노이드가 따라가게 하는 연구(SONIC, BeyondMimic, SuperMimic)를 읽었다 | [SuperMimic 원저자 코드](https://github.com/HybridRobotics/supermimic/tree/5fb92297ab4fe3d86629d9f0c635334791bb0d5f), [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) |
-| 정책 통합 | SONIC 정책을 공통 실행기와 운영 화면에 붙였다 | 팀 비공개 저장소의 Codex 브랜치 커밋(10월 17–20일) |
-| 시뮬레이션 | MuJoCo에서 10 m 주행을 통과했고, 컵 조작은 당시 10회 중 0회 성공이었다 | [g1-project 검증 표](https://github.com/sesepark/g1-project/blob/7c3c3abc7610276295ea367a6b67f00156c9f36a/README.md#verification-status) |
-| 원격조작 | 스마트폰 입력을 G1 목표 자세로 바꿔 실물에서 실행했다 | 아래 18장 |
+| 10월 13일 | 처음부터 새로 만들기보다 공개 모델 SONIC을 G1에서 돌려 병목을 찾기로 회의에서 정했다 | 팀 회의록, [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) |
+| 10월 17–20일 | SONIC 정책을 공통 실행기와 운영 화면에 붙였다 | 팀 비공개 저장소의 `codex/` 브랜치 커밋 |
+| 10월 26일 | MuJoCo에서 10 m 주행을 통과했고, 컵 조작은 10회 중 0회였다. 못 한 항목도 보고서에 남겼다 | [g1-project 검증 표](https://github.com/sesepark/g1-project/blob/7c3c3abc7610276295ea367a6b67f00156c9f36a/README.md#verification-status) |
+| 10월 30일–11월 2일 | 행사용 플레이어에 SONIC과 BeyondMimic을 넣고 시뮬레이션에서 정책 전환 3회를 확인했다. 점프는 실물에 올리지 않았다 | 팀 저장소 커밋(11월 2일) |
+| 11월 이후 | 후속 논문 후보 4편 중 [SuperMimic](https://github.com/HybridRobotics/supermimic/tree/5fb92297ab4fe3d86629d9f0c635334791bb0d5f)·SONIC-K1을 먼저 읽고 하나를 재현하기로 했다 | 발표 준비 계획 문서 |
+| 11월 16일 | 큰 논문 재현은 열흘 일정에 무리라고 보고, 휴대폰 입력을 G1에 잇기로 정했다 | 팀 회의록, 같은 날 커밋 |
+| 11월 22일 | 폰 3대 실물 7회. 입력이 0.2초 넘게 끊기면 멈추는 문제를 다음 실험(짧은 공백에서 자세 유지)으로 정했다 | 아래 18장 |
 
 SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1 실행기·운영 화면·폰 입력에 연결하고 실물에서 확인한 것이다.
 
@@ -33,7 +36,8 @@ SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1
 | 확인한 것 | 값 | 근거 |
 | --- | --- | --- |
 | 입력 | iOS 폰 두 대(양손), Android 폰 한 대(허리 벨트) | run 7 `session.json` |
-| SONIC 목표 자세 전송 | 50 Hz, 0.35초 지연 | run 7 `sonic-live.json` |
+| SONIC 목표 자세 전송 | 50 Hz(설정), 미래 구간을 채우려고 일부러 0.35초 늦춤(설정) | run 7 `sonic-live.json` |
+| 자세 추정 지연 | p95 114 ms(2분 38초 시점 10초 구간, 서버 보고) · 로봇 구간 전체 p95 115.2 ms(사후 계산). 0.35초와 폰→로봇 전체 지연은 들어 있지 않다 | 논문 4.1절, 그림 3(b) |
 | 자동 정지 | 프레임 간격 0.2초 초과 시 추정 초기화, 0.5초 무전송 시 정지 | run 7 기록과 컨트롤러 결과 |
 | 마지막 실행 길이 | 컨트롤러가 168.3초 동안 프레임을 받았다 | [EVIDENCE.md 4절](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/EVIDENCE.md#4-real-robot-demonstration) |
 
@@ -62,11 +66,12 @@ SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1
 
 <img src="assets/g1-midterm-supermimic-jump-20261201.png" alt="G1 중간발표 7쪽. SuperMimic 점프 수정" width="560">
 
-*12월 1일 G1 중간발표 7쪽. 점프 동작이 첫 착지 뒤 약 5.2초에 넘어지던 문제를 손 포함 G1 모델(36.165 kg)과 explicit PD로 기존 가중치에서 1,501회 추가 학습해 고쳤다. 같은 발표 [3쪽](assets/g1-midterm-backends-20261201.png)에 정책 백엔드 3종과 전환 시험 9/9가 있다.*
+*12월 1일 G1 중간발표 7쪽. 점프 동작이 첫 착지 뒤 약 5.2초에 넘어지던 문제를 손 포함 G1 모델(36.165 kg)과 explicit PD로 기존 가중치에서 1,501회 추가 학습해 고쳤다(시뮬레이션). 1,501회는 학습 횟수이며 실물 성공 횟수가 아니다. 같은 발표 [3쪽](assets/g1-midterm-backends-20261201.png)에 정책 백엔드 3종과 전환 시험 9/9가 있다.*
 
 SuperMimic의 방법과 원래 코드는 원저자(HybridRobotics)의 작업이다. 팀은 학습 환경을 실행기의 물리 조건(2 ms 토크 PD, 20 ms 정책 주기)에 맞춰 다시 학습했다. Jetson에서는 11월 23일 추론까지 확인했고 모터 명령은 아직 검증하지 않았다. 무대 실물 시연 여부는 총괄이 리허설에서 정한다.
 
 ## 도구 기록
 
-- **당시(10–11월):** 정책 통합 커밋은 팀 비공개 저장소의 `codex/` 브랜치에 있다(10월 17–20일). 논문 공부에 ChatGPT를 쓴 기록은 이번에 찾지 못해 17장에서 ChatGPT 표시를 뺐다.
+- **당시 Codex(10–11월):** 정책 통합 커밋은 팀 비공개 저장소의 `codex/` 브랜치에 있다(10월 17–20일). G1 팀 저장소 폴더에서 연 Codex 세션은 61개(10월 60, 11월 1)다. 폰 원격조작 프로젝트에서는 11월 16일 Codex가 실제 폰에 앱을 설치하고 폰 1대 시험을 진행했고(세션 6개), 11월 24일 논문 초안 PR 작업에도 썼다. 11월 16일 SONIC 세션에서는 Codex의 GitHub 커넥터로 공개 저장소 파일을 52회 조회했다.
+- **기록 없음:** 논문 공부에 ChatGPT를 쓴 기록은 찾지 못해 적지 않았다.
 - **이번 발표 편집(12월 11–12일):** 웹 담당이 공개 저장소의 논문·EVIDENCE·재생기를 대조해 장 조각과 이 문서를 만들었다. 논문 첫 쪽은 공개 PDF에서, 20장 그림은 G1 팀의 12월 1일 중간발표 PDF에서 렌더링했다.
