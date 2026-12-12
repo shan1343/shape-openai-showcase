@@ -127,7 +127,8 @@ export const links: RelatedLink[] = [
 ];
 
 export const initialNotifications: NotificationItem[] = [
-  { id: "welcome", title: "체험 회원님, 장비 사용 전후 확인 사항을 읽어 보세요.", isRead: false, url: "/notices/lab-rules", createdAt: stamp },
+  // 처음 열 때의 시각으로 둬서 체험 시점에 오래된 알림처럼 보이지 않게 한다.
+  { id: "welcome", title: "체험 회원님, 장비 사용 전후 확인 사항을 읽어 보세요.", isRead: false, url: "/notices/lab-rules", createdAt: new Date().toISOString() },
 ];
 export const initialReservations: ReservationItem[] = [
   { id: "practice-record", userId: member.id, equipmentUnitId: "so-arm101-1", equipmentName: "SO-ARM101", unitLabel: "1호기",

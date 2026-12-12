@@ -16,7 +16,7 @@ export function DemoBanner() {
   }, []);
 
   return <aside ref={banner} className="demo-banner" aria-label="체험판 안내">
-    <span>체험판 · 가상 데이터로 동작합니다. 실제 예약·알림은 보내지 않습니다.</span>
+    <span>체험판 · 가상 데이터로 동작합니다. 운영 사이트·Slack·Google 캘린더에는 아무것도 보내지 않습니다.</span>
     <button type="button" onClick={resetDemo}>처음 상태로</button>
   </aside>;
 }

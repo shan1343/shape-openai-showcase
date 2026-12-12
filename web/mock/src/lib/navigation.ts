@@ -48,7 +48,6 @@ export const navigation: readonly NavigationItem[] = [
       { label: "SHAPE 뉴스", href: "/news" },
       { label: "언론보도", href: "/news/press" },
       { label: "SHAPE-UP", href: "/shape-up" },
-      { label: "게시판", href: "/notices" },
     ],
   },
   {
@@ -69,6 +68,7 @@ export const navigation: readonly NavigationItem[] = [
     paths: ["/links", "/resources"],
     children: [
       { label: "관련 링크", href: "/links" },
+      { label: "교육 자료", href: "/resources/education" },
       { label: "SHAPE 자료", href: "/resources" },
     ],
   },

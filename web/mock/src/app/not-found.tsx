@@ -17,7 +17,7 @@ import { PageShell } from "@/components/page-shell";
  */
 export default function NotFound() {
   return (
-    <PageShell eyebrow="PAGE NOT FOUND" title="SHAPE" contentTitle="쪽을 찾을 수 없습니다">
+    <PageShell eyebrow="PAGE NOT FOUND" title="SHAPE" contentTitle="쪽을 찾을 수 없습니다" hideSubnav>
       <div className="empty-state">
         <h2>주소가 바뀌었거나 지워진 쪽입니다</h2>
         <p>

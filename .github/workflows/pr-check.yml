@@ -158,8 +158,8 @@ jobs:
                       match = BANNED.search(text)
                       if match:
                           fail(path, index, f'{where} {label}에 공개 문구 확인: "{match[0]}"')
-                  if Path(path).parent.name == 'slides' and not re.match(r'v2-\d{2}\s*$', (notes.splitlines() or [''])[0]):
-                      fail(path, index, f'{where} 발표자 메모 첫 줄이 v2-NN 형식이 아닙니다.')
+                  if Path(path).parent.name == 'slides' and not re.match(r'v\d-\d{2}\s*$', (notes.splitlines() or [''])[0]):
+                      fail(path, index, f'{where} 발표자 메모 첫 줄이 vN-NN(판본-장 번호) 형식이 아닙니다.')
                   else:
                       number = (notes.splitlines() or [''])[0][3:5]
                       if number and not any(t.strip() == number for t in texts):

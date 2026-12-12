@@ -9,6 +9,7 @@ export function PageShell({
   title,
   contentTitle = title,
   activeNav,
+  hideSubnav,
   compact = false,
   children,
 }: {
@@ -16,6 +17,8 @@ export function PageShell({
   title: string;
   contentTitle?: string;
   activeNav?: string;
+  /** 404 쪽처럼 서버와 브라우저의 주소가 다른 화면에서는 하위 탭을 그리지 않는다(하이드레이션 불일치 방지). */
+  hideSubnav?: boolean;
   /**
    * 매일 여는 도구용으로 머리 부분을 줄입니다.
    *
@@ -31,7 +34,7 @@ export function PageShell({
     <main className={compact ? "shell-compact" : undefined}>
       <section className="page-hero">
         <HeroTitle eyebrow="SNU Humanoid And Physical Embodied AI" title={title} />
-        <SiteSubnav activeHref={activeNav} />
+        {!hideSubnav && <SiteSubnav activeHref={activeNav} />}
         <ScrollOrbit href="#content" />
       </section>
       <section className="page-content" id="content">

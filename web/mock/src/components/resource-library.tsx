@@ -24,10 +24,10 @@ function extensionOf(item: ResourceItem) {
   return (item.fileName?.split(".").pop() ?? "FILE").toUpperCase();
 }
 
-export function ResourceLibrary() {
+export function ResourceLibrary({ initialFilter = "전체" }: { initialFilter?: (typeof filters)[number] } = {}) {
   const { session } = useSession();
   const [items, setItems] = useState<ResourceItem[] | null>(null);
-  const [filter, setFilter] = useState<(typeof filters)[number]>("전체");
+  const [filter, setFilter] = useState<(typeof filters)[number]>(initialFilter);
   // 자료실은 기수가 쌓일수록 늘기만 합니다. 게시판과 같이 한 번에 40개만 받고,
   // 더 오래된 자료는 눌러서 이어 받습니다.
   const [more, setMore] = useState(false);
