@@ -1,17 +1,20 @@
-# SHAPE · 한 학생이 Codex와 고친 것이 다음 학생의 출발점이 된다
+# SHAPE의 한 학기, Codex와 함께한 네 가지 일
+
+**[22장 발표 보기](https://shan1343.github.io/shape-openai-showcase/talk/)**　·　[오프라인 저장용 HTML](slides/SHAPE.html)　·　[팀 미리보기 영상](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)
+
+서울대학교 휴머노이드 로봇 동아리 SHAPE가 웹 운영과 교육, 대회, G1 연구에서 Codex와 함께한 일들을 모았습니다. 웹 담당자가 정한 예약 규칙은 코드에, 강사가 고친 설명은 다음 수업에 남았습니다. 아래에서 직접 예약하고, 강의 예제의 숫자를 바꾸고, 휴대폰 세 대로 움직인 G1 기록을 돌려 볼 수 있습니다.
 
 <img src="assets/hero-shape-20261212.jpg" alt="왼쪽부터 경진대회에서 바구니를 옮기는 휴머노이드, 시상대의 SHAPE 팀, 휴대폰 세 대로 G1을 움직이는 학생, 휴대폰 한 대로 G1 팔을 움직이는 장면. 사람 얼굴은 흐림 처리" width="800">
 
 *경진대회 본선(11월 13–14일, 대구 EXCO) · 시상 · 휴대폰으로 G1을 움직인 연구실 실험(11월 21–22일). 얼굴은 흐림 처리했다.*
 
-SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 로봇 동아리다. 학부생 8명이 11월 국제로봇콘테스트 휴머노이드 경진대회에서 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다([학부 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492), 11월 25일). 이 저장소는 그 팀이 웹 운영 · 수업 · 대회 · G1 연구에서 각자 Codex로 고친 것을, 다음 학생이 열고 다시 실행하고 고칠 수 있게 모은 곳이다.
+학부생 8명이 11월 국제로봇콘테스트 휴머노이드 경진대회에서 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다([학부 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492), 11월 25일).
 
 ### 휴대폰에서 바로
 
 - **[웹에서 가상 예약해 보기](https://shan1343.github.io/shape-openai-showcase/)** · 로그인 없이 장비와 시간을 골라 예약하고 취소한다. 가상 데이터라 외부로 아무것도 보내지 않는다.
 - **[W4 노트북 실행하기](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/main/education/w4-attention.ipynb)** · `BANK_QUERY`를 `1.0`에서 `2.0`으로 바꿔 money 비중이 바뀌는지 본다.
 - **[G1 기록 다시 보기](https://sesepark.github.io/smartphone-g1-teleop/)** · 11월 22일 휴대폰 세 대 실험을 사람 자세와 G1 목표 자세로 나란히 재생한다.
-- **[발표자료 PDF](slides/SHAPE-showcase-20261222.pdf)** · 12월 22일 무대 발표본. 움직임 없이도 읽힌다.
 
 ## 이어지는 방식
 
@@ -25,7 +28,7 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 | --- | --- | --- |
 | [웹](web/README.md) | 부원이 빈 시간을 고르면 운영진 승인 없이 바로 확정되고, 서버가 Slack 메시지와 구글 캘린더 등록을 처리한다. 규칙은 웹 담당 학생이 정했고, 11월 외부 팀 일정 연동의 구현과 관리자 · 부원 화면 점검은 Codex가 했다 | [체험판](https://shan1343.github.io/shape-openai-showcase/) · 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py) |
 | [교육](education/README.md) | 강사가 고친 W3 역전파 설명이 수업 제작 스킬로 남아 W4 장표에 다시 쓰였다. 수강생은 같은 예제의 값을 바꿔 계산한다 | [W4 노트북](education/w4-attention.ipynb) · [W3 수정 전후 그림](education/assets/w3-backward-before-after.png) |
-| [대회](competition/README.md) | 293.8/300점, 실물 1위. 팀원이 Codex 시제품을 재 보고(인식 프레임 33 → 21, 90 → 76) 제출 코드에서 뺐다 | 결정 추적 PR 네 개 · 학부 공지 |
+| [대회](competition/README.md) | 293.8/300점, 실물 1위. 학생 여덟 명이 바구니 배송·상품 진열·계산 과제를 준비했다. Codex로 진열 과제의 실행과 채점 기록을 정리했다 | 결정 추적 PR 네 개 · 학부 공지 |
 | [G1 연구](g1/README.md) | 휴대폰 세 대로 실물 G1 상체를 168초 원격조작하고 KRoC 2027에 저자 3명으로 투고했다 | [재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문 · 실험 기록](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) |
 
 <img src="assets/demo-booking-20261212.gif" alt="체험판에서 장비와 시간을 골라 예약하고 마이페이지에서 확인하는 화면 녹화. 가상 데이터" width="560">
@@ -43,22 +46,24 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 3. `BANK_QUERY = 2.0`으로 바꿔 다시 실행한다. 예상 결과: `money Weight 0.8789`, `bank Output [0.9978, 0.2422]`.
 4. 다음에 고쳐 볼 곳: `keys`나 `values`의 숫자 하나를 바꾸거나 단어를 하나 더 넣고, 어느 Weight가 커지는지 먼저 예상한 뒤 실행한다. 장표와 숫자가 어긋나면 [교육 README](education/README.md)의 반올림 주의를 본다.
 
-## 발표자료
+## 12월 22일 발표
 
-[PDF](slides/SHAPE-showcase-20261222.pdf) · [편집용 PPTX](slides/SHAPE-showcase-20261222.pptx)(동아리 프레젠테이션 템플릿 기반, 클릭 애니메이션 · 모핑 · 영상) · [원고와 시간](slides/script.md) · [발표자료 안내](slides/README.md). 흐름은 우승 → SHAPE가 이어지는 방식 → 웹 → 교육 → 대회 → G1 연구 → 다음 학생 → QR 세 개다.
+[발표 조작법과 원고](slides/README.md) · [장별 원고](slides/script.md) · [예상 질문](submission/qa.md)
+
+동아리 소개 1–3장, 웹 운영 4–7장, 교육 8–11장, 대회 12–14장, G1 연구 15–20장, 다음 기수에 넘기는 자료 21–22장입니다. 5장에서는 웹 화면을 고르고, 11장에서는 예제 숫자를 바꾸고, 18장에서는 실험 기록을 3D로 돌려 볼 수 있습니다.
 
 ## 학생이 정한 것과 Codex가 한 일
 
-- **웹** · 학생이 정한 것: 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 제목에 팀 이름이 들어간 것만 예약으로 읽기(11월 12일), 화면 점검 목록에서 고칠 것만 채택. Codex가 한 일: 외부 팀 일정 연동(11월 12–14일)의 조사 · 구현 · 테스트 · 운영 배포, 브라우저 제어 MCP로 관리자·부원 화면 점검(11월 3 · 12일). 10월의 즉시 확정 · Slack 연동 커밋에는 도구 기록이 없어 Codex로 적지 않았다. 확인할 곳: [web/ · 5–6장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231)
-- **교육** · 학생이 정한 것: W2 중심 강의(UIUC Robotics Review), W3 초안의 역전파 표를 그림 위 화살표로 고치게 하고 그 규칙을 제작 스킬에 남겨 W4에 다시 쓴 것. Codex가 한 일: 강의 후보 비교, 장표·발표 메모·실습 코드 제작, 같은 입력으로 장표와 노트북 대조. 확인할 곳: [education/ · 7–11장](education/README.md)
-- **대회** · 학생이 정한 것: 과제별 전략, 대회장 리허설, Codex 시제품을 재 보고 제출 코드에 넣지 않음(#47, 미병합). Codex가 한 일: 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구). 확인할 곳: [competition/ · 12–13장](competition/README.md)
-- **G1** · 학생이 정한 것: 공개 모델부터 돌리기, 휴대폰 입력으로 방향 전환, 실물 실험, 논문. Codex가 한 일: SONIC 정책 통합과 운영 화면(`codex/` 브랜치, 10월 17–20일), 폰 앱 설치·시험(11월 16일). 확인할 곳: [g1/ · 14–18장](g1/README.md)
+- **웹** · 학생이 정한 것: 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 제목에 팀 이름이 들어간 것만 예약으로 읽기(11월 12일), 화면 점검 목록에서 고칠 것만 채택. Codex가 한 일: 외부 팀 일정 연동(11월 12–14일)의 조사 · 구현 · 테스트 · 운영 배포, 브라우저 제어 MCP로 관리자·부원 화면 점검(11월 3 · 12일). 10월의 즉시 확정 · Slack 연동 커밋에는 도구 기록이 없어 Codex로 적지 않았다. 확인할 곳: [web/ · 4–7장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231)
+- **교육** · 학생이 정한 것: W2 중심 강의(UIUC Robotics Review), W3 초안의 역전파 표를 그림 위 화살표로 고치게 하고 그 규칙을 제작 스킬에 남겨 W4에 다시 쓴 것. Codex가 한 일: 강의 후보 비교, 장표·발표 메모·실습 코드 제작, 같은 입력으로 장표와 노트북 대조. 확인할 곳: [education/ · 8–11장](education/README.md)
+- **대회** · 학생이 정한 것: 과제별 전략, 대회장 리허설, 주최 측 확인 후 채점 기준과 테스트 수정. Codex가 한 일: 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구). 확인할 곳: [competition/ · 12–14장](competition/README.md)
+- **G1** · 학생이 정한 것: 공개 모델부터 돌리기, 휴대폰 입력으로 방향 전환, 실물 실험, 논문. Codex가 한 일: SONIC 정책 통합과 운영 화면(`codex/` 브랜치, 10월 17–20일), 폰 앱 설치·시험(11월 16일). 확인할 곳: [g1/ · 15–20장](g1/README.md)
 
 MCP(AI가 외부 도구를 부르는 연결)로 확인한 것은 두 가지다. 웹에서는 Codex가 브라우저를 조작해 관리자·부원 화면을 직접 눌러 봤고(11월 3일·12일), G1에서는 GitHub 커넥터로 공개 저장소 파일을 읽었다(11월 16일). Slack·캘린더 연동은 웹 서버가 API를 직접 부르는 코드라 MCP가 아니다. ChatGPT에 물은 질문 기록은 찾지 못해 적지 않았다. 기록상 다른 도구로 한 작업은 Codex로 바꿔 적지 않았다. 쇼케이스 준비 중에는 원본 웹 프런트를 가상 데이터 체험판으로 옮기는 일을 Codex가 했고, 자동 브라우저 시험으로 45개 화면과 예약·취소·초기화 흐름을 확인했다.
 
 ## 원본과 확인 범위
 
-- **웹:** 운영 사이트는 비로그인 화면만 열었다. 실제 예약이 생기므로 로그인 후 신청과 Slack·캘린더 등록은 체험판에서만 재현했다. 체험판의 원본은 웹 담당이 공개한 [`sesepark/shape-new-web@1302390`](https://github.com/sesepark/shape-new-web/tree/1302390cb3e0f9f88a256c205c98af9c209a1071)이다.
+- **웹:** 운영 사이트는 비로그인 화면만 열었다. 운영 채널에서 알림과 사진을 확인했고 운영 코드에서 일정을 등록·삭제하는 경로를 확인했다. 공개 체험판은 가상 예약만 처리하며 Slack과 캘린더에 요청을 보내지 않는다. 체험판의 원본은 웹 담당이 공개한 [`sesepark/shape-new-web@1302390`](https://github.com/sesepark/shape-new-web/tree/1302390cb3e0f9f88a256c205c98af9c209a1071)이다.
 - **교육:** 공개 노트북의 계산(`0.7054`, `0.8789`)을 다시 실행해 장표와 같은 값을 얻었다. 강의 원본 PPT와 수업 당시 기록은 교육 담당의 확인을 따랐다.
 - **대회:** 결과와 인원은 [서울대 기계공학부 수상 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492)를 따랐다. 팀 저장소는 비공개라 PR 수와 날짜만 적었다.
 - **G1:** 논문·실험 기록·재생기는 공개 저장소의 고정 커밋으로 연결했다. 논문은 KRoC 2027에 투고한 상태이며 심사 결과 전이다. SuperMimic과 SONIC의 방법과 원래 코드는 원저자 작업이다.
@@ -72,7 +77,7 @@ MCP(AI가 외부 도구를 부르는 연결)로 확인한 것은 두 가지다. 
 
 ## 행사와 제출
 
-이 레포는 서울대학교 OpenAI Student Collective의 [AI 프로젝트 쇼케이스](https://snu-student-collective.pages.dev/showcase/)(2026년 12월 22일)에 SHAPE가 낸 자료다. 체험판은 main에 병합될 때마다 GitHub Actions가 [GitHub Pages](https://shan1343.github.io/shape-openai-showcase/)에 배포한다. PR마다 [검사 워크플로](.github/workflows/pr-check.yml)가 문구·그림 크기·링크·PPTX 메모와 체험판 빌드를 확인한다.
+이 레포는 서울대학교 OpenAI Student Collective의 [AI 프로젝트 쇼케이스](https://snu-student-collective.pages.dev/showcase/)(2026년 12월 22일)에 SHAPE가 준비한 발표 자료다. 체험판은 main에 병합될 때마다 GitHub Actions가 [GitHub Pages](https://shan1343.github.io/shape-openai-showcase/)에 배포한다. PR마다 [검사 워크플로](.github/workflows/pr-check.yml)가 문구·그림 크기·링크와 체험판 빌드를 확인한다.
 
 ## 팀 작업 기록
 

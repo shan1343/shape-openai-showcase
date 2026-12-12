@@ -2,9 +2,9 @@
 
 SHAPE 학부생 8명 팀이 11월 13–14일 대구 EXCO에서 열린 제21회 국제로봇콘테스트 '마트 환경 기반 휴머노이드 로봇 경진대회'에서 시뮬레이션과 실물 경기 모두 1위를 해 종합 우승했다. 9월 오리엔테이션부터 본선까지 팀 저장소 한 곳에 PR로 코드를 모았다. 아래는 우승 근거, 코드, 과정, 부문별 결과 순서다.
 
-[장 조각 12–13 (PPTX)](slides/competition.pptx) · [서울대 기계공학부 수상 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492) · [동아리 대회 로드맵](https://www.snu-shape.com/roadmap/competition)
+[서울대 기계공학부 수상 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492) · [동아리 대회 로드맵](https://www.snu-shape.com/roadmap/competition)
 
-## 2장 · 우승
+## 1장 · 우승
 
 <img src="assets/award-podium-20261114.jpg" alt="본선 시상대에 선 SHAPE 팀. 얼굴은 흐리게 처리" width="480">
 
@@ -16,7 +16,7 @@ SHAPE 학부생 8명 팀이 11월 13–14일 대구 EXCO에서 열린 제21회 �
 
 *발표 12장의 본선 경기 사진 두 장. 출처는 위 학부 공지이며 사람 얼굴은 흐리게 처리했다(공개 여부는 12월 12일 총괄 확인).*
 
-## 13장 · 대회 레포
+## 14장 · 대회팀의 코드와 채점 기록
 
 <img src="assets/team-pr-weekly-20261211.png" alt="대회 팀 저장소의 주별 PR 생성 수 막대그래프" width="800">
 
@@ -59,7 +59,7 @@ SHAPE 학부생 8명 팀이 11월 13–14일 대구 EXCO에서 열린 제21회 �
 
 학부 공지에 따르면 준비는 9월부터 두 달 넘게 이어졌다. 매주 정기회의에서 과제별 전략을 나눴고, 대회장 리허설에서 시뮬레이션과 실제 로봇의 동작 차이를 점검했다. 9월 14일 일정은 로드맵에 '챌린지 기술지원'으로 올라 있다. 교육 담당은 12월 9일 이 일정이 대회 OT였고 따로 만든 수업 자료는 없다고 확인했다([인계 문구](https://github.com/shan1343/shape-openai-showcase/blob/42a30ee662c943e39bb968a9f741e6fe676c3e80/education/contrib/competition/slide-14-ot.md)).
 
-## 2장 · 부문별 결과
+## 1장 · 부문별 결과
 
 | 부문 | 결과 | 출처 |
 | --- | --- | --- |

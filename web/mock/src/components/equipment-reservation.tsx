@@ -495,7 +495,7 @@ export function EquipmentReservation({ equipment }: { equipment: EquipmentItem[]
 
     <section className="booking-schedule-section" ref={scheduleRef} aria-labelledby="schedule-title">
       <div className="booking-section-head"><p className="meta">02. SCHEDULE</p><h3 id="schedule-title">일정 선택</h3><span>{selected ? `${selected.name}의 ${dateLabel(day)} 예약 현황` : "장비를 선택해 주세요."}</span></div>
-      <BookingWeekStrip day={day} today={today} maxDay={lastDay} onPick={(next) => { setLoading(true); setMessage(""); setStartHour(""); setEndHour(""); setDay(next); }} />
+      <BookingWeekStrip day={day} today={today} maxDay={lastDay} onPick={(next) => { if (next !== day) setLoading(true); setMessage(""); setStartHour(""); setEndHour(""); setDay(next); }} />
       <div className="booking-schedule-grid">
         <article className="booking-date-card">
           <h4>예약 날짜</h4>
@@ -504,7 +504,9 @@ export function EquipmentReservation({ equipment }: { equipment: EquipmentItem[]
             if (!raw) return;
             // 직접 입력한 날짜를 신청 가능한 범위(오늘–lastDay)로 맞춘다.
             const next = raw < today ? today : (lastDay && raw > lastDay ? lastDay : raw);
-            setLoading(true); setStartHour(""); setEndHour(""); setDay(next);
+            // 같은 날로 보정되면 날짜 효과가 다시 돌지 않으므로 로딩도 올리지 않는다.
+            if (next !== day) setLoading(true);
+            setStartHour(""); setEndHour(""); setDay(next);
             setMessage(next !== raw ? "오늘부터 신청 가능한 마지막 날까지만 고를 수 있어 가까운 날짜로 바꿨습니다." : "");
           }} /></label>
           <p><CalendarDays size={16} aria-hidden="true" />{dateLabel(day)}</p>
