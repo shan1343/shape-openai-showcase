@@ -51,7 +51,7 @@ SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1
 
 <img src="assets/kroc2027-paper-p1-20261125.png" alt="KRoC 2027 투고 원고 첫 쪽" width="420">
 
-*투고 원고 첫 쪽(11월 25일 판본). 제목 "손에 든 스마트폰으로 G1 휴머노이드 상체 원격조작 / Hand-Held Smartphone Teleoperation of a G1 Humanoid Upper Body", 저자 안상현·강재욱·박세환.*
+*투고 원고 첫 쪽(11월 25일 판본). 제목 "손에 든 스마트폰으로 G1 휴머노이드 상체 원격조작 / Hand-Held Smartphone Teleoperation of a G1 Humanoid Upper Body", 공개 저장소의 이 판본은 저자 안상현·강재욱·박세환이고, 11월 26일 최종 원고 파일들에는 교신저자 이준기가 더해져 있다.*
 
 상태는 **투고**다. 공개 저장소의 [논문 안내](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/paper/README.md)에 11월 25일 판본을 투고용으로 저자에게 보냈다고 적혀 있다. 채택·발표 여부는 아직 확인하지 않았다.
 

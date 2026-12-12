@@ -72,6 +72,7 @@ export function EquipmentReservation({ equipment }: { equipment: EquipmentItem[]
   // 화면을 켜 둔 채로 두어도 지나간 칸이 스스로 잠겨야 한다.
   const [now, setNow] = useState(0);
   const [day, setDay] = useState(localDay);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [availability, setAvailability] = useState<EquipmentAvailability | null>(null);
   // 예약 규칙 값. 안내를 '한 시간' 이 아니라 **정확한 시각**으로 적기 위해 읽습니다.
   // 공개 창구라 로그인 없이도 옵니다(캐시를 그대로 탑니다).
@@ -205,7 +206,7 @@ export function EquipmentReservation({ equipment }: { equipment: EquipmentItem[]
     // 여기 넣으면 시간을 누를 때마다 API 를 다시 부른다. 이 효과가 도는 시점에는
     // 이미 새 화면이 그려진 뒤라 두 값 모두 최신이다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [equipment, equipmentId, day]);
+  }, [equipment, equipmentId, day, refreshKey]);
 
   const times = useMemo(() => (availability ? slotLabels(availability.reservationUnitMinutes) : []), [availability]);
   const selectedUnit = availability?.units.find((unit) => unit.id === unitId);
@@ -354,7 +355,12 @@ export function EquipmentReservation({ equipment }: { equipment: EquipmentItem[]
         }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) { setMessage(data.detail ?? "예약을 신청하지 못했습니다."); return; }
+      if (!response.ok) {
+        setMessage(data.detail ?? "예약을 신청하지 못했습니다.");
+        // 겹침(409)으로 실패하면 시간표를 다시 불러와 그 칸이 확정으로 보이게 한다.
+        if (response.status === 409) { setStartHour(""); setEndHour(""); setRefreshKey((key) => key + 1); }
+        return;
+      }
       const auto = data.status === "APPROVED";
       created = { id: String(data.id ?? unitId), auto };
       setBooked((current) => [...current, {
@@ -493,7 +499,14 @@ export function EquipmentReservation({ equipment }: { equipment: EquipmentItem[]
       <div className="booking-schedule-grid">
         <article className="booking-date-card">
           <h4>예약 날짜</h4>
-          <label><span>다른 날짜 고르기</span><input type="date" min={today} max={lastDay || undefined} value={day} onChange={(event) => { if (event.target.value) { setLoading(true); setMessage(""); setStartHour(""); setEndHour(""); setDay(event.target.value); } }} /></label>
+          <label><span>다른 날짜 고르기</span><input type="date" min={today} max={lastDay || undefined} value={day} onChange={(event) => {
+            const raw = event.target.value;
+            if (!raw) return;
+            // 직접 입력한 날짜를 신청 가능한 범위(오늘–lastDay)로 맞춘다.
+            const next = raw < today ? today : (lastDay && raw > lastDay ? lastDay : raw);
+            setLoading(true); setStartHour(""); setEndHour(""); setDay(next);
+            setMessage(next !== raw ? "오늘부터 신청 가능한 마지막 날까지만 고를 수 있어 가까운 날짜로 바꿨습니다." : "");
+          }} /></label>
           <p><CalendarDays size={16} aria-hidden="true" />{dateLabel(day)}</p>
         </article>
         <article className="booking-time-card" aria-busy={loading}>
