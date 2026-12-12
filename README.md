@@ -6,7 +6,7 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 
 *11월 2일 연구실. 웹캠 앞 학생의 자세를 갠트리에 매단 Unitree G1이 따라 한다(얼굴 흐림).*
 
-**1분 안에 해 볼 것**
+**1분 안에 해 볼 것** · 처음이라면 첫 줄의 체험판부터 연다.
 
 | 열면 | 할 일 |
 | --- | --- |
@@ -48,7 +48,7 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 | 대회 | 과제별 전략, 대회장 리허설 | 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구) | [competition/ · 13장](competition/README.md) |
 | G1 | 공개 모델부터 돌리기, 휴대폰 입력으로 방향 전환, 실물 실험, 논문 | SONIC 정책 통합과 운영 화면(`codex/` 브랜치, 10월 17–20일), 폰 앱 설치·시험(11월 16일) | [g1/ · 17장](g1/README.md) |
 
-MCP는 웹 작업에서 Codex가 브라우저 제어 도구로 로컬 화면을 직접 눌러 본 기록(11월 3일·12일)과 G1 작업에서 GitHub 커넥터로 공개 저장소를 조회한 기록(11월 16일)만 확인했다. Slack·캘린더 연동은 웹 서버의 API 코드이며 MCP가 아니다. ChatGPT에 물은 질문 기록은 찾지 못해 적지 않았다. 기록상 다른 도구로 한 작업은 Codex로 바꿔 적지 않았다. 쇼케이스 준비 중에는 원본 웹 프런트를 가상 데이터 체험판으로 옮기는 일을 Codex가 했고, 웹 담당이 실제 브라우저로 45개 화면과 예약·취소·초기화 흐름을 확인했다.
+MCP(AI가 외부 도구를 부르는 연결)로 확인한 것은 두 가지다. 웹에서는 Codex가 브라우저를 조작해 관리자·부원 화면을 직접 눌러 봤고(11월 3일·12일), G1에서는 GitHub 커넥터로 공개 저장소 파일을 읽었다(11월 16일). Slack·캘린더 연동은 웹 서버가 API를 직접 부르는 코드라 MCP가 아니다. ChatGPT에 물은 질문 기록은 찾지 못해 적지 않았다. 기록상 다른 도구로 한 작업은 Codex로 바꿔 적지 않았다. 쇼케이스 준비 중에는 원본 웹 프런트를 가상 데이터 체험판으로 옮기는 일을 Codex가 했고, 웹 담당이 실제 브라우저로 45개 화면과 예약·취소·초기화 흐름을 확인했다.
 
 ## 원본과 확인 범위
 
@@ -69,4 +69,4 @@ MCP는 웹 작업에서 Codex가 브라우저 제어 도구로 로컬 화면을 
 
 ## 팀 작업 기록
 
-웹·대회·G1은 [PR #26](https://github.com/shan1343/shape-openai-showcase/pull/26), 교육은 [PR #25](https://github.com/shan1343/shape-openai-showcase/pull/25), 발표 틀은 [PR #23](https://github.com/shan1343/shape-openai-showcase/pull/23)에서 만들었다. 12월 이전의 팀 안내·신청 초안·이전 발표자료는 `archive/*` 태그(가장 최근은 `archive/pre-integration-20261212`)에 남겼다.
+웹·대회·G1은 [PR #26](https://github.com/shan1343/shape-openai-showcase/pull/26), 교육은 [PR #25](https://github.com/shan1343/shape-openai-showcase/pull/25), 발표 틀은 [PR #23](https://github.com/shan1343/shape-openai-showcase/pull/23)에서 만들었다. 12월 이전의 팀 안내·신청 초안·이전 발표자료는 `archive/*` 태그(가장 최근은 [`archive/pre-integration-20261212`](https://github.com/shan1343/shape-openai-showcase/tree/archive/pre-integration-20261212))에 남겼다.
