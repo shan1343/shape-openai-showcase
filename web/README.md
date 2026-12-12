@@ -38,7 +38,7 @@ SHAPE 동아리 웹은 소식·로드맵·장비 예약을 한곳에 모은 사�
 | 11월 12일 | 공유 캘린더 → 웹 | 웹 계정이 없는 외부 팀의 일정 중 팀 접두어가 붙은 것만 OMY 2호기 예약으로 읽는다. 규칙은 학생이 Codex와 대화하며 정했다([운영 기록](https://github.com/shan1343/shape-openai-showcase/blob/c4b5082cbbe31693ba70ed29eae7c510920bdbbe/README.md#L55-L78)). |
 | 공개 판본 | 웹 → 구글 캘린더 | 확정한 예약을 캘린더에 등록하고 취소하면 지운다([`publish`·`withdraw`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/google_calendar.py#L156-L194)). |
 
-날짜는 동아리 웹 저장소에 변경이 들어간 날이다. 두 연결 모두 웹 백엔드가 Slack·Google API를 직접 부른다. Slack 예약 스레드 캡처는 사용 허락과 가림 처리를 마친 뒤 넣는다.
+날짜는 동아리 웹 저장소에 변경이 들어간 날이다. 두 연결 모두 웹 백엔드가 Slack·Google API를 직접 부른다. Slack 예약 스레드는 부원 이름과 장비 사진이 그대로 남은 채널이라 공개본에 싣지 않고, 8장은 위 세 연결의 날짜와 공개 코드로 설명한다. 스레드를 보여 주려면 [체험판](https://shan1343.github.io/shape-openai-showcase/)의 예약 확정 알림을 연다.
 
 ## 체험판에서 해 볼 것
 
