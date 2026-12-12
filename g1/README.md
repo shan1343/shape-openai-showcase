@@ -2,7 +2,7 @@
 
 SHAPE의 G1 연구는 공개된 동작 추종 연구를 공부하는 데서 시작해 시뮬레이션, 정책 통합, 실물 원격조작, 논문 투고, SuperMimic 재학습으로 이어졌다. 11월 22일에는 손에 든 휴대폰 두 대와 허리 벨트의 한 대로 갠트리에 매단 G1의 상체를 실시간으로 움직였다. 이 과정을 정리한 논문을 KRoC 2027에 투고했고, 실험 기록과 웹 재생기를 공개했다.
 
-[장 조각 12–16 (PPTX)](slides/g1.pptx) · [웹 재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문·실험 기록 저장소](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657)
+[장 조각 14–18 (PPTX)](slides/g1.pptx) · [웹 재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문·실험 기록 저장소](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657)
 
 ## 14장 · G1 연구
 
@@ -66,7 +66,7 @@ SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1
 
 <img src="assets/g1-midterm-supermimic-jump-20261201.png" alt="G1 중간발표 7쪽. SuperMimic 점프 수정" width="560">
 
-*12월 1일 G1 중간발표 7쪽. 점프 동작이 첫 착지 뒤 약 5.2초에 넘어지던 문제를 손 포함 G1 모델(36.165 kg)과 explicit PD로 기존 가중치에서 1,501회 추가 학습해 고쳤다(시뮬레이션). 1,501회는 학습 횟수이며 실물 성공 횟수가 아니다. 같은 발표 [3쪽](assets/g1-midterm-backends-20261201.png)에 정책 백엔드 3종과 전환 시험 9/9가 있다.*
+*12월 1일 G1 중간발표 7쪽. 점프 동작이 첫 착지 뒤 약 5.2초에 넘어지던 문제를 손 포함 G1 모델(36.165 kg)과 explicit PD로 기존 가중치에서 추가 학습해 고쳤다(시뮬레이션). 그림 속 1,501은 단위를 원본 학습 기록으로 다시 확인하기 전이라 핵심 숫자로 쓰지 않으며, 실물 성공 횟수가 아니다. 같은 발표 [3쪽](assets/g1-midterm-backends-20261201.png)에 정책 백엔드 3종과 전환 시험 9/9가 있다.*
 
 SuperMimic의 방법과 원래 코드는 원저자(HybridRobotics)의 작업이다. 팀은 학습 환경을 실행기의 물리 조건(2 ms 토크 PD, 20 ms 정책 주기)에 맞춰 다시 학습했다. Jetson에서는 11월 23일 추론까지 확인했고 모터 명령은 아직 검증하지 않았다. 무대 실물 시연 여부는 총괄이 리허설에서 정한다.
 

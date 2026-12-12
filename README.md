@@ -23,8 +23,8 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 
 | 영역 | 실제로 작동하는 장면 | 근거와 다시 해 보는 곳 |
 | --- | --- | --- |
-| [웹](web/README.md) | 부원이 빈 시간을 고르면 운영진 승인 없이 바로 확정되고, 서버가 Slack 메시지와 구글 캘린더 등록을 처리한다. 규칙은 웹 담당 학생이, 구현과 화면 점검은 Codex가 했다 | [체험판](https://shan1343.github.io/shape-openai-showcase/) · 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py) |
-| [교육](education/README.md) | 강사가 고친 W3 역전파 설명이 수업 제작 스킬로 남아 W4 장표에 다시 쓰였다. 수강생은 같은 예제의 값을 바꿔 계산한다 | [W4 노트북](education/w4-attention.ipynb) · W3 수정 전후 그림 |
+| [웹](web/README.md) | 부원이 빈 시간을 고르면 운영진 승인 없이 바로 확정되고, 서버가 Slack 메시지와 구글 캘린더 등록을 처리한다. 규칙은 웹 담당 학생이 정했고, 11월 외부 팀 일정 연동의 구현과 관리자 · 부원 화면 점검은 Codex가 했다 | [체험판](https://shan1343.github.io/shape-openai-showcase/) · 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py) |
+| [교육](education/README.md) | 강사가 고친 W3 역전파 설명이 수업 제작 스킬로 남아 W4 장표에 다시 쓰였다. 수강생은 같은 예제의 값을 바꿔 계산한다 | [W4 노트북](education/w4-attention.ipynb) · [W3 수정 전후 그림](education/assets/w3-backward-before-after.png) |
 | [대회](competition/README.md) | 293.8/300점, 실물 1위. 팀원이 Codex 시제품을 재 보고(인식 프레임 33 → 21, 90 → 76) 제출 코드에서 뺐다 | 결정 추적 PR 네 개 · 학부 공지 |
 | [G1 연구](g1/README.md) | 휴대폰 세 대로 실물 G1 상체를 168초 원격조작하고 KRoC 2027에 저자 3명으로 투고했다 | [재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문 · 실험 기록](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) |
 
@@ -41,15 +41,15 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 
 ## 발표자료
 
-[PDF](slides/SHAPE-showcase-20261222.pdf) · [편집용 PPTX](slides/SHAPE-showcase-20261222.pptx)(동아리 공식 템플릿 기반, 클릭 애니메이션 · 모핑 · 영상) · [원고와 시간](slides/script.md) · [발표자료 안내](slides/README.md). 흐름은 우승 → SHAPE가 이어지는 방식 → 웹 → 교육 → 대회 → G1 연구 → 다음 학생 → QR 세 개다.
+[PDF](slides/SHAPE-showcase-20261222.pdf) · [편집용 PPTX](slides/SHAPE-showcase-20261222.pptx)(동아리 프레젠테이션 템플릿 기반, 클릭 애니메이션 · 모핑 · 영상) · [원고와 시간](slides/script.md) · [발표자료 안내](slides/README.md). 흐름은 우승 → SHAPE가 이어지는 방식 → 웹 → 교육 → 대회 → G1 연구 → 다음 학생 → QR 세 개다.
 
 ## 학생이 정한 것과 Codex가 한 일
 
 | 영역 | 학생이 정한 것 | Codex가 한 일 | 확인할 곳 |
 | --- | --- | --- | --- |
-| 웹 | 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 제목에 팀 이름이 들어간 것만 예약으로 읽기(11월 12일), 화면 점검 목록에서 고칠 것만 채택 | 예약 규칙 구현, 테스트, 운영 배포, 브라우저 제어 MCP로 관리자·부원 화면 점검 | [web/ · 5–6장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231) |
-| 교육 | W2 중심 강의(UIUC Robotics Review), W3 초안의 역전파 표를 그림 위 화살표로 고치게 하고 그 규칙을 제작 스킬에 남겨 W4에 다시 쓴 것 | 강의 후보 비교, 장표·발표 메모·실습 코드 제작, 같은 입력으로 장표와 노트북 대조 | [education/ · 8–11장](education/README.md) |
-| 대회 | 과제별 전략, 대회장 리허설, Codex 시제품을 시험해 적용 범위를 좁힘(#47, 미병합) | 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구) | [competition/ · 12–13장](competition/README.md) |
+| 웹 | 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 제목에 팀 이름이 들어간 것만 예약으로 읽기(11월 12일), 화면 점검 목록에서 고칠 것만 채택 | 외부 팀 일정 연동(11월 12–14일)의 조사 · 구현 · 테스트 · 운영 배포, 브라우저 제어 MCP로 관리자·부원 화면 점검(11월 3 · 12일). 10월의 즉시 확정 · Slack 연동 커밋에는 도구 기록이 없어 Codex로 적지 않았다 | [web/ · 5–6장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231) |
+| 교육 | W2 중심 강의(UIUC Robotics Review), W3 초안의 역전파 표를 그림 위 화살표로 고치게 하고 그 규칙을 제작 스킬에 남겨 W4에 다시 쓴 것 | 강의 후보 비교, 장표·발표 메모·실습 코드 제작, 같은 입력으로 장표와 노트북 대조 | [education/ · 7–11장](education/README.md) |
+| 대회 | 과제별 전략, 대회장 리허설, Codex 시제품을 재 보고 제출 코드에 넣지 않음(#47, 미병합) | 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구) | [competition/ · 12–13장](competition/README.md) |
 | G1 | 공개 모델부터 돌리기, 휴대폰 입력으로 방향 전환, 실물 실험, 논문 | SONIC 정책 통합과 운영 화면(`codex/` 브랜치, 10월 17–20일), 폰 앱 설치·시험(11월 16일) | [g1/ · 14–18장](g1/README.md) |
 
 MCP(AI가 외부 도구를 부르는 연결)로 확인한 것은 두 가지다. 웹에서는 Codex가 브라우저를 조작해 관리자·부원 화면을 직접 눌러 봤고(11월 3일·12일), G1에서는 GitHub 커넥터로 공개 저장소 파일을 읽었다(11월 16일). Slack·캘린더 연동은 웹 서버가 API를 직접 부르는 코드라 MCP가 아니다. ChatGPT에 물은 질문 기록은 찾지 못해 적지 않았다. 기록상 다른 도구로 한 작업은 Codex로 바꿔 적지 않았다. 쇼케이스 준비 중에는 원본 웹 프런트를 가상 데이터 체험판으로 옮기는 일을 Codex가 했고, 자동 브라우저 시험으로 45개 화면과 예약·취소·초기화 흐름을 확인했다.
