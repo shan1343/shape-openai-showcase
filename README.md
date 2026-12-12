@@ -37,7 +37,7 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 | 7–9 | 교육 · 강의 선택과 주차표, W3 피드백이 스킬로 남아 W4에 다시 쓰인 과정, W4 숫자 바꿔 보기와 SO-101 실습 | [education/](education/README.md) · [PPTX](education/slides/education.pptx) |
 | 10–11 | 대회 · Codex 시제품 범위를 좁힌 판단(#47), 평가 규칙의 빈칸을 고친 PR 네 개와 결과 | [competition/](competition/README.md) · [PPTX](competition/slides/competition.pptx) |
 | 12–16 | G1 · 선행연구를 돌려 본 흐름, 휴대폰 세 대와 기록 재생, 연구팀과 Codex의 몫, KRoC 2027 그림 3, 실물 · 재생 · 시뮬레이션 구분 | [g1/](g1/README.md) · [PPTX](g1/slides/g1.pptx) |
-| 17–18 | 세 질문(Innovation · Empowerment · Care)으로 다시 보기, QR 세 개 | 이 README |
+| 17–18 | 한 학생이 남긴 것이 다음 학생의 출발점이 된 네 사례, QR 세 개 | 이 README |
 
 ## 학생이 정한 것과 Codex가 한 일
 
