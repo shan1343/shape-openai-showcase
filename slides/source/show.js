@@ -41,7 +41,7 @@ scene('','',head('서울대 휴머노이드 로봇 동아리 SHAPE',115,58)+
  txt(795,654,735,'<b>'+blue('장비')+'　실물 로봇으로 대회 준비</b>',35,1.21)+
  txt(795,722,745,'장비 예약할 때마다 승인은 누가 해주지?',29,1.4,'muted'));
 function relay(){
- const labels=[['웹 개발','장비 예약 규칙','예약 자동화와 규칙'],['교육','교안 제작 스킬','강사의 설명 방식을 자산화'],['대회','경기 규칙과 테스트','주어진 조건 하에 반복되는 루프'],['연구','논문과 실험 데이터','휴대폰 세 대로 움직인 G1 연구']];
+ const labels=[['웹 개발','동아리 홈페이지','모집 홍보부터 교육·프로젝트 관리까지'],['교육','교안 제작 스킬','강사의 설명 방식을 자산화'],['대회','경기 규칙과 테스트','주어진 조건 하에 반복되는 루프'],['연구','논문과 실험 데이터','휴대폰 세 대로 움직인 G1 연구']];
  const pt=a=>[800+213*Math.cos(a*Math.PI/180),505+213*Math.sin(a*Math.PI/180)];
  let paths='',blocks='';
  labels.forEach(([name,item,lead],i)=>{
@@ -167,8 +167,36 @@ scene('04　연구','',head('G1이 따라 추는 Supersonic',120,66)+
  txt(811,238,730,blue('<b>SuperMimic으로 학습한 G1</b>')+'　·　MuJoCo',31,.38)+
  box(73,304,1454,'<video id="dance" muted playsinline loop preload="auto" poster="'+asset("dance-poster.jpg")+'" src="'+asset("dance.mp4")+'" aria-label="Supersonic 기준 동작과 G1 물리 시뮬레이션 비교"></video>','frame danceFrame','height:512px',.46,'fade'));
 
+// Revisit the four positions from slide 3. Each pair uses an existing public asset.
+function nextSemester(){
+ const parts=[
+  ['웹 개발','모집부터 프로젝트 운영까지',home,'SHAPE 홈페이지',shots[2],'SHAPE-UP 프로젝트 화면',3],
+  ['교육','다음 수업에 쓰는 Codex 스킬',teach,'신경망 교안',backward,'역전파를 설명하는 그림',7],
+  ['대회','다시 돌려 보는 모의 경기',award,'우승팀 단체사진',market,'마트 시뮬레이션',11],
+  ['연구','G1 실험 기록과 논문',hero,'G1 상체 동작 실험',asset("paper-first.png"),'투고한 논문 첫 페이지',15]
+ ];
+ const pt=a=>[800+204*Math.cos(a*Math.PI/180),526+204*Math.sin(a*Math.PI/180)];
+ let paths='',work='';
+ parts.forEach(([name,what,src,alt,other,label,delay],i)=>{
+  const left=i===0||i===3,x=left?76:1068,y=i<2?254:554;
+  const start=-173+i*90,end=start+74,to=pt(end),d=19+i*1.08,col=i%2?'#466688':'#174aff';
+  const curve='M'+pt(start).join(' ')+' A204 204 0 0 1 '+to.join(' ');
+  paths+='<path d="'+curve+'" fill="none" stroke="#dce6f6" stroke-width="13" stroke-linecap="round"/>'+
+    draw(curve,d,col,13,.98)+
+    '<g transform="translate('+to.join(' ')+') rotate('+(end+90)+')"><path data-fx="fade" data-t="'+(d+.76)+'" d="M-21 -19 L5 0 L-21 19" fill="none" stroke="'+col+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/></g>';
+  work+=txt(x,y,456,blue('<b>'+name+'</b>')+'　<b>'+what+'</b>',30,delay,'','white-space:nowrap;letter-spacing:-.045em')+
+    photo(x,y+54,286,186,src,alt,delay+.22,['center top','center','50% 56%','58% 48%'][i],i===1?'semesterShot coursePage':'semesterShot')+
+    photo(x+294,y+54,162,186,other,label,delay+.66,i===3?'center top':i===0?'42% top':'center','semesterShot '+(i===3?'semesterPaper':i===1?'coursePage':''));
+ });
+ return svg(paths,.5)+work+
+   box(745,402,110,'<img src="'+logo+'" alt="" style="display:block;width:100%">','','',.55,'fade')+
+   txt(625,517,350,'<b>SHAPE</b>',59,.68,'','text-align:center','lift')+
+   txt(620,596,360,blue('<b>ChatGPT · Codex</b>'),32,19.1,'','text-align:center');
+}
+scene('협업','semester',head('SHAPE의 다음 학기')+nextSemester());
+
 scene('공개 자료','',head('직접 바꿔 볼 수 있는 세 가지')+
- [asset("1138.jpeg"),asset("1151.jpeg"),asset("1164.jpeg")].map((u,i)=>'<a target="_blank" rel="noopener" class="qr" data-fx="up" data-t="'+(.15+i*.16)+'" style="left:'+(87+500*i)+'px" href="'+links[i]+'"><img alt="'+['GitHub','웹 체험판','G1 재생기'][i]+' QR" src="'+u+'">'+['GitHub 저장소','웹 체험판','G1 재생기'][i]+'<small>'+['수업 예제에서 숫자 하나 바꾸기','가상 장비 예약하고 취소하기','휴대폰 세 대로 보낸 동작 돌려 보기'][i]+'</small><img class="qrTarget" src="'+[teach,home,replayImage][i]+'" alt="">'+'</a>').join('')+
- txt(68,776,1464,'github.com/shan1343/shape-openai-showcase',27,.87,'mono muted','text-align:center'),
+ [asset("1138.jpeg"),asset("1151.jpeg"),asset("1164.jpeg")].map((u,i)=>'<a target="_blank" rel="noopener" class="qr" data-fx="up" data-t="'+(.15+i*.16)+'" style="left:'+(87+500*i)+'px" href="'+links[i]+'"><img alt="'+['GitHub','웹 체험판','G1 재생기'][i]+' QR" src="'+u+'">'+['GitHub 저장소','웹 체험판','G1 재생기'][i]+'<small>'+['수업 예제에서 숫자 하나 바꾸기','수업·프로젝트와 장비 예약 둘러보기','휴대폰 세 대로 보낸 동작 돌려 보기'][i]+'</small><img class="qrTarget" src="'+[teach,home,replayImage][i]+'" alt="">'+'</a>').join('')+
+ box(68,768,1464,'<span class="mono muted">github.com/shan1343/shape-openai-showcase</span><a class="accent" href="https://www.snu-shape.com/" target="_blank" rel="noopener noreferrer" style="padding:8px 0 8px 48px;border-left:2px solid #c7d2e5;font-weight:700;text-decoration:none">SHAPE 공식 사이트　<span style="text-decoration:underline;text-underline-offset:5px">www.snu-shape.com</span> ↗</a>','','font-size:27px;display:flex;align-items:center;justify-content:center;gap:48px;white-space:nowrap',.87),
  'SHAPE   /   서울대학교 휴머노이드 로봇 동아리');
 stage.innerHTML=pages.join('');

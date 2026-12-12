@@ -76,3 +76,7 @@ body.editing #stage :is(canvas,video){pointer-events:none}
 
 #stage .brand em:empty{display:none}
 #stage .pair17 video{object-fit:contain}
+#stage .scene.semester{background:radial-gradient(ellipse at 96% 0%,#e0ebff,transparent 52%),linear-gradient(135deg,#fff,#f4f7fd)}
+#stage .semester .semesterShot{border-radius:0;outline:1px solid #172f571a;outline-offset:-1px;background:white}
+#stage .semester .semesterPaper img{object-fit:cover;object-position:top center}
+#stage .semester .coursePage img{object-fit:contain;object-position:center}

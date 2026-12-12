@@ -1,6 +1,6 @@
 # SHAPE의 한 학기, Codex와 함께한 네 가지 일
 
-**[편집용 HTML](slides/SHAPE.html)　·　[v2026.12.13-rc1 · 21장 보기](slides/contact.jpg)　·　[발표 원고](slides/script.md)**
+**[편집용 HTML](slides/SHAPE.html)　·　[v2026.12.13-rc2 · 22장 보기](slides/contact.jpg)　·　[발표 원고](slides/script.md)**
 
 파일을 내려받아 Chrome이나 Edge에서 연다. **E** 또는 **문구 편집**을 누르면 고칠 글을 고를 수 있다. **수정본 저장**은 별도 HTML을 만들고, **변경점 복사**는 팀에 보낼 수정 목록을 만든다. [기존 공개 발표](https://shan1343.github.io/shape-openai-showcase/talk/)와 [이전 영상](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)은 비교용이다.
 
@@ -50,7 +50,7 @@
 
 [발표 조작법과 원고](slides/README.md) · [장별 원고](slides/script.md) · [예상 질문](submission/qa.md)
 
-동아리 소개 1–3장, 웹 개발 4–7장, 교육 8–11장, 대회 12–14장, G1 연구 15–20장, 공개 자료와 QR 21장 순서입니다. 5장에서는 웹 화면을 고르고, 17장에서는 사람의 추정 자세와 G1 목표 자세를 비교하고, 18장에서는 실험 기록을 3D로 돌려 볼 수 있습니다.
+동아리 소개 1–3장, 웹 개발 4–7장, 교육 8–11장, 대회 12–14장, G1 연구 15–20장, 다음 학기의 활용 구상 21장, 공개 자료와 QR 22장 순서입니다. 5장에서는 웹 화면을 고르고, 17장에서는 사람의 추정 자세와 G1 목표 자세를 비교하고, 18장에서는 실험 기록을 3D로 돌려 볼 수 있습니다.
 
 ## 학생이 정한 것과 Codex가 한 일
 
