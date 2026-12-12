@@ -74,13 +74,13 @@ def s_win():
     y, h = 2.2, 3.85
     ph = [(M / 'competition/c1_taskA_basket_carry_snu-me-notice.jpg', 316 / 560, '바구니 옮기기'),
           (M / 'competition/c2_blur.jpg', 282 / 506, '상품 진열'),
-          (M / 'competition/c7_podium_blurred_existing-deck.jpg', 1240 / 1500, '시상 · 11월 14일, 대구 EXCO')]
+          (M / 'competition/c7_podium_blurred_existing-deck.jpg', 1240 / 1500, '시상 · 11월 14일, 대구')]
     x = 0.67
-    for img, r, cap in ph:
-        w = h * r
+    # 경기 사진 두 장을 크게, 시상 사진은 좁게(명세 07: 시상대보다 경기 장면)
+    for (img, r, cap), w in zip(ph, (2.75, 2.75, 1.95)):
         picture(s, img, x, y, w, h, fill_box=True)
-        tx(s, cap, x, y + h + 0.08, w + 0.4, 0.28, size=11, color=MUTE)
-        x += w + 0.18
+        tx(s, cap, x, y + h + 0.08, w + 0.3, 0.28, size=11, color=MUTE)
+        x += w + 0.14
     n1 = tx(s, '293.8', 8.9, 2.15, 3.9, 1.0, size=60, bold=True, name='!!n1')
     n1b = tx(s, '300점 만점 · 시뮬레이션 경기 1위', 8.95, 3.15, 3.9, 0.3, size=13, color=MUTE)
     n1c = tx(s, '배송 100 · 진열 96.7 · 계산 97.1', 8.95, 3.45, 3.9, 0.3, size=11.5, color=MUTE)
@@ -254,10 +254,10 @@ def s_edu_plan():
     arr = line(s, 10.2, 4.3, 0.9, 4.3, color=BLUE, w=2, head=True)
     arrt = tx(s, '목표에서 거꾸로', 0.9, 4.4, 3, 0.3, size=13, color=BLUE, bold=True)
     split = tx(s, '[[o:교육팀]] 범위 · 순서 · 채택 자료 결정, 수업 진행      [[b:Codex]] 강의 후보 비교 · 장표 · 발표자 메모 · Colab 예제',
-               0.67, 4.85, 12.0, 0.35, size=14)
-    so = picture(s, V3 / 'so101-05-assembly.png', 0.67, 5.35, 2.3, 1.2, crop=(0.25, 0, 0.95, 1), fill_box=True)
-    so2 = picture(s, V3 / 'so101-01-isaaclab-scene.png', 3.1, 5.35, 2.3, 1.2, crop=(0.0, 0.05, 0.7, 1), fill_box=True)
-    sot = tx(s, '조교가 Codex로 만든 SO-101 강화학습 · 모방학습 교안(공개)까지 준비했다.\n교안이며, 실물 로봇 팔 학습 성공을 뜻하지 않는다.', 5.6, 5.5, 7.1, 0.9, size=14, ls=1.15)
+               0.67, 4.75, 12.0, 0.35, size=14)
+    so = picture(s, V3 / 'so101-05-assembly.png', 0.67, 5.25, 3.0, 1.45, crop=(0.2, 0, 0.95, 1), fill_box=True)
+    so2 = picture(s, V3 / 'so101-01-isaaclab-scene.png', 3.8, 5.25, 3.0, 1.45, crop=(0.0, 0.05, 0.75, 1), fill_box=True)
+    sot = tx(s, '조교가 Codex로 만든 SO-101 강화학습 · 모방학습 교안(공개)까지 준비했다.\n왼쪽 조립 사진, 오른쪽 시뮬레이션 장면.\n교안이며, 실물 로봇 팔 학습 성공을 뜻하지 않는다.', 7.0, 5.3, 5.7, 1.3, size=14, ls=1.15)
     src(s, '출처: education/README.md · SHAPE 교육 로드맵 · 공개 교안 저장소 shape-so101-robot-learning-course · W3–W4 참고 강의 MIT 6.S191')
     animate(s, [[goal, gt], sum(W[:2], []), sum(W[2:], []) + [arr, arrt], [split], [so, so2, sot]], effects=['zoom', 'wipe_r', 'wipe_r', 'rise', 'rise'])
     transition(s)
@@ -457,19 +457,26 @@ def s_g1_path():
         G.append([box(s, x, 2.25, w, 0.06, fill=col), tx(s, d, x, 2.42, w + 0.2, 0.32, size=14, bold=True, color=col),
                   tx(s, tag, x, 2.76, w, 0.3, size=13, color=col), tx(s, t, x, 3.12, w + 0.1, 1.0, size=14, ls=1.12)])
         x += w + 0.16
-    pw = (12.67 - x - 3 * 0.16) / 4
-    for d, tag, t, img in photos:
-        el = [picture(s, img, x, 2.25, pw, 2.55, fill_box=True), chip(s, tag, x + 0.08, 2.33, 'ai' if tag == '시뮬레이션' else ('navy' if tag == '논문' else 'person'), size=11)[0],
-              tx(s, d, x, 4.9, pw, 0.32, size=14, bold=True), tx(s, t, x, 5.22, pw, 0.65, size=13, color=MUTE, ls=1.08)]
-        G.append(el)
-        x += pw + 0.16
+    # 11월 2일 실물 G1 전신을 크게(명세 08: 첫 G1 장은 실물 전신과 주변 환경), 나머지 셋은 작게 · 사진 옆에 글
+    sim, real, phones, paper = photos
+    def small(item, xx, yy, w=1.6, h=1.3):
+        d, tag, t2, img = item
+        return [picture(s, img, xx, yy, w, h, fill_box=True), chip(s, tag, xx + 0.06, yy + 0.06, 'ai' if tag == '시뮬레이션' else ('navy' if tag == '논문' else 'person'), size=10)[0],
+                tx(s, d, xx + w + 0.12, yy + 0.02, 1.95, 0.3, size=13, bold=True), tx(s, t2, xx + w + 0.12, yy + 0.34, 1.95, 0.8, size=12, color=MUTE, ls=1.08)]
+    G.append(small(sim, 0.67, 4.3, w=1.6, h=1.25))
+    hx, hw, hh = 4.25, 4.55, 3.3
+    d, tag, t2, img = real
+    G.append([picture(s, img, hx, 2.25, hw, hh, crop=(0.1, 0.0, 0.9, 1.0), fill_box=True), chip(s, tag, hx + 0.1, 2.35, 'person', size=12)[0],
+              tx(s, d + ' · ' + t2.replace('\n', ' '), hx, 5.6, hw + 0.3, 0.34, size=14, bold=True)])
+    G.append(small(phones, 9.0, 2.25))
+    G.append(small(paper, 9.0, 3.95))
     lin = tx(s, 'SONIC · BeyondMimic · SuperMimic의 방법과 원래 코드는 원저자 작업이다. 연구팀은 이를 G1 실행 코드 · 운영 화면 · 휴대폰 입력에 연결하고 실물에서 확인했다.',
              0.67, 6.0, 12.0, 0.5, size=13, color=MUTE, ls=1.08)
     src(s, '출처: g1/README.md 연구 흐름 표 · G1 팀 회의록(10월 13일) · 실험 보고서(10월 26일) · 사진 얼굴 흐림 · 논문 첫 쪽')
-    animate(s, [G[0] + G[1], G[2] + G[3], G[4], G[5] + [lin]], effects=['wipe'] * 4)
+    animate(s, [G[0] + G[1], G[2], G[3], G[4] + G[5] + [lin]], effects=['wipe', 'rise', 'zoom', 'wipe'])
     transition(s)
     notes(s, '', '마지막 영역은 실물 휴머노이드 G1 연구입니다. (클릭) 연구팀은 공개 모델을 G1에서 먼저 돌려 보기로 했고, Codex는 그 모델을 우리 실행 코드에 연결했습니다. (클릭) 시뮬레이션에서 10미터 주행은 통과, 컵 조작은 10번 중 0번이었고 그대로 기록했습니다. 11월 2일엔 웹캠으로 실물을 움직였고, (클릭) 휴대폰 입력으로 방향을 틀어 세 대로 상체를 움직였습니다. (클릭) 그리고 논문으로 투고했습니다.',
-          '4번: 결정 · Codex → 시뮬레이션 · 웹캠 → 휴대폰 세 대 → 논문.', '검정은 연구팀 결정, 파랑은 Codex, 사진 위 표식은 실물 · 시뮬레이션.', 'g1/README.md 연구 흐름', '시간이 모자라면 끝까지 넘겨 사진 네 장만 왼쪽부터 가리킨다.',
+          '4번: 결정 · Codex · 시뮬레이션 → 11월 2일 실물 G1(가운데 큰 사진) → 휴대폰 세 대 → 논문.', '가운데 큰 사진이 실물 G1 전신. 검정은 연구팀 결정, 파랑은 Codex, 사진 위 표식은 실물 · 시뮬레이션.', 'g1/README.md 연구 흐름', '시간이 모자라면 끝까지 넘겨 가운데 11월 2일 G1 사진 하나만 가리킨다.',
           nxt='11월 22일 실험을 기록 그대로 본다.')
 
 
@@ -510,6 +517,7 @@ def s_g1_split():
             ('11월', 'AR 팔꿈치 추정 사후 비교 · 녹화 3건 중 2건 오차 감소'), ('11월 25일', '논문 원고를 쓰고 KRoC 2027에 투고')]
     codex = [('10월 17–20일', '공개 모델을 G1 실행 코드에 연결, 운영 화면'), ('11월 16일', '실제 휴대폰에 앱을 설치하고 한 대로 시험'),
              ('11월 16일', '공개 저장소 코드를 52번 찾아 읽음'), ('11월 24일', '논문 초안 PR 작업을 도움')]
+    sig = box(s, 4.87 - 0.16, 2.05 + 0.525 - 0.16, 0.32, 0.32, fill=BLUE, radius=0.5, name='signal')
     G = []
     for col, (rows, lab) in enumerate([(team, '연구팀'), (codex, 'Codex')]):
         y0 = 2.05 + col * 2.3
@@ -520,10 +528,10 @@ def s_g1_split():
             g += [tx(s, d, 5.3, y, 1.8, 0.34, size=14, color=color, bold=True), tx(s, t, 7.15, y, 5.55, 0.34, size=15)]
         G.append(g)
     src(s, '근거: 10월 작업은 G1 팀 저장소의 Codex 세션(61개), 11월 16 · 24일은 폰 원격조작 프로젝트 세션 · 논문 공부에 ChatGPT를 쓴 기록은 찾지 못해 적지 않았다 · g1/README.md')
-    animate(s, G, effects=['wipe', 'wipe'])
+    animate(s, [[sig]] + G, effects=[f'move:0,{2 * 1.42 / 7.5:.4f}', 'wipe', 'wipe'])
     transition(s)
-    notes(s, '', '왼쪽은 휴대폰에서 로봇까지 신호가 가는 길입니다. 같은 연구를 두 줄로 나누면, (클릭) 입력을 휴대폰으로 바꾸고, 세 대를 배치해 실물에서 실험하고, 휴대폰 AR로 팔꿈치를 추정하는 방법을 녹화 데이터로 비교하고, 논문을 쓴 건 연구팀입니다. (클릭) Codex는 공개 모델을 실행 코드에 연결하고, 휴대폰 앱을 설치해 시험하고, 공개 코드를 찾아 읽고, 논문 초안 PR을 도왔습니다.',
-          '2번.', '위 검정은 연구팀, 아래 파랑은 Codex. 왼쪽 파란 테두리는 Codex가 손댄 부분.', 'g1/README.md 당시 Codex 항목',
+    notes(s, '', '왼쪽은 휴대폰에서 로봇까지 신호가 가는 길입니다. (클릭) 휴대폰 자세가 노트북 서버를 거쳐 G1의 목표 자세가 됩니다. 같은 연구를 두 줄로 나누면, (클릭) 입력을 휴대폰으로 바꾸고, 세 대를 배치해 실물에서 실험하고, 휴대폰 AR로 팔꿈치를 추정하는 방법을 녹화 데이터로 비교하고, 논문을 쓴 건 연구팀입니다. (클릭) Codex는 공개 모델을 실행 코드에 연결하고, 휴대폰 앱을 설치해 시험하고, 공개 코드를 찾아 읽고, 논문 초안 PR을 도왔습니다.',
+          '3번: 신호 점 이동 → 연구팀 → Codex.', '파란 점이 휴대폰에서 G1까지 내려간다. 위 검정은 연구팀, 아래 파랑은 Codex. 왼쪽 파란 테두리는 Codex가 손댄 부분.', 'g1/README.md 당시 Codex 항목',
           nxt='그 결과가 논문 그림으로 남은 모습.')
 
 
