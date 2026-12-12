@@ -1,0 +1,208 @@
+name: Check showcase PR
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install checker dependencies
+        run: python -m pip install --disable-pip-version-check -q python-pptx==1.0.2 pillow
+      - name: Check public docs, slides, images and links
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          """쇼케이스 PR에서 공개할 변경을 07 검수표 기준으로 검사한다.
+          
+          실패마다 `파일:줄: 이유`를 출력하고 GitHub 주석(::error)을 남긴다.
+          """
+          import os
+          import re
+          import subprocess
+          import sys
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+          
+          BASE = os.environ.get('BASE', 'origin/main')
+          AREAS = ('web', 'education', 'competition', 'g1')
+          BANNED = re.compile(r'혁신적인|획기적인|차세대|시너지|극대화|단순한.*아니라|를 넘어|담당이 채움|Claude|클로드', re.I)
+          SKIP_DIRS = ('web/mock/', 'node_modules/')
+          failures = []
+          warnings = []
+          
+          
+          def fail(path, line, message):
+              failures.append((path, line, message))
+              print(f'{path}:{line}: {message}')
+              print(f'::error file={path},line={line}::{message}')
+          
+          
+          def warn(path, line, message):
+              warnings.append((path, line, message))
+              print(f'{path}:{line}: (경고) {message}')
+              print(f'::warning file={path},line={line}::{message}')
+          
+          
+          def git(*args):
+              return subprocess.check_output(['git', *args], encoding='utf-8')
+          
+          
+          changed = [p for p in git('diff', '--name-only', '--diff-filter=ACMR', BASE, 'HEAD').splitlines()
+                     if not p.startswith(SKIP_DIRS)]
+          print(f'기준 {BASE} 대비 검사할 변경 파일 {len(changed)}개')
+          
+          
+          def added_lines(path):
+              diff = git('diff', '--no-ext-diff', '--no-textconv', '--unified=0', BASE, 'HEAD', '--', path)
+              for start, size in re.findall(r'^@@ -[0-9,]+ \+(\d+)(?:,(\d+))? @@', diff, re.M):
+                  yield from range(int(start), int(start) + int(size or 1))
+          
+          
+          def is_area_readme(path):
+              parts = Path(path).parts
+              return len(parts) == 2 and parts[0] in AREAS and parts[1] == 'README.md'
+          
+          
+          def slug(text):
+              text = re.sub(r'<[^>]+>|[`*_\[\]()]', '', text.strip().lower())
+              text = re.sub(r'[^\w\- ]', '', text, flags=re.U)
+              return text.replace(' ', '-')
+          
+          
+          # 1. 문서: 금지어·README 줄 수·그림 폭·링크
+          link_re = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)|<(?:img|a)\s[^>]*(?:src|href)="([^"]+)"')
+          external = {}
+          for path in [p for p in changed if p.endswith('.md')]:
+              lines = Path(path).read_text(encoding='utf-8-sig').splitlines()
+              for number in added_lines(path):
+                  if number - 1 < len(lines):
+                      match = BANNED.search(lines[number - 1])
+                      if match:
+                          fail(path, number, f'공개 문구 확인: "{match[0]}"')
+              if is_area_readme(path) and len(lines) > 80:
+                  fail(path, 81, f'영역 README가 빈 줄 포함 {len(lines)}줄입니다(상한 80).')
+              anchors = {slug(l.lstrip('#')) for l in lines if l.startswith('#')}
+              for number, line in enumerate(lines, 1):
+                  for match in re.finditer(r'<img\s[^>]*width="(\d+)"', line):
+                      if int(match[1]) > 800:
+                          fail(path, number, f'README 표시 폭 {match[1]}px가 800px를 넘습니다.')
+                  for match in link_re.finditer(line):
+                      target = match[1] or match[2]
+                      if target.startswith(('http://', 'https://')):
+                          external.setdefault(target, (path, number))
+                          continue
+                      if target.startswith(('mailto:', 'data:')):
+                          continue
+                      file_part, _, anchor = target.partition('#')
+                      if not file_part:
+                          if anchor and slug(anchor) not in anchors and anchor not in anchors:
+                              fail(path, number, f'문서 안 앵커 #{anchor}를 찾지 못했습니다.')
+                          continue
+                      resolved = (Path(path).parent / file_part.split('?')[0]).resolve()
+                      if not resolved.exists():
+                          fail(path, number, f'상대 경로 {target}가 없습니다.')
+                          continue
+                      if match[0].startswith('![') and resolved.suffix.lower() in ('.png', '.jpg', '.jpeg'):
+                          from PIL import Image
+                          with Image.open(resolved) as image:
+                              if image.width > 800:
+                                  fail(path, number, f'{file_part}는 가로 {image.width}px라 그대로 표시하면 800px를 넘습니다. <img width="800">로 줄이세요.')
+          
+          # 2. 영역 assets 그림 크기
+          for path in changed:
+              parts = Path(path).parts
+              if len(parts) >= 3 and parts[0] in AREAS and parts[1] == 'assets' and Path(path).suffix.lower() in ('.png', '.jpg', '.jpeg'):
+                  from PIL import Image
+                  size = Path(path).stat().st_size
+                  with Image.open(path) as image:
+                      width = image.width
+                  if width > 1600:
+                      fail(path, 1, f'원본 가로 {width}px가 1600px를 넘습니다.')
+                  if size > 1024 * 1024:
+                      fail(path, 1, f'파일 크기 {size / 1048576:.2f}MB가 1MB를 넘습니다.')
+                  if Path(path).suffix.lower() == '.png' and re.search(r'photo|사진', path):
+                      warn(path, 1, '사진은 JPG로 둡니다.')
+          
+          # 3. PPTX: 본문·메모 금지어, 메모 첫 줄, 숨은 장, 링크
+          for path in [p for p in changed if p.endswith('.pptx')]:
+              from pptx import Presentation
+              deck = Presentation(path)
+              for index, slide in enumerate(deck.slides, 1):
+                  where = f'{index}장'
+                  if slide._element.get('show') == '0':
+                      fail(path, index, f'{where}이 숨은 장입니다. 공개 전에 지우거나 보이게 하세요.')
+                  texts = []
+                  for shape in slide.shapes:
+                      if shape.has_text_frame:
+                          texts.append(shape.text_frame.text)
+                          for paragraph in shape.text_frame.paragraphs:
+                              for run in paragraph.runs:
+                                  if run.hyperlink and run.hyperlink.address:
+                                      external.setdefault(run.hyperlink.address, (path, index))
+                      if getattr(shape, 'has_table', False) and shape.has_table:
+                          texts.extend(cell.text for row in shape.table.rows for cell in row.cells)
+                  notes = slide.notes_slide.notes_text_frame.text if slide.has_notes_slide else ''
+                  for label, text in [('본문', '\n'.join(texts)), ('발표자 메모', notes)]:
+                      match = BANNED.search(text)
+                      if match:
+                          fail(path, index, f'{where} {label}에 공개 문구 확인: "{match[0]}"')
+                  if Path(path).parent.name == 'slides' and not re.match(r'v2-\d{2}\s*$', (notes.splitlines() or [''])[0]):
+                      fail(path, index, f'{where} 발표자 메모 첫 줄이 v2-NN 형식이 아닙니다.')
+                  else:
+                      number = (notes.splitlines() or [''])[0][3:5]
+                      if number and not any(t.strip() == number for t in texts):
+                          warn(path, index, f'{where}에 원래 번호 {number}가 보이는 글상자가 없습니다(우하단 확인).')
+          
+          # 4. 외부 링크
+          SOFT = ('instagram.com', 'colab.research.google.com', 'me.snu.ac.kr', 'drive.google.com', 'shan1343.github.io')
+          for url, (path, number) in sorted(external.items()):
+              if 'shan1343.github.io/shape-openai-showcase' in url:
+                  continue  # 배포 뒤 Pages 워크플로에서 확인한다
+              request = urllib.request.Request(url, method='GET', headers={'User-Agent': 'showcase-link-check'})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      status = response.status
+              except urllib.error.HTTPError as error:
+                  status = error.code
+              except Exception as error:  # 네트워크 오류
+                  status = repr(error)[:80]
+              if status == 200 or (isinstance(status, int) and status < 400):
+                  continue
+              if any(host in url for host in SOFT) or status in (403, 429):
+                  warn(path, number, f'외부 링크 {url} 응답 {status} (봇 차단 가능, 직접 열어 확인)')
+              else:
+                  fail(path, number, f'외부 링크 {url}가 열리지 않습니다({status}).')
+          
+          print(f'실패 {len(failures)}건 · 경고 {len(warnings)}건')
+          sys.exit(1 if failures else 0)
+          PY
+      - uses: actions/setup-node@v7.2.0
+        if: hashFiles('web/mock/package.json') != ''
+        with:
+          node-version: '20'
+          package-manager-cache: false
+      - name: Check static export
+        if: hashFiles('web/mock/package.json') != ''
+        working-directory: web/mock
+        run: |
+          npm ci
+          npm run build
+          test -s out/index.html
+          test -s out/roadmap/index.html
+          grep -Fq '/shape-openai-showcase/_next/' out/index.html
+          if grep -rIl --include='*.html' --include='*.js' -e 'localhost:8000' -e 'snu-shape.com/api' out; then
+            echo '::error file=web/mock/src/lib/api.ts,line=1::체험판 결과물에 운영 API 주소가 남았습니다.'
+            exit 1
+          fi

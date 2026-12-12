@@ -1,0 +1,63 @@
+name: Publish showcase
+on:
+  push:
+    branches: [main]
+    paths: ['web/mock/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '20'
+          package-manager-cache: false
+      - name: Build static site
+        working-directory: web/mock
+        run: |
+          npm ci
+          npm run build
+          test -s out/index.html
+          test -s out/roadmap/index.html
+          grep -Fq '/shape-openai-showcase/_next/' out/index.html
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: web/mock/out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5.0.1
+      - name: Open deployed pages
+        env:
+          URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          for path in '' roadmap/ equipment/reserve/ mypage/ news/demo-day-preview/; do
+            for attempt in 1 2 3 4 5 6; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "${URL}${path}")
+              [ "$code" = 200 ] && break
+              sleep 10
+            done
+            echo "${URL}${path} -> ${code}"
+            if [ "$code" != 200 ]; then
+              echo "::error file=.github/workflows/pages.yml,line=1::배포 주소 ${URL}${path}가 ${code}를 돌려줍니다."
+              exit 1
+            fi
+          done

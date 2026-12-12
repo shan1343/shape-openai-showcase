@@ -1,18 +1,17 @@
-# SHAPE · Codex로 수업을 준비하고, AI와 만든 웹으로 장비를 나눠 쓰는 로봇 동아리
+# SHAPE · 서울대 학부 로봇 동아리가 운영·대회·연구에서 AI와 함께 한 일
 
-SHAPE는 서울대학교 기계공학부 소속 휴머노이드 로봇 동아리다. 2026년 4월에 창립했고 2기 부원은 70명(정회원 30·준회원 40)이다([동아리 홈](https://www.snu-shape.com/), 12월 1일 기준). 학기마다 신입 부원을 위한 로봇·AI 수업을 열고, 로봇 팔과 GPU 장비를 함께 쓴다. 이 레포는 학생들이 AI와 함께 바꾼 두 가지 일을 보여 준다.
+SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 로봇 동아리다. 11월 대구에서 열린 제21회 국제로봇콘테스트 마트 환경 기반 휴머노이드 로봇 경진대회에서 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다([서울대 기계공학부 수상 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492), 11월 25일). 이 레포는 동아리 운영, 수업, 대회, G1 연구에서 학생이 직접 정한 것과 ChatGPT·Codex가 맡은 일을 근거와 함께 보여 준다.
 
-1. **[수업 준비](#1-수업-준비--강사가-짚은-숫자를-학생이-직접-바꾼다)** · 교육팀이 한 학기 커리큘럼을 Codex와 설계했다. 매주 장표·발표자 메모·실습 코드가 같은 예제 숫자를 쓰게 만들고 서로 맞는지 검산하는 일을 Codex에 맡겼다. 한 번 고친 설명 방식은 다음 주차에도 다시 쓴다.
-2. **[장비 운영](#2-장비-운영--운영진-승인-없이-돌아가는-예약)** · 장비 예약 담당 학생이 운영진 승인 단계를 없애고, 무엇을 서버가 확인하고 무엇을 사람에게 남길지 정했다. 웹 계정이 없는 외부 팀의 예약 규칙은 학생이 Codex와 대화하며 정했고, 구현·테스트·배포는 Codex가 맡았다. 동아리 웹의 바탕은 Claude Code와 함께 만들었다(커밋 215개 중 103개).
+> **바로 눌러 보기 · [체험판: 동아리 웹 장비 예약](https://shan1343.github.io/shape-openai-showcase/)**
+> 가상 데이터로 도는 사본이다. 로그인 없이 장비와 시간을 골라 예약하고, 마이페이지에서 내 예약·알림·취소를 확인한다. 맨 위 **처음 상태로**를 누르면 다시 시작한다.
+> 실제 동아리 사이트는 [운영 사이트: www.snu-shape.com](https://www.snu-shape.com)이며, 예약 신청은 승인된 부원만 한다.
 
-> **1분 안에 해 보기** · [Colab에서 W4 예제](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb)를 열고 첫 코드 셀의 `BANK_QUERY = 1.0`을 `2.0`으로 바꿔 실행한다. `money`의 비중이 `0.7054`에서 `0.8789`로 바뀐다. 교육팀이 Codex로 강의 장표·발표자 메모·실습 코드를 같은 숫자로 만든 예제다. 여러분 동아리에서 따라 할 방법은 [맨 아래](#여러분-동아리에서-해-볼-것)에 있다.
-
-## 관람객 체험
-
-- [W4 실습 (Colab)](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb): Google 로그인 후 첫 코드 셀을 실행한다. `BANK_QUERY`를 `1.0`에서 `2.0`으로 바꾸고 다시 실행하면 `money Weight`가 `0.7054`에서 `0.8789`로 바뀐다. 로그인 없이 보려면 [저장된 노트북 출력](https://github.com/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb)과 [수업 화면](https://github.com/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/assets/w4-ppt-colab.png?raw=true)을 열면 된다.
-- [AI Worker 예약 양식 (조회용)](https://www.snu-shape.com/equipment/reserve?equipment=b1e438bc-e9e0-4870-b673-f683f7dade4b): 로그인 없이 시간표와 예약 규칙을 볼 수 있다. 실제 신청은 승인된 부원만 가능하다. 사이트가 열리지 않으면 [12월 1일 예약 화면](docs/evidence/equipment-reserve-20261201.png)을 본다.
-- [발표자료 PDF](submission/deck/SHAPE-showcase-20261222.pdf): 두 사례를 슬라이드로 볼 수 있다.
-- [우리 동아리에서 따라 하기](#여러분-동아리에서-해-볼-것): 수업 자료 제작과 예약 운영에 적용할 방법을 정리했다.
+| 영역 | 보여 주는 장면 | 열어 볼 곳 |
+| --- | --- | --- |
+| 웹 | 부원이 빈 시간을 고르면 운영진 승인 없이 예약이 확정되고, Slack·구글 캘린더로 이어진다 | [web/](web/README.md) |
+| 교육 | 강의 장표·발표 메모·실습 코드가 같은 숫자를 쓰게 만든 W4 Attention 수업 | [교육 사례](https://github.com/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/README.md) · [Colab 실습](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb) |
+| 대회 | 종합 우승, 시뮬레이션 293.8/300점, 팀 저장소 PR 46개 | [competition/](competition/README.md) |
+| G1 연구 | 스마트폰 세 대로 G1 상체를 원격조작하고 KRoC 2027에 투고 | [g1/](g1/README.md) · [웹 재생기](https://sesepark.github.io/smartphone-g1-teleop/) |
 
 ## 1. 수업 준비 · 강사가 짚은 숫자를 학생이 직접 바꾼다
 
