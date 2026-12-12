@@ -28,6 +28,10 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 | [대회](competition/README.md) | 293.8/300점, 실물 1위. 팀원이 Codex 시제품을 재 보고(인식 프레임 33 → 21, 90 → 76) 제출 코드에서 뺐다 | 결정 추적 PR 네 개 · 학부 공지 |
 | [G1 연구](g1/README.md) | 휴대폰 세 대로 실물 G1 상체를 168초 원격조작하고 KRoC 2027에 저자 3명으로 투고했다 | [재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문 · 실험 기록](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) |
 
+<img src="assets/demo-booking-20261212.gif" alt="체험판에서 장비와 시간을 골라 예약하고 마이페이지에서 확인하는 화면 녹화. 가상 데이터" width="560">
+
+*체험판 예약 흐름(12월 12일 녹화, 가상 데이터, 외부로 보내는 요청 없음).*
+
 <img src="assets/g1-run7-motion.gif" alt="실험 7 기록에서 다시 그린 움직임. 왼쪽 사람 자세(휴대폰 추정), 가운데 G1 목표 자세, 아래 양팔 목표 각도 그래프" width="720">
 
 *G1 실험 7(11월 22일) 기록 35–47초를 그대로 다시 그린 것. 사람 자세는 휴대폰 세 대로 추정한 값, G1은 SONIC에 보낸 목표 자세이며 로봇 관절 측정값이 아니다.*
