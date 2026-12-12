@@ -79,19 +79,40 @@ async function main(){
         await page.screenshot({path:path.join(output,name),animations:'disabled'});
       }
     }
+    await go(page,20);
+    const timeline=await page.evaluate(async()=>{
+      const scene=document.querySelector('.scene.active');
+      const moments=[];
+      for(const t of [1,4,6.8,9.5,12,16.25,28]){
+        await window.deck.seek(t);
+        moments.push([...scene.querySelectorAll('.semesterShot')].filter(e=>Number(e.style.opacity)>.99).length);
+      }
+      return {moments,arcs:[...scene.querySelectorAll('[data-line]')].filter(e=>Number(e.style.strokeDashoffset)===0).length};
+    });
+    check(label+': next semester one complete turn',timeline.arcs===4&&timeline.moments.join(',')==='0,2,4,6,8,8,8',timeline);
     await go(page,21);
     const links=await page.evaluate(()=>Array.from(document.querySelector('.scene.active')?.querySelectorAll('a')||[]).map(a=>({text:a.textContent.trim(),raw:a.getAttribute('href'),href:a.href})));
-    check(`${label}: final link exists`,links.length>0,links);
+    const expected=['https://github.com/shan1343/shape-openai-showcase','https://shan1343.github.io/shape-openai-showcase/','https://sesepark.github.io/smartphone-g1-teleop/','https://www.snu-shape.com/'];
+    check(label+': final destinations',links.length===4&&links.every((link,i)=>link.raw===expected[i]),links);
+    const contact=await page.evaluate(()=>{
+      const slide=document.querySelector('.scene.active'),site=slide.querySelector('a[href="https://www.snu-shape.com/"]');
+      if(!site)return false;
+      const r=site.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      return slide.querySelectorAll('a.qr img[alt$=" QR"]').length===3&&site.target==='_blank'&&site.relList.contains('noopener')&&site.contains(hit);
+    });
+    check(label+': three QR codes and clickable website',contact);
     for(const link of links){
       let valid=false,reason='';
       try{const u=new URL(link.href); valid=!!link.raw&&!/^\s*(#?$|javascript:|about:)/i.test(link.raw)&&['https:','http:','file:'].includes(u.protocol); if(u.protocol==='file:'){const {fileURLToPath}=require('node:url');valid=valid&&fs.existsSync(fileURLToPath(u));} if(u.hash&&u.protocol==='file:') valid=valid&&await page.evaluate(hash=>!!document.getElementById(decodeURIComponent(hash.slice(1))),u.hash);}catch(e){reason=e.message;}
       check(`${label}: final href`,valid,{...link,reason});
     }
-    await go(page,16);
+    for(const mediaSlide of [17,20]){
+    await go(page,mediaSlide-1);
     await page.evaluate(()=>document.querySelector('.scene.active video')?.load());
     await page.waitForFunction(()=>{const v=document.querySelector('.scene.active video');return !v||v.readyState>=2||v.error;},{},{timeout:fast?8000:20000}).catch(()=>{});
-    const video=await page.evaluate(()=>Array.from(document.querySelectorAll('.scene.active video')).map(v=>({src:v.currentSrc||v.getAttribute('src'),readyState:v.readyState,width:v.videoWidth,height:v.videoHeight,duration:Number.isFinite(v.duration)?v.duration:null,error:v.error?{code:v.error.code,message:v.error.message}:null})));
-    check(`${label}: scene 17 video loaded`,video.length>0&&video.every(v=>v.readyState>=2&&v.width>0&&v.height>0&&!v.error),video);
+    const video=await page.evaluate(()=>Array.from(document.querySelectorAll('.scene.active video')).map(v=>({src:(v.currentSrc||v.getAttribute('src')||"").slice(0,20),readyState:v.readyState,width:v.videoWidth,height:v.videoHeight,duration:Number.isFinite(v.duration)?v.duration:null,error:v.error?{code:v.error.code,message:v.error.message}:null})));
+    check(`${label}: scene ${mediaSlide} video loaded`,video.length>0&&video.every(v=>v.readyState>=2&&v.width>0&&v.height>0&&!v.error),video);
+    }
     await go(page,0);
     for(const [key,expected] of [['ArrowRight',1],['ArrowLeft',0],['Space',1],['End',21],['Home',0]]){
       await page.keyboard.press(key);await page.waitForTimeout(fast?120:650);await settle(page);await verifyIndex(page,`${label}: key ${key}`,expected);

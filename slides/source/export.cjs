@@ -34,7 +34,7 @@ if(opt('--durations')){
   else for(const [key,value] of Object.entries(data)){if(!/^\d+$/.test(key)||Number(key)<1||Number(key)>22)throw Error('Duration keys must be scene numbers 1–22.');durations[Number(key)-1]=Number(value);}
 }
 if(!durations.every(finitePositive))throw Error('All durations must be positive seconds.');
-const motionFor=n=>Number(opt('--motion',n===5?10.7:[1,3,4,5,6,7,9,10,11,12,13,14,16,19,21].includes(n)?6:[17,18].includes(n)?12:n===20?4:2.4));
+const motionFor=n=>Number(opt('--motion',n===1?12:n===3?12.8:n===5?20.1:[1,4,6,7,9,12,13,14,16,19,22].includes(n)?6:n===10?6:n===11?7:n===17?30:n===18?12:n===20?33.04:n===21?16.25:2.4));
 for(const n of selected)if(!finitePositive(motionFor(n)))throw Error('Motion windows must be positive.');
 const summary={input,startedAt:new Date().toISOString(),width:1920,height:1080,fps,jobs,scenes:[],errors:[],networkBlocked:[],limits:['Silent video only; narration/subtitles must be added later.','Static tail duplicates the last captured frame.','Requires deck.seek(seconds) to await media seeking and settle all motion.','Visual quality and full playback still need review.']};
 let cursor=0;

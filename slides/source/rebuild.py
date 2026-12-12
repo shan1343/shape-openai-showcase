@@ -20,7 +20,7 @@ for key,font in zip(['REG','BOLD','EXTRA'],fonts):
     css=css.replace('::'+key+'::',font)
 frame=read('frame.html')
 html=frame[:frame.index('<script>const ASSETS=')]+media+frame[frame.index('</script>',frame.index('::MESH::'))+len('</script>'):]
-html=html.replace('/*STYLE*/',css).replace('/*SHOW*/',read('show.js')).replace('/*ENGINE*/',read('engine.js'))
+html=html.replace('/*STYLE*/',css).replace('/*SHOW*/',read('show.js')).replace('/*ENGINE*/',read('engine.js')).replace('/*EDIT*/',read('edit.js'))
 assert '::MESH::' not in html and len(html)>10_000_000
 assets=json.JSONDecoder().raw_decode(media.split('const ASSETS=',1)[1])[0]
 for name in re.findall(r'asset\("([^"]+)"\)',read('show.js')):
@@ -32,6 +32,7 @@ for i,n in enumerate(notes):
     end=t+n['seconds']
     rows.extend([f"## {i+1}장 · {n['title']}",'',tc(t)+'–'+tc(end)+'　·　'+str(n['seconds'])+'초','',n['script'],'','*'+n['cue']+'*','','근거　'+n['source'],'']);t=end
 assert t==560
+rows.extend(['[수업 예제](../education/) · [웹 체험판](https://shan1343.github.io/shape-openai-showcase/) · [G1 재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [SHAPE 공식 사이트](https://www.snu-shape.com/)',''])
 target.write_text(html,encoding='utf-8',newline='\n')
 (stage/'script.md').write_text('\n'.join(rows),encoding='utf-8',newline='\n')
 print('Updated',target)

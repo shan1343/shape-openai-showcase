@@ -1,20 +1,18 @@
 # SHAPE의 한 학기, Codex와 함께한 네 가지 일
 
-**[22장 발표 보기](https://shan1343.github.io/shape-openai-showcase/talk/)**　·　[오프라인 저장용 HTML](slides/SHAPE.html)　·　[팀 미리보기 영상](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)
+**[발표 열기](https://shan1343.github.io/shape-openai-showcase/talk/)　·　[자막 영상 9분 20초](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)　·　[장별 대본](slides/script.md)　·　[22장 미리보기](slides/contact.jpg)**
+
+v2026.12.13-rc3　[HTML 내려받기](slides/SHAPE.html) · [한국어 자막](slides/preview.ko.srt) · [SHAPE 공식 홈페이지](https://www.snu-shape.com/). 발표를 연 뒤 **N**은 대본, **E**는 문구 편집, **F**는 전체 화면이다. 수정본은 별도 파일로 저장한다.
 
 [장별 화면과 피드백](slides/review.md)　·　[공통 의견 남기기](https://github.com/shan1343/shape-openai-showcase/pull/30)　·　[내 에이전트로 수정하기](AGENTS.md)
 
-서울대학교 휴머노이드 로봇 동아리 SHAPE가 웹 운영과 교육, 대회, G1 연구에서 Codex와 함께한 일들을 모았습니다. 웹 담당자가 정한 예약 규칙은 코드에, 강사가 고친 설명은 다음 수업에 남았습니다. 아래에서 직접 예약하고, 강의 예제의 숫자를 바꾸고, 휴대폰 세 대로 움직인 G1 기록을 돌려 볼 수 있습니다.
+서울대 휴머노이드 로봇 동아리 SHAPE의 2기 부원 70명은 한 학기 동안 Codex와 무엇을 만들었을까? 모집 공고를 보고 가입한 부원은 홈페이지에서 수업 자료를 찾고 프로젝트와 대회에 참여한다. 조교가 수업에서 찾은 설명 방식은 다음 교안을 만드는 스킬에 남았다. 대회팀은 마트에서 물건을 다루는 로봇으로 종합 우승을 거뒀고, 연구팀은 휴대폰 세 대로 G1의 상체를 움직였다.
 
-<img src="assets/hero-shape-20261212.jpg" alt="왼쪽부터 경진대회에서 바구니를 옮기는 휴머노이드, 시상대의 SHAPE 팀, 휴대폰 세 대로 G1을 움직이는 학생, 휴대폰 한 대로 G1 팔을 움직이는 장면. 사람 얼굴은 흐림 처리" width="800">
-
-*경진대회 본선(11월 13–14일, 대구 EXCO) · 시상 · 휴대폰으로 G1을 움직인 연구실 실험(11월 21–22일). 얼굴은 흐림 처리했다.*
-
-학부생 8명이 11월 국제로봇콘테스트 휴머노이드 경진대회에서 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다([학부 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492), 11월 25일).
+<img src="slides/cover.jpg" width="800" alt="SHAPE의 웹 개발, 교육, 대회, 연구와 G1 목표 자세 재생">
 
 ### 휴대폰에서 바로
 
-- **[웹에서 가상 예약해 보기](https://shan1343.github.io/shape-openai-showcase/)** · 로그인 없이 장비와 시간을 골라 예약하고 취소한다. 가상 데이터라 외부로 아무것도 보내지 않는다.
+- **[SHAPE 웹 체험판](https://shan1343.github.io/shape-openai-showcase/)** · 수업과 SHAPE-UP 프로젝트, 대회와 연구 기록을 둘러보고 장비를 예약해 본다. 로그인과 실제 예약 없이 가상 데이터로 체험할 수 있다.
 - **[W4 노트북 실행하기](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/main/education/w4-attention.ipynb)** · `BANK_QUERY`를 `1.0`에서 `2.0`으로 바꿔 money 비중이 바뀌는지 본다.
 - **[G1 기록 다시 보기](https://sesepark.github.io/smartphone-g1-teleop/)** · 11월 22일 휴대폰 세 대 실험을 사람 자세와 G1 목표 자세로 나란히 재생한다.
 
@@ -28,10 +26,10 @@
 
 | 영역 | 실제로 작동하는 장면 | 근거와 다시 해 보는 곳 |
 | --- | --- | --- |
-| [웹](web/README.md) | 부원이 빈 시간을 고르면 운영진 승인 없이 바로 확정되고, 서버가 Slack 메시지와 구글 캘린더 등록을 처리한다. 규칙은 웹 담당 학생이 정했고, 11월 외부 팀 일정 연동의 구현과 관리자 · 부원 화면 점검은 Codex가 했다 | [체험판](https://shan1343.github.io/shape-openai-showcase/) · 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py) |
-| [교육](education/README.md) | 강사가 고친 W3 역전파 설명이 수업 제작 스킬로 남아 W4 장표에 다시 쓰였다. 수강생은 같은 예제의 값을 바꿔 계산한다 | [W4 노트북](education/w4-attention.ipynb) · [W3 수정 전후 그림](education/assets/w3-backward-before-after.png) |
-| [대회](competition/README.md) | 293.8/300점, 실물 1위. 학생 여덟 명이 바구니 배송·상품 진열·계산 과제를 준비했다. Codex로 진열 과제의 실행과 채점 기록을 정리했다 | 결정 추적 PR 네 개 · 학부 공지 |
-| [G1 연구](g1/README.md) | 휴대폰 세 대로 실물 G1 상체를 168초 원격조작하고 KRoC 2027에 저자 3명으로 투고했다 | [재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문 · 실험 기록](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) |
+| [웹](web/README.md) | 부원이 빈 시간을 고르면 운영진 승인 없이 바로 확정되고, 서버가 Slack 메시지와 구글 캘린더 등록을 처리한다. 규칙은 웹 담당 학생이 정했고, Codex가 외부 팀 일정 연동을 구현하고 시험했다 | [체험판](https://shan1343.github.io/shape-openai-showcase/) · 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py) |
+| [교육](education/README.md) | MIT 강의를 참고해 교안과 실습 코드를 제작했다. 강사의 설명 방식을 Codex 스킬에 담아 다음 수업에서 다시 썼다 | [W4 노트북](education/w4-attention.ipynb) · [W3 수정 전후 그림](education/assets/w3-backward-before-after.png) |
+| [대회](competition/README.md) | 학생 여덟 명이 Codex와 모의 경기 기록을 정리하고 흩어진 코드를 복구했다. 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다 | 결정 추적 PR 네 개 · 학부 공지 |
+| [G1 연구](g1/README.md) | 휴대폰 세 대로 G1 상체를 움직인 연구를 학부생 세 명이 KRoC 2027에 투고했다. 20장에는 별도 연구인 SuperMimic 춤 시뮬레이션이 담겼다 | [재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문 · 실험 기록](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) |
 
 <img src="assets/demo-booking-20261212.gif" alt="체험판에서 장비와 시간을 골라 예약하고 마이페이지에서 확인하는 화면 녹화. 가상 데이터" width="560">
 
@@ -52,7 +50,7 @@
 
 [발표 조작법과 원고](slides/README.md) · [장별 원고](slides/script.md) · [예상 질문](submission/qa.md)
 
-동아리 소개 1–3장, 웹 운영 4–7장, 교육 8–11장, 대회 12–14장, G1 연구 15–20장, 다음 기수에 넘기는 자료 21–22장입니다. 5장에서는 웹 화면을 고르고, 11장에서는 예제 숫자를 바꾸고, 18장에서는 실험 기록을 3D로 돌려 볼 수 있습니다.
+동아리 소개 1–3장, 웹 개발 4–7장, 교육 8–11장, 대회 12–14장, G1 연구 15–20장, 다음 학기의 활용 구상 21장, 공개 자료와 QR 22장 순서입니다. 5장에서는 웹 화면을 고르고, 17장에서는 사람의 추정 자세와 G1 목표 자세를 비교하고, 18장에서는 실험 기록을 3D로 돌려 볼 수 있습니다.
 
 ## 학생이 정한 것과 Codex가 한 일
 

@@ -1,6 +1,6 @@
-import Link from "@/components/plain-link";
 "use client";
 
+import Link from "@/components/plain-link";
 import { Download, ExternalLink, Link2, Lock } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { board } from "@/lib/board";
@@ -73,7 +73,7 @@ export function ResourceLibrary({ initialFilter = "전체" }: { initialFilter?: 
             </button>
           ))}
         </div>
-        <span className="read-only-note">체험판 예시 첨부</span>
+        <span className="read-only-note">공개 활동 자료와 체험용 예시 첨부</span>
       </div>
       {items === null ? (
         <p className="form-note">자료를 불러오고 있습니다.</p>
