@@ -258,6 +258,11 @@ export function EquipmentReservation({ equipment }: { equipment: EquipmentItem[]
   const stage = submitted ? 4 : (startHour && endHour) ? 3 : equipmentId ? 2 : 1;
 
   function chooseEquipment(id: string) {
+    // 이미 고른 장비를 다시 누르면 가용성을 다시 부르지 않으므로 "확인 중"에 머물지 않게 스크롤만 한다.
+    if (id === equipmentId) {
+      window.setTimeout(() => scheduleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+      return;
+    }
     // 이어서 신청하는 중이면 앞서 고른 시간을 들고 간다. 그 시간이 새 장비의
     // 시간표에 없으면 위 검사가 지우고 다시 고르라고 알려 준다.
     const keepTime = booked.length > 0 && Boolean(startHour && endHour);

@@ -43,7 +43,7 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 
 | 영역 | 학생이 정한 것 | Codex가 한 일 | 확인할 곳 |
 | --- | --- | --- | --- |
-| 웹 | 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 팀 접두어가 붙은 것만 예약으로 읽기(11월 12일), 화면 점검 목록에서 고칠 것만 채택 | 예약 규칙 구현, 테스트, 운영 배포, 브라우저 제어 MCP로 관리자·부원 화면 점검 | [web/ · 8장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231) |
+| 웹 | 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 제목에 팀 이름이 들어간 것만 예약으로 읽기(11월 12일), 화면 점검 목록에서 고칠 것만 채택 | 예약 규칙 구현, 테스트, 운영 배포, 브라우저 제어 MCP로 관리자·부원 화면 점검 | [web/ · 8장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231) |
 | 교육 | W2 중심 강의(UIUC Robotics Review), W3 초안의 역전파 표를 그림 위 화살표로 고치게 한 것 | 강의 후보 비교, 장표·발표 메모·실습 코드 제작, 같은 입력으로 장표와 노트북 대조 | [education/ · 11장](education/README.md) |
 | 대회 | 과제별 전략, 대회장 리허설 | 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구) | [competition/ · 13장](competition/README.md) |
 | G1 | 공개 모델부터 돌리기, 휴대폰 입력으로 방향 전환, 실물 실험, 논문 | SONIC 정책 통합과 운영 화면(`codex/` 브랜치, 10월 17–20일), 폰 앱 설치·시험(11월 16일) | [g1/ · 17장](g1/README.md) |
