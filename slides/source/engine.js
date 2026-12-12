@@ -73,7 +73,7 @@ function play(clock){
  if(lock)return;let t=(clock-started)/1000;if(t<0)t=0;
  if((idx===17||idx===0)&&t>12)t=t%12;
  paint(t);
- if(t<(idx===4?20.1:idx===10?9.2:idx===2?11.2:idx===20?24:6.25)||idx===17||idx===0)task=requestAnimationFrame(play);
+ if(t<(idx===4?20.1:idx===10?9.2:idx===2?11.2:idx===20?16.25:6.25)||idx===17||idx===0)task=requestAnimationFrame(play);
 }
 function go(i,instant=false){
  i=Math.min(scenes.length-1,Math.max(0,i|0));cancelAnimationFrame(task);
@@ -85,7 +85,7 @@ function go(i,instant=false){
  if(i===16||i===19){const media=i===19?dance:video;media.currentTime=lock?9.7:0;if(!lock)media.play().catch(()=>{})}
  if(i===0)parsePose.then(()=>{if(idx===0)paint(lastSec)});
  if(i===17)parsePose.then(()=>{if(idx===17)renderPose(lastSec)});
- started=performance.now();paint(lock?(i===4?20.1:i===2?11.6:i===20?24:9.7):0);if(!lock)task=requestAnimationFrame(play);
+ started=performance.now();paint(lock?(i===4?20.1:i===2?11.6:i===20?16.25:9.7):0);if(!lock)task=requestAnimationFrame(play);
  if(pane==='notes'||pane==='index')panel(pane);
 }
 function size(){

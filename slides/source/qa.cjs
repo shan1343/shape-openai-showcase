@@ -83,7 +83,7 @@ async function main(){
     const timeline=await page.evaluate(async()=>{
       const scene=document.querySelector('.scene.active');
       const moments=[];
-      for(const t of [2,6,10,14,18,24,32]){
+      for(const t of [1,4,6.8,9.5,12,16.25,28]){
         await window.deck.seek(t);
         moments.push([...scene.querySelectorAll('.semesterShot')].filter(e=>Number(e.style.opacity)>.99).length);
       }

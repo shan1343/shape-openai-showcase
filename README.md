@@ -1,18 +1,18 @@
 # SHAPE의 한 학기, Codex와 함께한 네 가지 일
 
-**[편집용 HTML](slides/SHAPE.html)　·　[v2026.12.13-rc2 · 22장 보기](slides/contact.jpg)　·　[발표 원고](slides/script.md)**
+**[발표 열기](https://shan1343.github.io/shape-openai-showcase/talk/)　·　[자막 영상 9분 20초](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)　·　[장별 대본](slides/script.md)　·　[22장 미리보기](slides/contact.jpg)**
 
-파일을 내려받아 Chrome이나 Edge에서 연다. **E** 또는 **문구 편집**을 누르면 고칠 글을 고를 수 있다. **수정본 저장**은 별도 HTML을 만들고, **변경점 복사**는 팀에 보낼 수정 목록을 만든다. [기존 공개 발표](https://shan1343.github.io/shape-openai-showcase/talk/)와 [이전 영상](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)은 비교용이다.
+v2026.12.13-rc3　[HTML 내려받기](slides/SHAPE.html) · [한국어 자막](slides/preview.ko.srt) · [SHAPE 공식 홈페이지](https://www.snu-shape.com/). 발표를 연 뒤 **N**은 대본, **E**는 문구 편집, **F**는 전체 화면이다. 수정본은 별도 파일로 저장한다.
 
 [장별 화면과 피드백](slides/review.md)　·　[공통 의견 남기기](https://github.com/shan1343/shape-openai-showcase/pull/30)　·　[내 에이전트로 수정하기](AGENTS.md)
 
-부원 70명이 공용 장비 14종을 쓰는 서울대학교 휴머노이드 로봇 동아리 SHAPE. 장비가 비어도 승인을 기다리던 예약을 바로 확정할 수 있게 바꿨다. 수업 시간에 강사가 찾은 설명 방식은 다음 조교가 쓰는 Codex 스킬이 됐다. 같은 학기에 대회팀은 마트에서 물건을 다루는 로봇을 준비했고, 연구팀은 휴대폰 세 대로 G1의 상체를 움직였다.
+서울대 휴머노이드 로봇 동아리 SHAPE의 2기 부원 70명은 한 학기 동안 Codex와 무엇을 만들었을까? 모집 공고를 보고 가입한 부원은 홈페이지에서 수업 자료를 찾고 프로젝트와 대회에 참여한다. 조교가 수업에서 찾은 설명 방식은 다음 교안을 만드는 스킬에 남았다. 대회팀은 마트에서 물건을 다루는 로봇으로 종합 우승을 거뒀고, 연구팀은 휴대폰 세 대로 G1의 상체를 움직였다.
 
 <img src="slides/cover.jpg" width="800" alt="SHAPE의 웹 개발, 교육, 대회, 연구와 G1 목표 자세 재생">
 
 ### 휴대폰에서 바로
 
-- **[웹에서 가상 예약해 보기](https://shan1343.github.io/shape-openai-showcase/)** · 로그인 없이 장비와 시간을 골라 예약하고 취소한다. 가상 데이터라 외부로 아무것도 보내지 않는다.
+- **[SHAPE 웹 체험판](https://shan1343.github.io/shape-openai-showcase/)** · 수업과 SHAPE-UP 프로젝트, 대회와 연구 기록을 둘러보고 장비를 예약해 본다. 로그인과 실제 예약 없이 가상 데이터로 체험할 수 있다.
 - **[W4 노트북 실행하기](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/main/education/w4-attention.ipynb)** · `BANK_QUERY`를 `1.0`에서 `2.0`으로 바꿔 money 비중이 바뀌는지 본다.
 - **[G1 기록 다시 보기](https://sesepark.github.io/smartphone-g1-teleop/)** · 11월 22일 휴대폰 세 대 실험을 사람 자세와 G1 목표 자세로 나란히 재생한다.
 

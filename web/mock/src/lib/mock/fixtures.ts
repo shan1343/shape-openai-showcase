@@ -42,7 +42,7 @@ export const pages: Record<string, ContentPage> = Object.fromEntries([
     ],
   }],
   ["club-introduction", "동아리 소개",
-    "<p>SHAPE는 서울대학교 기계공학부에서 시작한 휴머노이드 및 Physical AI 동아리입니다. 교육, 팀 프로젝트, 대회 준비를 통해 센서와 로봇 제어를 익힙니다.</p><p>이 사이트에서는 장비를 살펴보고 장비 예약과 사용 기록을 체험할 수 있습니다.</p>",
+    "<p>SHAPE는 서울대학교 기계공학부에서 시작한 휴머노이드 및 Physical AI 동아리입니다. 교육, 팀 프로젝트, 대회 준비를 통해 센서와 로봇 제어를 익힙니다.</p><p>이 사이트에서 활동 소식을 읽고, SHAPE-UP 프로젝트와 수업 자료를 살펴보세요. 장비 예약과 사용 기록도 체험할 수 있습니다.</p>",
     { facts: [{ value: "2026", label: "창설 연도" }, { value: "4명", label: "체험용 부원 카드" }, { value: "3개", label: "활동 트랙" }] }],
 ].map(([slug, title, contentHtml, contentJson]) => [slug, { slug, title, contentHtml, contentJson, updatedAt: stamp }]));
 
@@ -121,10 +121,28 @@ export const projects: ShapeUpDetail[] = [
 }));
 
 export const links: RelatedLink[] = [
+  { id: "official-home", title: "SHAPE 공식 홈페이지", description: "동아리 소개와 실제 모집·교육·대회 소식", url: "https://www.snu-shape.com/", visibility: "PUBLIC" },
+  { id: "showcase-code", title: "이번 학기의 공개 자료", description: "교육 예제, 대회 기록과 G1 연구를 다음 기수에게", url: "https://github.com/shan1343/shape-openai-showcase", visibility: "PUBLIC" },
+  { id: "g1-replay", title: "휴대폰 세 대로 보낸 G1 동작", description: "연구팀이 공개한 실험 기록과 3D 재생기", url: "https://sesepark.github.io/smartphone-g1-teleop/", visibility: "PUBLIC" },
   { id: "club-code", title: "SHAPE GitHub", description: "동아리 공개 저장소", url: "https://github.com/snu-shape", visibility: "PUBLIC" },
   { id: "club-social", title: "SHAPE Instagram", description: "동아리 공개 소식", url: "https://www.instagram.com/snu_shape/", visibility: "PUBLIC" },
   { id: "manuals", title: "SHAPE 자료실", description: "실습 체크리스트와 기록지", url: "/resources", visibility: "PUBLIC" },
 ];
+
+// 공개된 활동 기록을 재사용한다. 기존 가상 부원 카드와 프로젝트는 체험용으로 유지한다.
+const showcase = "https://github.com/shan1343/shape-openai-showcase";
+resources.unshift(
+  { id: "attention-notebook", title: "Attention 숫자 하나를 바꿔 보는 실습", category: "교육 자료", description: "MIT 강의를 바탕으로 만든 W4 교안과 같은 숫자로 계산하는 Colab 노트북입니다. BANK_QUERY를 1에서 2로 바꾸며 결과를 비교합니다.", linkUrl: "https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/main/education/w4-attention.ipynb", isPublic: true, authorName: "SHAPE 교육팀", createdAt: stamp, fileSize: 0, canEdit: false },
+  { id: "teaching-skill", title: "강사가 고친 설명을 다음 교안에 남기는 법", category: "교육 자료", description: "역전파를 같은 그림의 반대 방향 화살표로 설명한 과정을 Codex 제작 규칙에 남기고 다음 주 교안에 다시 쓴 기록입니다.", linkUrl: showcase + "/tree/main/education", isPublic: true, authorName: "SHAPE 교육팀", createdAt: stamp, fileSize: 0, canEdit: false },
+  { id: "g1-records", title: "G1 원격조작 연구와 실험 기록", category: "발표 자료", description: "휴대폰 세 대의 신호로 G1 상체를 조종한 실험, 논문 투고 과정과 공개 재생기를 함께 확인합니다.", linkUrl: "https://github.com/sesepark/smartphone-g1-teleop", isPublic: true, authorName: "SHAPE 연구팀", createdAt: stamp, fileSize: 0, canEdit: false },
+);
+projects.unshift(
+  { id: "phone-g1-research", title: "휴대폰 세 대로 G1 상체를 조종하다", summary: "양손과 허리에 둔 스마트폰의 신호로 사람 자세를 추정하고 G1에 보낼 목표 자세를 만들었습니다.", cohort: "2026-2", teamName: "G1 연구팀", teamMembers: [], authorName: "SHAPE 연구팀", createdAt: stamp, canEdit: false, coverImage: asset("/demo/g1-system.png"), githubUrl: "https://github.com/sesepark/smartphone-g1-teleop", abstract: "<p>11월 22일 실물 G1 상체 원격조작 실험을 진행하고 KRoC 2027에 논문을 투고했습니다. 공개 기록을 통해 연구 과정과 실험에서 보낸 목표 자세를 확인할 수 있습니다.</p>", problem: "<p>카메라 앞에 서지 않고 손에 든 휴대폰으로 로봇을 움직일 수 있을까요?</p>", methodBlocks: [{ image: asset("/demo/g1-system.png"), caption: "휴대폰 세 대의 시간을 맞추고 사람의 자세를 추정해 SONIC에 보낼 목표 자세로 변환했습니다." }], resultBlocks: [{ image: asset("/demo/g1-replay.jpg"), caption: "공개 재생기에서 같은 시점의 사람 추정 자세와 G1 목표 자세를 비교할 수 있습니다. 논문 상태는 투고입니다." }], limitations: '<p>화면의 3D 동작은 실험에서 보낸 목표 자세 재생입니다. <a href="https://sesepark.github.io/smartphone-g1-teleop/" target="_blank" rel="noopener noreferrer">실험 재생기 열기</a></p>' },
+  { id: "teaching-attention", title: "강의에서 교안, 코드, 로봇 팔 실습으로", summary: "공개 강의로 수업을 설계하고 Codex로 교안과 실습 코드를 만들었습니다. 강사의 설명 방식도 다음 수업에 남겼습니다.", cohort: "2026-2", teamName: "교육팀", teamMembers: [], authorName: "SHAPE 교육팀", createdAt: stamp, canEdit: false, coverImage: asset("/demo/w4-attention.png"), githubUrl: showcase + "/tree/main/education", abstract: "<p>로봇 팔로 물건을 집는 실습에 필요한 개념에서 수업 순서를 정했습니다. 공개 강의를 비교하고 교안과 학생용 코드의 계산 결과를 맞췄습니다.</p>", problem: "<p>학생이 공식을 듣는 데서 그치지 않고 숫자를 바꿔 원리를 확인하게 하려면 어떤 예제가 좋을까요?</p>", methodBlocks: [{ image: asset("/demo/w4-attention.png"), caption: "단어 bank를 해석할 때 money에 두는 가중치를 같은 숫자로 교안과 노트북에서 계산합니다." }], resultBlocks: [{ caption: "BANK_QUERY를 1에서 2로 바꾸면 money 가중치가 약 70.54%에서 87.89%로 변합니다. 3주차 강사가 고친 설명 방식은 Codex 제작 규칙으로 남겨 4주차에도 활용했습니다." }], limitations: '<p>실물 로봇은 교육과 별도 장비 환경이 필요합니다. <a href="https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/main/education/w4-attention.ipynb" target="_blank" rel="noopener noreferrer">노트북으로 직접 실습하기</a></p>' },
+);
+news.unshift(
+  { id: "market-challenge-result", title: "마트 휴머노이드 챌린지 종합 우승", category: "대회", publishedAt: "2026-11-14", summary: "SHAPE 학부생 여덟 명이 시뮬레이션과 실물 경기 모두 1위를 기록했습니다.", contentHtml: '<p>11월 13~14일 대구 EXCO에서 열린 국제로봇콘테스트에 참가했습니다. 바구니 옮기기, 상품 진열, 계산 과제를 준비하며 같은 조건의 모의 경기로 변경 결과를 비교했습니다.</p><p>대회팀은 GitHub에 코드를 모으고 Codex와 실행·채점 절차를 정리했습니다.</p><p><a href="' + showcase + '/tree/main/competition" target="_blank" rel="noopener noreferrer">경기 사진과 개발 기록 보기</a></p>' },
+);
 
 export const initialNotifications: NotificationItem[] = [
   // 처음 열 때의 시각으로 둬서 체험 시점에 오래된 알림처럼 보이지 않게 한다.
