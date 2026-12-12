@@ -2,6 +2,19 @@
 
 SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 로봇 동아리다. 11월 대구에서 열린 제21회 국제로봇콘테스트 마트 환경 기반 휴머노이드 로봇 경진대회에서 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다([서울대 기계공학부 수상 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492), 11월 25일). 이 레포는 동아리 운영, 수업, 대회, G1 연구에서 학생이 직접 정한 것과 Codex가 맡은 일을 근거와 함께 보여 준다.
 
+<img src="assets/hero-g1-lab-20261102.jpg" alt="연구실에서 학생이 팔을 들자 갠트리에 매단 G1이 같은 자세를 따라 하는 장면. 학생 얼굴은 흐림 처리" width="800">
+
+*11월 2일 연구실. 웹캠 앞 학생의 자세를 갠트리에 매단 Unitree G1이 따라 한다(얼굴 흐림).*
+
+**1분 안에 해 볼 것** · 처음이라면 첫 줄의 체험판부터 연다.
+
+| 열면 | 할 일 |
+| --- | --- |
+| [체험판 · 장비 예약](https://shan1343.github.io/shape-openai-showcase/equipment/reserve/?equipment=omy) | 날짜·시간을 골라 OMY를 예약하고 마이페이지에서 취소해 본다(가상 데이터, 외부로 아무것도 보내지 않음) |
+| [Colab · W4 Attention](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/main/education/w4-attention.ipynb) | 첫 셀의 `BANK_QUERY`를 `1.0`에서 `2.0`으로 바꿔 실행하고 money 비중이 0.7054 → 0.8789로 바뀌는지 본다 |
+| [G1 재생기](https://sesepark.github.io/smartphone-g1-teleop/) | 11월 22일 휴대폰 세 대 실행을 재생해 사람 자세와 G1 목표 자세를 나란히 본다 |
+| [대회 · 결정 추적](competition/README.md#결정-하나를-끝까지-평가-규칙의-빈칸) | 규칙의 빈칸을 가정으로 적고 주최 측 답변으로 고친 PR 네 개를 날짜순으로 본다 |
+
 > **바로 눌러 보기 · [체험판: 동아리 웹 장비 예약](https://shan1343.github.io/shape-openai-showcase/)**
 > 가상 데이터로 도는 사본이다. 로그인 없이 장비와 시간을 골라 예약하고, 마이페이지에서 내 예약·알림·취소를 확인한다. 맨 위 **처음 상태로**를 누르면 다시 시작한다.
 > 실제 동아리 사이트는 [운영 사이트: www.snu-shape.com](https://www.snu-shape.com)이며, 예약 신청은 승인된 부원만 한다.
@@ -15,27 +28,27 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 
 ## 발표자료
 
-12월 22일 무대 발표는 [발표자료 PDF](slides/SHAPE-showcase-20261222.pdf)로 한다. 편집용 원본은 [PPTX](slides/SHAPE-showcase-20261222.pptx)이고, 발표자 메모 첫 줄에 장 번호(`v2-07` 등)를 적었다. 각 장의 근거는 영역 README에 장 번호 순서로 있다.
+12월 22일 무대 발표는 [발표자료 PDF](slides/SHAPE-showcase-20261222.pdf)로 한다. 편집용 원본은 [PPTX](slides/SHAPE-showcase-20261222.pptx)이고, 발표자 메모에 장마다 원고·클릭·근거를 적었다. 주제는 한 학생이 AI와 해결한 일이 다음 학생의 출발점이 되는 과정이다.
 
 | 장 | 내용 | 장 조각 · 근거 |
 | --- | --- | --- |
-| 1–5 | 표지, 우승, 동아리 출발점(2기 부원 70명, 장비 14종), 영역별로 나눈 일 | 이 README |
-| 6–8 | 웹 · 홍보, 예약 네 걸음, Slack·구글 캘린더 연동 | [web/](web/README.md) · [PPTX](web/slides/web.pptx) |
-| 9–12 | 교육 · 강의 선택, 거꾸로 짠 주차표, W4 장표와 노트북의 같은 계산, 준회원에서 대회로 | [education/](education/README.md) · [PPTX](education/slides/education.pptx) |
-| 13–15 | 대회 · 팀 저장소 PR, OT에서 본선까지, 부문별 결과 | [competition/](competition/README.md) · [PPTX](competition/slides/competition.pptx) |
-| 16–20 | G1 · 연구 흐름, 스마트폰 원격조작, KRoC 2027, 연구 트랙(SuperMimic) | [g1/](g1/README.md) · [PPTX](g1/slides/g1.pptx) |
-| 21–23 | Codex와 나눈 일, “야, 너두”, 열어 볼 곳 | 이 README |
+| 1–3 | 표지, 우승, 학생과 에이전트가 웹 · GitHub · 노션 · Slack에 남기고 이어받는 구조 | 이 README |
+| 4–6 | 웹 · 동아리의 입구, 학생이 정한 예약 규칙과 Codex 작업, 승인과 옮겨 적기가 사라진 운영(체험판 영상) | [web/](web/README.md) · [PPTX](web/slides/web.pptx) |
+| 7–9 | 교육 · 강의 선택과 주차표, W3 피드백이 스킬로 남아 W4에 다시 쓰인 과정, W4 숫자 바꿔 보기와 SO-101 실습 | [education/](education/README.md) · [PPTX](education/slides/education.pptx) |
+| 10–11 | 대회 · Codex 시제품 범위를 좁힌 판단(#47), 평가 규칙의 빈칸을 고친 PR 네 개와 결과 | [competition/](competition/README.md) · [PPTX](competition/slides/competition.pptx) |
+| 12–16 | G1 · 선행연구를 돌려 본 흐름, 휴대폰 세 대와 기록 재생, 연구팀과 Codex의 몫, KRoC 2027 그림 3, 실물 · 재생 · 시뮬레이션 구분 | [g1/](g1/README.md) · [PPTX](g1/slides/g1.pptx) |
+| 17–18 | 한 학생이 남긴 것이 다음 학생의 출발점이 된 네 사례, QR 세 개 | 이 README |
 
 ## 학생이 정한 것과 Codex가 한 일
 
 | 영역 | 학생이 정한 것 | Codex가 한 일 | 확인할 곳 |
 | --- | --- | --- | --- |
-| 웹 | 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 팀 접두어가 붙은 것만 예약으로 읽기(11월 12일) | 예약 규칙 구현, 테스트, 운영 배포 | [web/ · 8장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231) |
-| 교육 | W2 중심 강의(UIUC Robotics Review), W3에서 고친 역전파 설명 방식 | 강의 후보 비교, 장표·발표 메모·실습 코드 제작, 같은 입력으로 장표와 노트북 대조 | [education/ · 11장](education/README.md) |
-| 대회 | 과제별 전략, 대회장 리허설 | 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구) | [competition/ · 13장](competition/README.md) |
-| G1 | 휴대폰 세 대 원격조작 설계, 실물 실험, 논문 | SONIC 정책 통합과 운영 화면(팀 저장소 `codex/` 브랜치, 10월 17–20일) | [g1/ · 17장](g1/README.md) |
+| 웹 | 운영진 승인 없이 즉시 확정(10월 28일), 외부 팀 일정은 제목에 팀 이름이 들어간 것만 예약으로 읽기(11월 12일), 화면 점검 목록에서 고칠 것만 채택 | 예약 규칙 구현, 테스트, 운영 배포, 브라우저 제어 MCP로 관리자·부원 화면 점검 | [web/ · 5–6장](web/README.md), 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py#L213-L231) |
+| 교육 | W2 중심 강의(UIUC Robotics Review), W3 초안의 역전파 표를 그림 위 화살표로 고치게 하고 그 규칙을 제작 스킬에 남겨 W4에 다시 쓴 것 | 강의 후보 비교, 장표·발표 메모·실습 코드 제작, 같은 입력으로 장표와 노트북 대조 | [education/ · 8–9장](education/README.md) |
+| 대회 | 과제별 전략, 대회장 리허설, Codex 시제품을 시험해 적용 범위를 좁힘(#47, 미병합) | 팀 저장소 PR 46개 중 2개를 `codex/` 브랜치에서 작성(과제 B 실행·채점 기록, 병합 복구) | [competition/ · 10–11장](competition/README.md) |
+| G1 | 공개 모델부터 돌리기, 휴대폰 입력으로 방향 전환, 실물 실험, 논문 | SONIC 정책 통합과 운영 화면(`codex/` 브랜치, 10월 17–20일), 폰 앱 설치·시험(11월 16일) | [g1/ · 12–16장](g1/README.md) |
 
-동아리 일에서 ChatGPT에 물은 질문이나 MCP 호출 기록은 이번에 찾지 못해 발표와 이 README에 적지 않았다. 쇼케이스 준비 중에는 원본 웹 프런트를 가상 데이터 체험판으로 옮기는 일을 Codex가 했고, 웹 담당이 실제 브라우저로 45개 화면과 예약·취소·초기화 흐름을 확인했다.
+MCP(AI가 외부 도구를 부르는 연결)로 확인한 것은 두 가지다. 웹에서는 Codex가 브라우저를 조작해 관리자·부원 화면을 직접 눌러 봤고(11월 3일·12일), G1에서는 GitHub 커넥터로 공개 저장소 파일을 읽었다(11월 16일). Slack·캘린더 연동은 웹 서버가 API를 직접 부르는 코드라 MCP가 아니다. ChatGPT에 물은 질문 기록은 찾지 못해 적지 않았다. 기록상 다른 도구로 한 작업은 Codex로 바꿔 적지 않았다. 쇼케이스 준비 중에는 원본 웹 프런트를 가상 데이터 체험판으로 옮기는 일을 Codex가 했고, 자동 브라우저 시험으로 45개 화면과 예약·취소·초기화 흐름을 확인했다.
 
 ## 원본과 확인 범위
 
@@ -56,4 +69,4 @@ SHAPE는 2026년 4월 창립한 서울대학교 기계공학부 휴머노이드 
 
 ## 팀 작업 기록
 
-웹·대회·G1은 [PR #26](https://github.com/shan1343/shape-openai-showcase/pull/26), 교육은 [PR #25](https://github.com/shan1343/shape-openai-showcase/pull/25), 발표 틀은 [PR #23](https://github.com/shan1343/shape-openai-showcase/pull/23)에서 만들었다. 12월 이전의 팀 안내·신청 초안·이전 발표자료는 `archive/*` 태그(가장 최근은 `archive/pre-integration-20261212`)에 남겼다.
+웹·대회·G1은 [PR #26](https://github.com/shan1343/shape-openai-showcase/pull/26), 교육은 [PR #25](https://github.com/shan1343/shape-openai-showcase/pull/25), 발표 틀은 [PR #23](https://github.com/shan1343/shape-openai-showcase/pull/23)에서 만들었다. 12월 이전의 팀 안내·신청 초안·이전 발표자료는 `archive/*` 태그(가장 최근은 [`archive/pre-integration-20261212`](https://github.com/shan1343/shape-openai-showcase/tree/archive/pre-integration-20261212))에 남겼다.

@@ -93,7 +93,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="header-actions">
-            <Link className="account-link" href={session ? "/mypage" : "/login"}>
+            <Link className="account-link" href={session ? "/mypage" : "/login"} aria-label={session ? `마이페이지 (${session.name})` : "로그인"}>
               {session ? <ScrollingName name={session.name} className="account-name" /> : <span className="account-name">로그인</span>}
               {unread > 0 && (
                 <span className="account-unread" aria-label={`안 읽은 알림 ${unread}건`}>
@@ -103,7 +103,7 @@ export function SiteHeader() {
               <ArrowUpRight size={14} />
             </Link>
             {session && (
-              <button className="account-logout" type="button" onClick={signOut}>
+              <button className="account-logout" type="button" onClick={signOut} aria-label="로그아웃">
                 <LogOut size={16} />
                 <span>로그아웃</span>
               </button>
