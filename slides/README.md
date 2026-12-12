@@ -28,4 +28,44 @@
 
 ## 이어서 편집할 때
 
-[편집용 소스](source/)에서 글과 장면은 `show.js`, 모션과 조작은 `engine.js`, 말할 내용은 `notes.json`에 있습니다. 미디어는 발표 파일 한 곳에만 보관합니다. Python 3으로 `python slides/source/rebuild.py`를 실행하면 기존 HTML 안의 미디어를 유지한 채 소스와 원고를 갱신합니다. [점검 스크립트](source/qa.cjs)는 로컬 Chrome과 Playwright가 있는 환경에서 `node slides/source/qa.cjs --fast`로 실행합니다.
+[팀 공통 지침](../AGENTS.md)과 [장별 화면·의견](review.md)을 먼저 본다. 저장소를 통째로 받은 뒤 자신의 작업 브랜치에서 편집한다. HTML만 내려받으면 발표는 할 수 있지만 편집 소스가 빠진다.
+
+| 바꿀 내용 | 먼저 고칠 파일 |
+| --- | --- |
+| 화면에 보이는 문구, 배치, 사진, 장면 순서 | [show.js](source/show.js)에서 제목으로 해당 장을 찾는다. |
+| 글꼴 크기, 색상, 여백 등 공통 스타일 | [theme.css](source/theme.css) |
+| 등장 순서, 상호작용, 재생 시간, 단축키 | [engine.js](source/engine.js) |
+| 발표자 원고, 근거, 시간 | [notes.json](source/notes.json) |
+| 화면 바깥의 메뉴와 공통 HTML | [frame.html](source/frame.html) |
+
+### 1. 기준본을 남기고 수정하기
+
+`slides/SHAPE.html`에는 사진·글꼴·영상·3D 데이터가 들어 있고 재생성할 때도 이 파일을 읽는다. **지우거나 빈 파일로 바꾸지 않는다.** 화면 문구와 원고를 함께 확인한다. 생성된 HTML이나 `script.md`만 고치면 다음 재생성 때 수정이 사라진다.
+
+현재 빌드는 22장과 원고 배정 560초를 확인한다. 장을 추가하거나 순서를 바꾸면 목차·재생·검사·영상 내보내기의 장 번호와 시간 기준까지 맞춘다. 새 사진은 파일을 폴더에 복사하는 것만으로 반영되지 않는다. 기존 자료의 키를 재사용하거나, 공개 가능한 파일을 포함하도록 [rebuild.py](source/rebuild.py)의 미디어 처리를 함께 수정하고 오프라인 재생을 검증한다.
+
+### 2. 재생성하고 실제로 보기
+
+저장소 루트에서 Python 3.10 이상으로 실행한다.
+
+```sh
+python slides/source/rebuild.py
+git diff --stat
+```
+
+브라우저에서 `slides/SHAPE.html`을 열고 바꾼 장의 첫 화면·동작 중간·마지막 상태를 확인한다. M으로 이동하고 R로 다시 재생한다. 원고는 N으로 확인한다. 수정 전후를 같은 크기로 비교한다.
+
+로컬에 Node.js, Playwright와 Chrome이 있다면 아래 검사를 실행한다. Playwright는 Node에서 `require('playwright')`로 불러올 수 있어야 한다. 설치 파일과 검사 결과 폴더는 커밋하지 않는다.
+
+```sh
+node slides/source/qa.cjs --fast --out ../shape-review
+git diff --check
+```
+
+검사 결과와 장별 PNG는 지정한 폴더에 생긴다. 자동 검사는 QR 링크를 검사하므로 QR을 교체했다면 이미지도 직접 스캔한다. 5장 웹 메뉴, 11장 숫자 변경, 17장 동영상, 18장 3D, 22장 QR을 실제로 눌러 본다.
+
+### 3. 서로의 작업을 잃지 않고 합치기
+
+소스 변경과 재생성한 HTML·원고를 같은 PR에 담는다. 두 PR에서 큰 HTML 파일이 충돌하면 각 수정본을 커밋으로 보존하고 소스 변경부터 합친다. 양쪽의 추가 미디어를 확인한 뒤 손상되지 않은 HTML을 바탕으로 다시 생성한다. 이전에 작성한 후보를 덮어쓰지 않는다.
+
+[미리보기 영상](preview.mp4)과 [장별 비교 화면](review.md)은 별도 파일이다. HTML을 빌드해도 함께 바뀌지 않는다. 초안 PR에서는 고친 장의 캡처를 올리고, 채택할 때는 달라진 장의 영상과 [전체 미리보기](contact.jpg)를 확인한다. 영상 렌더는 [export.cjs](source/export.cjs)와 FFmpeg를 사용한다. 메뉴나 전체 구조를 바꿨다면 모든 장을 다시 본다.
