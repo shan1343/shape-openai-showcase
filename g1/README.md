@@ -4,7 +4,7 @@ SHAPE의 G1 연구는 공개된 동작 추종 연구를 공부하는 데서 시�
 
 [장 조각 12–16 (PPTX)](slides/g1.pptx) · [웹 재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문·실험 기록 저장소](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657)
 
-## 12장 · G1 연구
+## 14장 · G1 연구
 
 | 저장소 | 공개 범위 | 여기서 쓰는 것 |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ SHAPE의 G1 연구는 공개된 동작 추종 연구를 공부하는 데서 시�
 | [ukjae001/g1_sim2real](https://github.com/ukjae001/g1_sim2real/tree/f0ff3a69dad1d4c334d2024b2579e61fe04db55a) | 공개 | MuJoCo·강화학습 실행 환경 |
 | snu-shape/2026-2-shape-up-g1 | 비공개 | 2026년 2학기 SHAPE-UP G1 팀 저장소. 이름과 설명만 적는다 |
 
-## 12장 · 연구 흐름
+## 14장 · 연구 흐름
 
 | 날짜 | 한 일과 판단 | 근거 |
 | --- | --- | --- |
@@ -23,11 +23,11 @@ SHAPE의 G1 연구는 공개된 동작 추종 연구를 공부하는 데서 시�
 | 10월 30일–11월 2일 | 행사용 플레이어에 SONIC과 BeyondMimic을 넣고 시뮬레이션에서 정책 전환 3회를 확인했다. 점프는 실물에 올리지 않았다 | 팀 저장소 커밋(11월 2일) |
 | 11월 이후 | 후속 논문 후보 4편 중 [SuperMimic](https://github.com/HybridRobotics/supermimic/tree/5fb92297ab4fe3d86629d9f0c635334791bb0d5f)·SONIC-K1을 먼저 읽고 하나를 재현하기로 했다 | 발표 준비 계획 문서 |
 | 11월 16일 | 큰 논문 재현은 열흘 일정에 무리라고 보고, 휴대폰 입력을 G1에 잇기로 정했다 | 팀 회의록, 같은 날 커밋 |
-| 11월 22일 | 폰 3대 실물 7회. 입력이 0.2초 넘게 끊기면 멈추는 문제를 다음 실험(짧은 공백에서 자세 유지)으로 정했다 | 아래 13장 |
+| 11월 22일 | 폰 3대 실물 7회. 입력이 0.2초 넘게 끊기면 멈추는 문제를 다음 실험(짧은 공백에서 자세 유지)으로 정했다 | 아래 15장 |
 
 SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1 실행기·운영 화면·폰 입력에 연결하고 실물에서 확인한 것이다.
 
-## 13–14장 · 스마트폰 원격조작
+## 15–16장 · 스마트폰 원격조작
 
 <img src="assets/teleop-web-replay-20261122.jpg" alt="11월 22일 폰 3대 실행을 다시 보는 웹 재생기 화면" width="640">
 
@@ -41,13 +41,13 @@ SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1
 | 자동 정지 | 프레임 간격 0.2초 초과 시 추정 초기화, 0.5초 무전송 시 정지 | run 7 기록과 컨트롤러 결과 |
 | 마지막 실행 길이 | 컨트롤러가 168.3초 동안 프레임을 받았다 | [EVIDENCE.md 4절](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/EVIDENCE.md#4-real-robot-demonstration) |
 
-공개 재생기에서 보이는 동작은 기록 재생이다. 팀이 실물에서 확인한 동작은 11월 21일 한 팔 시연과 11월 22일 폰 3대 실행(7회)이며, 갠트리에 매단 상태의 상체 추종이다. 12월 22일 발표장 실물 시연 여부는 총괄이 정하며, 정해지면 16장 뒤에 넣는다. 논문 그림 2(현장 사진, 얼굴 흐림)는 [원본 저장소](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/figures/fig2_real_g1.jpg)에 링크만 두고, 발표 13장에는 같은 날 찍은 흐림 처리 현장 사진을 쓴다.
+공개 재생기에서 보이는 동작은 기록 재생이다. 팀이 실물에서 확인한 동작은 11월 21일 한 팔 시연과 11월 22일 폰 3대 실행(7회)이며, 갠트리에 매단 상태의 상체 추종이다. 12월 22일 발표장 실물 시연 여부는 총괄이 정하며, 정해지면 18장 뒤에 넣는다. 논문 그림 2(현장 사진, 얼굴 흐림)는 [원본 저장소](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/figures/fig2_real_g1.jpg)에 링크만 두고, 발표 15장에는 같은 날 찍은 흐림 처리 현장 사진을 쓴다.
 
 <img src="assets/teleop-system-20261125.png" alt="폰 입력에서 G1 컨트롤러까지의 실시간 파이프라인 그림" width="560">
 
 *논문 그림 1. 폰 IMU 수신부터 시간 동기화, IMUCoCo 자세 추정, 팔 방향 IK, SONIC 컨트롤러까지. 설정값만 담은 손 그림이다.*
 
-## 15장 · KRoC 2027
+## 17장 · KRoC 2027
 
 <img src="assets/kroc2027-paper-p1-20261125.png" alt="KRoC 2027 투고 원고 첫 쪽" width="420">
 
@@ -55,12 +55,12 @@ SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1
 
 상태는 **투고**다. 공개 저장소의 [논문 안내](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/paper/README.md)에 11월 25일 판본을 투고용으로 저자에게 보냈다고 적혀 있다. 채택·발표 여부는 아직 확인하지 않았다.
 
-## 16장 · 연구 트랙
+## 18장 · 연구 트랙
 
 | 날짜 | 장면 | 근거 |
 | --- | --- | --- |
 | 10월 23일 | 휴머노이드 AI 센터 행사에서 G1 전신 모션 실물 시연 | [동아리 로드맵](https://www.snu-shape.com/roadmap) |
-| 11월 22일 · 25일 | 스마트폰 원격조작 실물 실행, KRoC 2027 투고 | 13·15장 |
+| 11월 22일 · 25일 | 스마트폰 원격조작 실물 실행, KRoC 2027 투고 | 15·17장 |
 | 12월 1일 | G1 중간발표: SONIC·BeyondMimic·SuperMimic 세 정책을 한 실행기에 붙였고, SuperMimic 전체 전환 시험 9개를 통과했다 | 아래 그림 |
 | 겨울방학 | SuperMimic 재현과 집중 실험 | 중간발표 계획 |
 
