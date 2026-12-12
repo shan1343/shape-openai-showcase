@@ -41,7 +41,7 @@ SuperMimic과 SONIC은 원저자 작업이다. 팀이 맡은 부분은 이를 G1
 | 자동 정지 | 프레임 간격 0.2초 초과 시 추정 초기화, 0.5초 무전송 시 정지 | run 7 기록과 컨트롤러 결과 |
 | 마지막 실행 길이 | 컨트롤러가 168.3초 동안 프레임을 받았다 | [EVIDENCE.md 4절](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/EVIDENCE.md#4-real-robot-demonstration) |
 
-공개 재생기에서 보이는 동작은 기록 재생이다. 팀이 실물에서 확인한 동작은 11월 21일 한 팔 시연과 11월 22일 폰 3대 실행(7회)이며, 갠트리에 매단 상태의 상체 추종이다. 12월 22일 발표장 실물 시연 여부는 총괄이 정하며, 정해지면 18장 뒤에 넣는다. 논문 그림 2(현장 사진, 얼굴 흐림)는 [원본 저장소](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/figures/fig2_real_g1.jpg)에 링크만 두고, 발표 15장에는 같은 날 찍은 흐림 처리 현장 사진을 쓴다.
+휴대폰 AR로 팔꿈치를 추정하는 방법은 한 팔 녹화 3건을 사후 재생해 비교한 예비 결과다(고도각 오차 3건 중 2건 감소, 손목 떨림 증가, 로봇에는 아직 안 씀, [원문](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/README.ko.md)). 공개 재생기에서 보이는 동작은 기록 재생이다. 팀이 실물에서 확인한 동작은 11월 21일 한 팔 시연과 11월 22일 폰 3대 실행(7회)이며, 갠트리에 매단 상태의 상체 추종이다. 12월 22일 발표장 실물 시연 여부는 총괄이 정하며, 정해지면 18장 뒤에 넣는다. 논문 그림 2(현장 사진, 얼굴 흐림)는 [원본 저장소](https://github.com/sesepark/smartphone-g1-teleop/blob/c2c770f51b36f4cdc7c6670154961b2e55365657/figures/fig2_real_g1.jpg)에 링크만 두고, 발표 15장에는 같은 날 찍은 흐림 처리 현장 사진을 쓴다.
 
 <img src="assets/teleop-system-20261125.png" alt="폰 입력에서 G1 컨트롤러까지의 실시간 파이프라인 그림" width="560">
 

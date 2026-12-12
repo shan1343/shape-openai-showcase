@@ -176,6 +176,16 @@ def animate(s, steps, effect='fade', dur=450, effects=None):
                 for nm in ('ppt_x', 'ppt_y'):
                     x = etree.SubElement(al, '{%s}attrName' % NS['p']); x.text = nm
                 continue
+            if eff == 'play':
+                c3 = etree.SubElement(p3, '{%s}cTn' % NS['p'], id=str(next(ids)), presetID='1', presetClass='mediacall', presetSubtype='0',
+                                      fill='hold', nodeType='clickEffect' if k == 0 else 'withEffect')
+                sc3 = etree.SubElement(c3, '{%s}stCondLst' % NS['p']); etree.SubElement(sc3, '{%s}cond' % NS['p'], delay='0')
+                cl3 = etree.SubElement(c3, '{%s}childTnLst' % NS['p'])
+                cm = etree.SubElement(cl3, '{%s}cmd' % NS['p'], type='call', cmd='playFrom(0.0)')
+                cbm = etree.SubElement(cm, '{%s}cBhvr' % NS['p'])
+                etree.SubElement(cbm, '{%s}cTn' % NS['p'], id=str(next(ids)), dur='12000', fill='hold')
+                tm = etree.SubElement(cbm, '{%s}tgtEl' % NS['p']); etree.SubElement(tm, '{%s}spTgt' % NS['p'], spid=spid)
+                continue
             pid, sub = {'fade': ('10', '0'), 'wipe': ('22', '8'), 'wipe_r': ('22', '2'), 'wipe_d': ('22', '1'), 'wipe_u': ('22', '4'),
                         'rise': ('42', '0'), 'zoom': ('53', '16')}[eff]
             c3 = etree.SubElement(p3, '{%s}cTn' % NS['p'], id=str(next(ids)), presetID=pid, presetClass='entr',
@@ -215,7 +225,7 @@ def animate(s, steps, effect='fade', dur=450, effects=None):
     seen = set()
     for si, step in enumerate(steps):
         eff = (effects[si] if effects and si < len(effects) and effects[si] else effect)
-        if eff.startswith('move:'): continue
+        if eff.startswith('move:') or eff == 'play': continue
         for shp in step:
             if shp.shape_id in seen: continue
             seen.add(shp.shape_id)
@@ -237,7 +247,7 @@ def animate(s, steps, effect='fade', dur=450, effects=None):
     s._anim_steps = steps
 
 
-def transition(s, kind='fade', morph=False):
+def transition(s, kind='cut', morph=False):
     sld = s._element
     for old in sld.findall('{%s}transition' % NS['p']): sld.remove(old)
     MC = 'http://schemas.openxmlformats.org/markup-compatibility/2006'
@@ -245,6 +255,8 @@ def transition(s, kind='fade', morph=False):
         xml = (f'<mc:AlternateContent xmlns:mc="{MC}"><mc:Choice xmlns:p159="http://schemas.microsoft.com/office/powerpoint/2015/09/main" Requires="p159">'
                f'<p:transition xmlns:p="{NS["p"]}" spd="slow"><p159:morph option="byObject"/></p:transition></mc:Choice>'
                f'<mc:Fallback><p:transition xmlns:p="{NS["p"]}" spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>')
+    elif kind == 'cut':
+        return  # no transition: a plain cut between slides
     else:
         xml = f'<p:transition xmlns:p="{NS["p"]}" spd="med"><p:fade/></p:transition>'
     el = etree.fromstring(xml)
