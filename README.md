@@ -1,16 +1,14 @@
 # SHAPE의 한 학기, Codex와 함께한 네 가지 일
 
-**[22장 발표 보기](https://shan1343.github.io/shape-openai-showcase/talk/)**　·　[오프라인 저장용 HTML](slides/SHAPE.html)　·　[팀 미리보기 영상](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)
+**[편집용 HTML](slides/SHAPE.html)　·　[이번 수정안 22장 보기](slides/contact.jpg)　·　[발표 원고](slides/script.md)**
+
+파일을 내려받아 Chrome이나 Edge에서 연다. **E** 또는 **문구 편집**을 누르면 고칠 글을 고를 수 있다. **수정본 저장**은 별도 HTML을 만들고, **변경점 복사**는 팀에 보낼 수정 목록을 만든다. [기존 공개 발표](https://shan1343.github.io/shape-openai-showcase/talk/)와 [이전 영상](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)은 비교용이다.
 
 [장별 화면과 피드백](slides/review.md)　·　[공통 의견 남기기](https://github.com/shan1343/shape-openai-showcase/pull/30)　·　[내 에이전트로 수정하기](AGENTS.md)
 
-서울대학교 휴머노이드 로봇 동아리 SHAPE가 웹 운영과 교육, 대회, G1 연구에서 Codex와 함께한 일들을 모았습니다. 웹 담당자가 정한 예약 규칙은 코드에, 강사가 고친 설명은 다음 수업에 남았습니다. 아래에서 직접 예약하고, 강의 예제의 숫자를 바꾸고, 휴대폰 세 대로 움직인 G1 기록을 돌려 볼 수 있습니다.
+부원 70명이 공용 장비 14종을 쓰는 서울대학교 휴머노이드 로봇 동아리 SHAPE. 장비가 비어도 승인을 기다리던 예약을 바로 확정할 수 있게 바꿨다. 수업 시간에 강사가 찾은 설명 방식은 다음 조교가 쓰는 Codex 스킬이 됐다. 같은 학기에 대회팀은 마트에서 물건을 다루는 로봇을 준비했고, 연구팀은 휴대폰 세 대로 G1의 상체를 움직였다.
 
-<img src="assets/hero-shape-20261212.jpg" alt="왼쪽부터 경진대회에서 바구니를 옮기는 휴머노이드, 시상대의 SHAPE 팀, 휴대폰 세 대로 G1을 움직이는 학생, 휴대폰 한 대로 G1 팔을 움직이는 장면. 사람 얼굴은 흐림 처리" width="800">
-
-*경진대회 본선(11월 13–14일, 대구 EXCO) · 시상 · 휴대폰으로 G1을 움직인 연구실 실험(11월 21–22일). 얼굴은 흐림 처리했다.*
-
-학부생 8명이 11월 국제로봇콘테스트 휴머노이드 경진대회에서 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다([학부 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492), 11월 25일).
+<img src="slides/cover.jpg" width="800" alt="SHAPE의 웹 운영, 교육, 대회, 연구와 G1 목표 자세 재생">
 
 ### 휴대폰에서 바로
 
@@ -28,10 +26,10 @@
 
 | 영역 | 실제로 작동하는 장면 | 근거와 다시 해 보는 곳 |
 | --- | --- | --- |
-| [웹](web/README.md) | 부원이 빈 시간을 고르면 운영진 승인 없이 바로 확정되고, 서버가 Slack 메시지와 구글 캘린더 등록을 처리한다. 규칙은 웹 담당 학생이 정했고, 11월 외부 팀 일정 연동의 구현과 관리자 · 부원 화면 점검은 Codex가 했다 | [체험판](https://shan1343.github.io/shape-openai-showcase/) · 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py) |
-| [교육](education/README.md) | 강사가 고친 W3 역전파 설명이 수업 제작 스킬로 남아 W4 장표에 다시 쓰였다. 수강생은 같은 예제의 값을 바꿔 계산한다 | [W4 노트북](education/w4-attention.ipynb) · [W3 수정 전후 그림](education/assets/w3-backward-before-after.png) |
-| [대회](competition/README.md) | 293.8/300점, 실물 1위. 학생 여덟 명이 바구니 배송·상품 진열·계산 과제를 준비했다. Codex로 진열 과제의 실행과 채점 기록을 정리했다 | 결정 추적 PR 네 개 · 학부 공지 |
-| [G1 연구](g1/README.md) | 휴대폰 세 대로 실물 G1 상체를 168초 원격조작하고 KRoC 2027에 저자 3명으로 투고했다 | [재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문 · 실험 기록](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) |
+| [웹](web/README.md) | 부원이 빈 시간을 고르면 운영진 승인 없이 바로 확정되고, 서버가 Slack 메시지와 구글 캘린더 등록을 처리한다. 규칙은 웹 담당 학생이 정했고, Codex가 외부 팀 일정 연동을 구현하고 시험했다 | [체험판](https://shan1343.github.io/shape-openai-showcase/) · 공개 코드 [`reservations.py`](https://github.com/sesepark/shape-new-web/blob/1302390cb3e0f9f88a256c205c98af9c209a1071/backend/app/services/reservations.py) |
+| [교육](education/README.md) | MIT 강의를 참고해 교안과 실습 코드를 제작했다. 강사의 설명 방식을 Codex 스킬에 담아 다음 수업에서 다시 썼다 | [W4 노트북](education/w4-attention.ipynb) · [W3 수정 전후 그림](education/assets/w3-backward-before-after.png) |
+| [대회](competition/README.md) | 학생 여덟 명이 Codex와 모의 경기 기록을 정리하고 흩어진 코드를 복구했다. 시뮬레이션과 실물 경기 모두 1위로 종합 우승했다 | 결정 추적 PR 네 개 · 학부 공지 |
+| [G1 연구](g1/README.md) | 휴대폰 세 대로 G1 상체를 움직인 연구를 학부생 세 명이 KRoC 2027에 투고했다. 20장에는 별도 연구인 SuperMimic 춤 시뮬레이션이 담겼다 | [재생기](https://sesepark.github.io/smartphone-g1-teleop/) · [논문 · 실험 기록](https://github.com/sesepark/smartphone-g1-teleop/tree/c2c770f51b36f4cdc7c6670154961b2e55365657) |
 
 <img src="assets/demo-booking-20261212.gif" alt="체험판에서 장비와 시간을 골라 예약하고 마이페이지에서 확인하는 화면 녹화. 가상 데이터" width="560">
 

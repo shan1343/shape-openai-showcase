@@ -87,11 +87,13 @@ async function main(){
       try{const u=new URL(link.href); valid=!!link.raw&&!/^\s*(#?$|javascript:|about:)/i.test(link.raw)&&['https:','http:','file:'].includes(u.protocol); if(u.protocol==='file:'){const {fileURLToPath}=require('node:url');valid=valid&&fs.existsSync(fileURLToPath(u));} if(u.hash&&u.protocol==='file:') valid=valid&&await page.evaluate(hash=>!!document.getElementById(decodeURIComponent(hash.slice(1))),u.hash);}catch(e){reason=e.message;}
       check(`${label}: final href`,valid,{...link,reason});
     }
-    await go(page,16);
+    for(const mediaSlide of [17,20]){
+    await go(page,mediaSlide-1);
     await page.evaluate(()=>document.querySelector('.scene.active video')?.load());
     await page.waitForFunction(()=>{const v=document.querySelector('.scene.active video');return !v||v.readyState>=2||v.error;},{},{timeout:fast?8000:20000}).catch(()=>{});
-    const video=await page.evaluate(()=>Array.from(document.querySelectorAll('.scene.active video')).map(v=>({src:v.currentSrc||v.getAttribute('src'),readyState:v.readyState,width:v.videoWidth,height:v.videoHeight,duration:Number.isFinite(v.duration)?v.duration:null,error:v.error?{code:v.error.code,message:v.error.message}:null})));
-    check(`${label}: scene 17 video loaded`,video.length>0&&video.every(v=>v.readyState>=2&&v.width>0&&v.height>0&&!v.error),video);
+    const video=await page.evaluate(()=>Array.from(document.querySelectorAll('.scene.active video')).map(v=>({src:(v.currentSrc||v.getAttribute('src')||"").slice(0,20),readyState:v.readyState,width:v.videoWidth,height:v.videoHeight,duration:Number.isFinite(v.duration)?v.duration:null,error:v.error?{code:v.error.code,message:v.error.message}:null})));
+    check(`${label}: scene ${mediaSlide} video loaded`,video.length>0&&video.every(v=>v.readyState>=2&&v.width>0&&v.height>0&&!v.error),video);
+    }
     await go(page,0);
     for(const [key,expected] of [['ArrowRight',1],['ArrowLeft',0],['Space',1],['End',21],['Home',0]]){
       await page.keyboard.press(key);await page.waitForTimeout(fast?120:650);await settle(page);await verifyIndex(page,`${label}: key ${key}`,expected);

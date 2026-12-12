@@ -10,7 +10,7 @@ SHAPE 교육팀은 신입 부원이 로봇 팔로 물체를 집는 데 필요한
 
 W2에서 운동학을 다루고, W3에서는 MIT 6.S191 Lecture 1·3을 참고해 신경망과 CNN을 설명했다. W4는 같은 강의의 Lecture 2로 이어 RNN과 Attention을 다뤘다. W5–W6에는 강화학습, W7–W8에는 시연으로 배우는 모방학습을 배치했다. W9 World Model 수업에서는 블록을 바로 들어 올릴 때와 다시 잡고 들 때의 결과를 비교한다. [SHAPE 교육 로드맵](https://www.snu-shape.com/roadmap/education) · [MIT 6.S191](https://introtodeeplearning.com/)
 
-## 9–11장 · 장표와 노트북에서 같은 입력으로 계산하기
+## 9장 · MIT 6.S191을 바탕으로 만든 교안과 실습 노트북
 
 <img src="assets/w4-attention-20261130.png" width="800" alt="W4 PPT 41~42쪽의 가중치와 출력, 41쪽 발표자 메모, 같은 예제의 노트북 실행 결과">
 
@@ -23,7 +23,7 @@ SHAPE 교육팀이 2026년 11월 30일 공개한 W4 비교 그림. 왼쪽은 강
 
 [Colab에서 실행](https://colab.research.google.com/github/shan1343/shape-openai-showcase/blob/ad64c0dad386efdc6a41b0650409bf2f14982062/education/w4-attention.ipynb) · [노트북 사본과 기본 출력](w4-attention.ipynb)
 
-## 8장 · SO-101 교안, 12장 · 준회원의 대회 출전
+## 8·11장 · SO-101과 LeRobot 실습
 
 교육팀 조교는 Codex로 SO-101 강화학습·모방학습 실습 교안을 만들었다. 모방학습 교안은 카메라로 종이컵 집기 시연을 기록하고, 데이터를 확인해 ACT를 학습시키는 과정을 담았다. 교육 담당자는 정회원과 준회원이 마트 환경 기반 휴머노이드 로봇 경진대회에 함께 출전한 사실을 2026년 12월 9일 확인했다. [대회 준비 일정](https://www.snu-shape.com/roadmap/competition) · [웹 담당용 OT 문구](contrib/competition/slide-14-ot.md)
 

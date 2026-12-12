@@ -4,7 +4,7 @@ SHAPE 학부생 8명 팀이 11월 13–14일 대구 EXCO에서 열린 제21회 �
 
 [서울대 기계공학부 수상 공지](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492) · [동아리 대회 로드맵](https://www.snu-shape.com/roadmap/competition)
 
-## 1장 · 우승
+## 14장 · 종합 우승
 
 <img src="assets/award-podium-20261114.jpg" alt="본선 시상대에 선 SHAPE 팀. 얼굴은 흐리게 처리" width="480">
 
@@ -16,7 +16,7 @@ SHAPE 학부생 8명 팀이 11월 13–14일 대구 EXCO에서 열린 제21회 �
 
 *발표 12장의 본선 경기 사진 두 장. 출처는 위 학부 공지이며 사람 얼굴은 흐리게 처리했다(공개 여부는 12월 12일 총괄 확인).*
 
-## 14장 · 대회팀의 코드와 채점 기록
+## 13~14장 · 대회팀의 코드와 채점 기록
 
 <img src="assets/team-pr-weekly-20261211.png" alt="대회 팀 저장소의 주별 PR 생성 수 막대그래프" width="800">
 

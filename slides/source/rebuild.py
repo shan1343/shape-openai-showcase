@@ -20,7 +20,7 @@ for key,font in zip(['REG','BOLD','EXTRA'],fonts):
     css=css.replace('::'+key+'::',font)
 frame=read('frame.html')
 html=frame[:frame.index('<script>const ASSETS=')]+media+frame[frame.index('</script>',frame.index('::MESH::'))+len('</script>'):]
-html=html.replace('/*STYLE*/',css).replace('/*SHOW*/',read('show.js')).replace('/*ENGINE*/',read('engine.js'))
+html=html.replace('/*STYLE*/',css).replace('/*SHOW*/',read('show.js')).replace('/*ENGINE*/',read('engine.js')).replace('/*EDIT*/',read('edit.js'))
 assert '::MESH::' not in html and len(html)>10_000_000
 assets=json.JSONDecoder().raw_decode(media.split('const ASSETS=',1)[1])[0]
 for name in re.findall(r'asset\("([^"]+)"\)',read('show.js')):

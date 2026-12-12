@@ -33,29 +33,44 @@ svg text{font-family:Pr;letter-spacing:-.02em}svg{overflow:visible}svg *{vector-
 #stage .scene:nth-child(14) .hair{height:2px;background:#aab4c3}
 #stage .scene .tourChoose.on {color:var(--blue)}
 
-/* The two curves echo the loops of the SHAPE mark. */
-#stage .scene:is(:first-child,:nth-child(3),:nth-child(12),:nth-child(14),:nth-child(15)){
- --ink:#fff;--blue:#b2e0ff;--soft:#e1edff;--rule:#ffffff59;
- background:radial-gradient(ellipse 78% 115% at 7% -20%,#377bff 0%,#174af3 47%,transparent 48%),
- linear-gradient(122deg,#113dd5 3%,#06248e 96%);
-}
-#stage .scene:is(:first-child,:nth-child(3),:nth-child(12),:nth-child(14),:nth-child(15)) .brand img{filter:grayscale(1) brightness(2.6)}
-#stage .scene:first-child{background:radial-gradient(ellipse 52% 111% at 48% -21%,#416fff 0%,#1645ed 51%,transparent 51.25%),linear-gradient(118deg,#0b2383,#133ade 58%,#457aff)}
-#stage .openingMotion{border-radius:47% 0 0 0;background:#f8fafc}
-#stage .opening .abs:last-of-type{color:#41506e}
-#stage .scene:nth-child(3){background:radial-gradient(circle at 50% 56%,#245cf8 0%,#1241de 45%,#0b2aab 100%)}
-#stage .scene:nth-child(3)::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff1 1px,transparent 1px),linear-gradient(#fff1 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(100deg,#0009,transparent 46%,#0009);pointer-events:none}
-#stage .scene:is(:nth-child(2),:nth-child(8),:nth-child(13),:nth-child(16)){background:linear-gradient(125deg,#fff 0% 69%,#e5eeff 69.08% 89%,#cddfff 89.1%)}
-#stage .scene:is(:nth-child(4),:nth-child(9),:nth-child(17)){background:radial-gradient(ellipse 69% 140% at 100% 108%,#cfdeff,#e9f1ff 65%,#fff 65.12%)}
-#stage .scene:is(:nth-child(6),:nth-child(11),:nth-child(20)){background:linear-gradient(115deg,#f5f9ff 8%,#e4eeff 64%,#c8ddff 100%)}
-#stage .scene:nth-child(7){background:linear-gradient(90deg,#e9f1ff 0 52%,#fff 52%)}
-#stage .scene:nth-child(14){background:radial-gradient(ellipse at 91% 120%,#397fff,#144dff 46%,#102caa 90%)}
-#stage .scene:nth-child(14) .hair{background:#c5e4ff80}
-#stage .scene:nth-child(14) .giant{color:#fff}
-#stage .scene:nth-child(15){background:linear-gradient(150deg,#1039da,#0b2066 78%)}
-#stage .scene:nth-child(22){background:linear-gradient(180deg,#fff 0%,#e7f0ff 78%,#ccddff)}
-
 html:fullscreen #tools,html:fullscreen .rail{display:none!important}
 html:fullscreen #stage{cursor:none}
 html:fullscreen #stage :is(button,a,canvas){cursor:pointer}
 @media (display-mode:fullscreen){#tools,.rail{display:none!important}}
+
+/* Quiet backgrounds keep SHAPE blue on the navigation, data and diagrams. */
+#stage .scene:is(:nth-child(3),:nth-child(6),:nth-child(9),:nth-child(14),:nth-child(20)){background:#f2f5f9}
+#stage .scene .brand em.chapter {display:flex;align-items:center;gap:15px;font-size:36px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.1;border-left:2px solid #cad2df;padding-left:24px;margin-left:13px}
+#stage .brand em.chapter strong{font:800 43px/1 Pr;color:var(--blue);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#stage .scene .brand:has(.chapter){top:38px}
+#stage .scene .brand:has(.chapter) img{width:40px;height:40px}
+#stage .paperPage {box-shadow:0 9px 42px #1a335324,0 0 0 1px #0e356420;background:white}
+#stage .danceFrame video{object-fit:cover;width:100%;height:100%}
+#stage .scene:nth-child(14) .num{letter-spacing:-.07em}
+#stage .scene:nth-child(15) .serial{display:none}
+#stage .scene:nth-child(14) .hair{background:#b5c6dc}
+#stage .scene:nth-child(14) .num::after{display:none}
+#stage .scene:nth-child(7) .confirmPicture img{width:100%}
+/* Paper and chapter accents */
+#stage .scene:not(:first-child):not(:last-child){background-color:#fff}
+#stage .scene:is(:nth-child(2),:nth-child(6),:nth-child(9),:nth-child(13),:nth-child(16),:nth-child(19),:nth-child(21)){background:linear-gradient(111deg,#fff 25%,#f3f6fc 88%)}
+#stage .scene:is(:nth-child(3),:nth-child(10),:nth-child(11),:nth-child(20)){background:radial-gradient(ellipse at 96% 0%,#e0ebff,transparent 52%),linear-gradient(135deg,#fff,#f4f7fd)}
+#stage .scene:is(:nth-child(4),:nth-child(8),:nth-child(12),:nth-child(15))::before{content:"";position:absolute;inset:0;background:linear-gradient(122deg,#fff 0% 56%,#edf3ff 56.1% 80%,#dbe7fb 80.1%);pointer-events:none}
+#stage .scene:is(:nth-child(7),:nth-child(17)){background:linear-gradient(to right,#eef4ff 0 44%,white 44%)}
+#stage .scene:nth-child(14){background:linear-gradient(126deg,#fff 18%,#e0ebff)}
+#stage .scene:nth-child(11)::before{content:"";position:absolute;left:78px;right:78px;top:407px;height:3px;background:linear-gradient(to right,#1a4cf4,#bfd2ff)}
+#stage .scene:nth-child(19) .paperPage {box-shadow:0 10px 50px #344a7540}
+body.editing #tools,body.editing #rotate,#editDrawer[hidden]{display:none}
+#editDrawer{position:fixed;inset:auto 0 0;z-index:60;background:#fff;color:#101b35;border-top:1px solid #bdcee3;padding:10px max(14px,calc((100% - 950px)/2)) max(10px,env(safe-area-inset-bottom));font:500 15px Pr,sans-serif;box-shadow:0 -6px 25px #24385e13}
+#editDrawer .editRow{display:flex;align-items:center;gap:8px}
+#editDrawer button,#editDrawer select,#editInput{border:1px solid #c4ccda;border-radius:6px;background:white;color:#192644;padding:7px 11px;font:600 15px Pr,sans-serif;min-width:0}
+#editDrawer button{cursor:pointer;white-space:nowrap}
+#editDrawer select,#editInfo{flex:1}
+#editDrawer #editSave{background:#154ae2;color:white;border-color:#154ae2}
+#editDrawer #editInput{width:100%;display:block;margin:7px 0;font-size:18px;color:#172537;padding:8px 10px;user-select:text;box-sizing:border-box}
+#editDrawer :focus-visible{outline:2px solid #2352e7}
+body.editing #stage .brand,body.editing #stage [data-part]{pointer-events:auto;cursor:text}
+body.editing #stage [data-part]:hover,body.editing #stage .editingText{outline:2px dashed #1651ef;outline-offset:3px;background:#dbe7ffb0;color:#0c318b}
+body.editing #stage .editingText:empty::before{content:"빈 문구";opacity:.6}
+body.editing #stage :is(canvas,video){pointer-events:none}
+@media(max-width:650px){#editDrawer{padding:6px 7px max(7px,env(safe-area-inset-bottom))}#editDrawer button,#editDrawer select{font-size:13px;padding:6px 7px}#editDrawer .editRow{gap:4px}#editInfo,#editPage{font-size:12px}#tools button{padding:9px 7px;font-size:13px}}
