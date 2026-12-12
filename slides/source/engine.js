@@ -1,20 +1,20 @@
 'use strict';
 const $=id=>document.getElementById(id),scenes=[...stage.children],sheet=$('sheet'),video=$('record'),robot=$('robot'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let tourLock=false,idx=-1,task=0,photoFrame,lock=false,started=0,autoQ=true,angle=0,lastSec=0,flying=[],paths=[],uiTimer,pane='',spin,drag,poseData,unavailable=false;
+let coverFailed=false,tourLock=false,idx=-1,task=0,photoFrame,lock=false,started=0,autoQ=true,angle=0,lastSec=0,flying=[],paths=[],uiTimer,pane='',spin,drag,poseData,unavailable=false;
 const parsePose=(async()=>{try{
  const b=Uint8Array.from(atob(BIN),x=>x.charCodeAt(0));
  const s=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'));
  poseData=new Int16Array(await new Response(s).arrayBuffer());
  if(poseData.length!==META.series.t.length*282)throw Error('pose data');
  }catch{unavailable=true;}})();
-function drawRobot(t){
+function drawRobot(t,robot=$('robot')){
  const sec=35+t,ts=META.series.t;
  let lo=0,hi=ts.length-1;
  while(lo<hi){let m=(lo+hi)>>1;if(ts[m]<sec)lo=m+1;else hi=m}
  let b=lo*282+72;const decode=(length,scale)=>Array.from({length:30},(_,j)=>Array.from(poseData.subarray(b+j*length,b+(j+1)*length),q=>q/scale));
  const pos=decode(3,1000);b+=90;const quat=decode(4,32767);
  window.drawG1Mesh(robot,{robot:{body_pos_w:pos,body_quat_w:quat,root_pos:pos[0]}},META.robot,angle+.5*Math.sin(.54*t-.5),.115,robot.getBoundingClientRect().height*.583,true);
- if(!robot.dataset.geometry)unavailable=true;
+ if(!robot.dataset.geometry)throw Error("3D unavailable");
 }
 function renderPose(t){
  if(!poseData&&!unavailable)return;
@@ -47,9 +47,20 @@ function paint(t){
  if(k==='grow')s.transform='scaleX('+a+')';
  }
  for(const [p,d,l] of paths){p.style.strokeDasharray='1';p.style.strokeDashoffset=1-unit((t-d)/l)}
- if(idx===0){const u=unit((t-.16)/1.43);let l=stage.querySelector('.heroLine');l.style.transform='translateX('+(-77+160*u)+'%)';l.style.opacity=Math.sin(Math.PI*u)*.71}
- if(idx===4&&!tourLock){const v=Math.max(0,t-.44)/1.84,s=Math.min(5,Math.floor(v));switchView(s,s===0?1:ease((v-s)*3.7))}
- if(idx===2){scenes[2].querySelectorAll('[data-flow]').forEach((el,i)=>{const a=unit((t-.72-i*1.34)/.87);el.setAttribute('cx',275+726*i+a*318);el.style.opacity=Math.sin(a*Math.PI)})}
+ if(idx===0&&poseData&&!coverFailed){
+  const canvas=$('openingRobot');
+  try{drawRobot(Math.min(11.99,t%12),canvas);$('openingStill').hidden=true}
+  catch{coverFailed=true;canvas.hidden=true;$('openingStill').hidden=false}
+ }
+ if(idx===4&&!tourLock){const v=Math.max(0,t-.44)/4.2,s=Math.min(5,Math.floor(v));switchView(s,s===0?1:ease((v-s)*5.25))}
+ if(idx===2){
+  const phase=t;
+  for(const p of scenes[2].querySelectorAll('.relayArc,.relayTip')){
+   const a=unit((phase-Number(p.dataset.start))/2.03),v=a*a*(3-2*a);
+   if(p.classList.contains('relayArc')){p.style.strokeDasharray='1';p.style.strokeDashoffset=1-v;p.style.opacity=String(unit(a*14))}
+   else p.style.opacity=String(unit((a-.82)/.18))
+  }
+ }
  if(idx===6){const z=ease((t-.74)/1.58);$('confirmZoom').style.transform='scale('+(1+2.14*z)+') translateY('+(z*17.4)+'%)';}
  if(idx===10&&autoQ)qmap(1+ease((t-(lock?2.7:7.5))/1.21));
  if(idx===17)renderPose(Math.min(t,11.99));
@@ -62,14 +73,14 @@ async function seek(t){
  let v=Math.min(t,video.duration-.06);
  if(Math.abs(video.currentTime-v)>.001||video.seeking)await new Promise(resolve=>{video.addEventListener('seeked',resolve,{once:true});video.currentTime=v});
  }
- if(idx===17)await parsePose;
+ if(idx===17||idx===0)await parsePose;
  paint(t);
 }
 function play(clock){
  if(lock)return;let t=(clock-started)/1000;if(t<0)t=0;
- if(idx===17&&t>12)t=t%12;
+ if((idx===17||idx===0)&&t>12)t=t%12;
  paint(t);
- if(t<(idx===4?10.7:idx===10?9.2:6.25)||idx===17)task=requestAnimationFrame(play);
+ if(t<(idx===4?23.1:idx===10?9.2:idx===2?11.2:6.25)||idx===17||idx===0)task=requestAnimationFrame(play);
 }
 function go(i,instant=false){
  i=Math.min(21,Math.max(0,i|0));cancelAnimationFrame(task);
@@ -79,8 +90,9 @@ function go(i,instant=false){
  flying=[...scenes[i].querySelectorAll('[data-fx]')].map(el=>[el,+el.dataset.t,el.dataset.fx]);
  paths=[...scenes[i].querySelectorAll('[data-line]')].map(el=>[el,+el.dataset.line,+el.dataset.duration]);
  if(i===16){video.currentTime=lock?9.7:0;if(!lock)video.play().catch(()=>{})}
+ if(i===0)parsePose.then(()=>{if(idx===0)paint(lastSec)});
  if(i===17)parsePose.then(()=>{if(idx===17)renderPose(lastSec)});
- started=performance.now();paint(lock?(i===4?6.6:9.7):0);if(!lock)task=requestAnimationFrame(play);
+ started=performance.now();paint(lock?(i===4?23.1:i===2?11.6:9.7):0);if(!lock)task=requestAnimationFrame(play);
  if(pane==='notes'||pane==='index')panel(pane);
 }
 function size(){
