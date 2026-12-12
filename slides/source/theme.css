@@ -53,12 +53,11 @@ html:fullscreen #stage :is(button,a,canvas){cursor:pointer}
 #stage .scene:nth-child(7) .confirmPicture img{width:100%}
 /* Paper and chapter accents */
 #stage .scene:not(:first-child):not(:last-child){background-color:#fff}
-#stage .scene:is(:nth-child(2),:nth-child(6),:nth-child(9),:nth-child(13),:nth-child(16),:nth-child(19),:nth-child(21)){background:linear-gradient(111deg,#fff 25%,#f3f6fc 88%)}
+#stage .scene:is(:nth-child(2),:nth-child(6),:nth-child(9),:nth-child(13),:nth-child(16),:nth-child(19)){background:linear-gradient(111deg,#fff 25%,#f3f6fc 88%)}
 #stage .scene:is(:nth-child(3),:nth-child(10),:nth-child(11),:nth-child(20)){background:radial-gradient(ellipse at 96% 0%,#e0ebff,transparent 52%),linear-gradient(135deg,#fff,#f4f7fd)}
 #stage .scene:is(:nth-child(4),:nth-child(8),:nth-child(12),:nth-child(15))::before{content:"";position:absolute;inset:0;background:linear-gradient(122deg,#fff 0% 56%,#edf3ff 56.1% 80%,#dbe7fb 80.1%);pointer-events:none}
 #stage .scene:is(:nth-child(7),:nth-child(17)){background:linear-gradient(to right,#eef4ff 0 44%,white 44%)}
 #stage .scene:nth-child(14){background:linear-gradient(126deg,#fff 18%,#e0ebff)}
-#stage .scene:nth-child(11)::before{content:"";position:absolute;left:78px;right:78px;top:407px;height:3px;background:linear-gradient(to right,#1a4cf4,#bfd2ff)}
 #stage .scene:nth-child(19) .paperPage {box-shadow:0 10px 50px #344a7540}
 body.editing #tools,body.editing #rotate,#editDrawer[hidden]{display:none}
 #editDrawer{position:fixed;inset:auto 0 0;z-index:60;background:#fff;color:#101b35;border-top:1px solid #bdcee3;padding:10px max(14px,calc((100% - 950px)/2)) max(10px,env(safe-area-inset-bottom));font:500 15px Pr,sans-serif;box-shadow:0 -6px 25px #24385e13}
@@ -74,3 +73,6 @@ body.editing #stage [data-part]:hover,body.editing #stage .editingText{outline:2
 body.editing #stage .editingText:empty::before{content:"빈 문구";opacity:.6}
 body.editing #stage :is(canvas,video){pointer-events:none}
 @media(max-width:650px){#editDrawer{padding:6px 7px max(7px,env(safe-area-inset-bottom))}#editDrawer button,#editDrawer select{font-size:13px;padding:6px 7px}#editDrawer .editRow{gap:4px}#editInfo,#editPage{font-size:12px}#tools button{padding:9px 7px;font-size:13px}}
+
+#stage .brand em:empty{display:none}
+#stage .pair17 video{object-fit:contain}

@@ -1,6 +1,6 @@
 /* Deterministic offline deck -> per-scene silent H.264 MP4.
- * node export.cjs --scenes 1-22 --duration 12 --jobs 1
- * --durations 12,15,... (22 numbers), or --durations timings.json (array or {"1":12,...})
+ * node export.cjs --scenes 1-21 --duration 12 --jobs 1
+ * --durations 12,15,... (21 numbers), or --durations timings.json (array or {"1":12,...})
  * --motion 2.4 overrides all capture windows for a quick trial; --fps defaults to 24.
  * --file SHAPE.html --out build/video --ffmpeg path/to/ffmpeg.exe --crf 22 --preset fast
  * No audio/subtitles. Use --jobs 2 at most. Never runs qa or changes HTML.
@@ -21,20 +21,20 @@ const defaultDuration=Number(opt('--duration',12));
 const finitePositive=n=>Number.isFinite(n)&&n>0;
 if(!Number.isInteger(fps)||fps<1||fps>60||![1,2].includes(jobs)||!finitePositive(defaultDuration))throw Error('Use fps 1–60, jobs 1 or 2, and positive duration.');
 const selected=new Set();
-for(const range of opt('--scenes','1-22').split(',')){
+for(const range of opt('--scenes','1-21').split(',')){
   const match=range.match(/^(\d+)(?:-(\d+))?$/);if(!match)throw Error('Invalid scene range: '+range);
-  const a=Number(match[1]),b=Number(match[2]||match[1]);if(a<1||b>22||b<a)throw Error('Scene range must be 1–22.');
+  const a=Number(match[1]),b=Number(match[2]||match[1]);if(a<1||b>21||b<a)throw Error('Scene range must be 1–21.');
   for(let n=a;n<=b;n++)selected.add(n);
 }
-const durations=Array(22).fill(defaultDuration);
+const durations=Array(21).fill(defaultDuration);
 if(opt('--durations')){
   const raw=opt('--durations');
   const data=fs.existsSync(raw)?JSON.parse(fs.readFileSync(raw,'utf8')):raw.split(',').map(Number);
-  if(Array.isArray(data)){if(data.length!==22)throw Error('Duration array must have 22 entries.');data.forEach((n,i)=>durations[i]=Number(n));}
-  else for(const [key,value] of Object.entries(data)){if(!/^\d+$/.test(key)||Number(key)<1||Number(key)>22)throw Error('Duration keys must be scene numbers 1–22.');durations[Number(key)-1]=Number(value);}
+  if(Array.isArray(data)){if(data.length!==21)throw Error('Duration array must have 21 entries.');data.forEach((n,i)=>durations[i]=Number(n));}
+  else for(const [key,value] of Object.entries(data)){if(!/^\d+$/.test(key)||Number(key)<1||Number(key)>21)throw Error('Duration keys must be scene numbers 1–21.');durations[Number(key)-1]=Number(value);}
 }
 if(!durations.every(finitePositive))throw Error('All durations must be positive seconds.');
-const motionFor=n=>Number(opt('--motion',n===1?12:n===3?12.8:n===5?23.1:[1,4,6,7,9,12,13,14,16,19,21].includes(n)?6:n===10?6:n===11?7:[17,18].includes(n)?12:n===20?33.04:2.4));
+const motionFor=n=>Number(opt('--motion',n===1?12:n===3?12.8:n===5?20.1:[1,4,6,7,9,12,13,14,16,19,21].includes(n)?6:n===10?6:n===11?7:n===17?30:n===18?12:n===20?33.04:2.4));
 for(const n of selected)if(!finitePositive(motionFor(n)))throw Error('Motion windows must be positive.');
 const summary={input,startedAt:new Date().toISOString(),width:1920,height:1080,fps,jobs,scenes:[],errors:[],networkBlocked:[],limits:['Silent video only; narration/subtitles must be added later.','Static tail duplicates the last captured frame.','Requires deck.seek(seconds) to await media seeking and settle all motion.','Visual quality and full playback still need review.']};
 let cursor=0;

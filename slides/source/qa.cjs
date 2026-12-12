@@ -52,9 +52,9 @@ async function main(){
     await page.waitForFunction(()=>window.deck&&typeof window.deck.go==='function',{},{timeout:10000});
     await settle(page);
     const contract=await page.evaluate(()=>{const s=document.querySelector('#stage');return {count:document.querySelectorAll('.scene').length,width:s?.offsetWidth,height:s?.offsetHeight,hasIndex:typeof window.deck.index==='number'};});
-    check(`${label}: contract`,contract.count===22&&contract.width===1600&&contract.height===900&&contract.hasIndex,contract);
+    check(`${label}: contract`,contract.count===21&&contract.width===1600&&contract.height===900&&contract.hasIndex,contract);
     const vp={viewport,scenes:[]};report.viewports.push(vp);
-    for(let i=0;i<22;i++){
+    for(let i=0;i<21;i++){
       await go(page,i);
       await verifyIndex(page,`${label}: scene ${i+1} active`,i);
       // Load/decode only current-scene images; hidden lazy images are checked when visited.
@@ -79,9 +79,9 @@ async function main(){
         await page.screenshot({path:path.join(output,name),animations:'disabled'});
       }
     }
-    await go(page,21);
+    await go(page,20);
     const links=await page.evaluate(()=>Array.from(document.querySelector('.scene.active')?.querySelectorAll('a')||[]).map(a=>({text:a.textContent.trim(),raw:a.getAttribute('href'),href:a.href})));
-    check(`${label}: final link exists`,links.length>0,links);
+    check(`${label}: final link exists`,links.length===3,links);
     for(const link of links){
       let valid=false,reason='';
       try{const u=new URL(link.href); valid=!!link.raw&&!/^\s*(#?$|javascript:|about:)/i.test(link.raw)&&['https:','http:','file:'].includes(u.protocol); if(u.protocol==='file:'){const {fileURLToPath}=require('node:url');valid=valid&&fs.existsSync(fileURLToPath(u));} if(u.hash&&u.protocol==='file:') valid=valid&&await page.evaluate(hash=>!!document.getElementById(decodeURIComponent(hash.slice(1))),u.hash);}catch(e){reason=e.message;}
@@ -95,7 +95,7 @@ async function main(){
     check(`${label}: scene ${mediaSlide} video loaded`,video.length>0&&video.every(v=>v.readyState>=2&&v.width>0&&v.height>0&&!v.error),video);
     }
     await go(page,0);
-    for(const [key,expected] of [['ArrowRight',1],['ArrowLeft',0],['Space',1],['End',21],['Home',0]]){
+    for(const [key,expected] of [['ArrowRight',1],['ArrowLeft',0],['Space',1],['End',20],['Home',0]]){
       await page.keyboard.press(key);await page.waitForTimeout(fast?120:650);await settle(page);await verifyIndex(page,`${label}: key ${key}`,expected);
     }
     await go(page,5);await page.keyboard.press('r');await settle(page);await verifyIndex(page,`${label}: R replay preserves scene`,5);

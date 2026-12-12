@@ -15,7 +15,8 @@ scenes.forEach((page,i)=>{
    if(!node.data.trim()||node.parentElement.closest('small')?.closest('.num'))continue;
    const id=(i+1)+'-'+ (++j), original=node.data;
    const wrap=document.createElement('shape-copy');wrap.dataset.part=id;
-   wrap.textContent=typeof data[id]==='string'?data[id]:original;
+   // An intentionally blank edited field still needs a text node for the walker.
+   wrap.append(document.createTextNode(typeof data[id]==='string'?data[id]:original));
    node.replaceWith(wrap);node=wrap.firstChild;walker.currentNode=node;
    fields.set(id,{wrap,original,slide:i});onSlide[i].push(id);
   }

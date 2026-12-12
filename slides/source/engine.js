@@ -45,7 +45,7 @@ function paint(t){
   try{drawRobot(Math.min(11.99,t%12),canvas);$('openingStill').hidden=true}
   catch{coverFailed=true;canvas.hidden=true;$('openingStill').hidden=false}
  }
- if(idx===4&&!tourLock){const v=Math.max(0,t-.44)/4.2,s=Math.min(5,Math.floor(v));switchView(s,s===0?1:ease((v-s)*5.25))}
+ if(idx===4&&!tourLock){const v=Math.max(0,t-.44)/3.6,s=Math.min(5,Math.floor(v));switchView(s,s===0?1:ease((v-s)*5.25))}
  if(idx===2){
   const phase=t;
   for(const p of scenes[2].querySelectorAll('.relayArc,.relayTip')){
@@ -73,19 +73,19 @@ function play(clock){
  if(lock)return;let t=(clock-started)/1000;if(t<0)t=0;
  if((idx===17||idx===0)&&t>12)t=t%12;
  paint(t);
- if(t<(idx===4?23.1:idx===10?9.2:idx===2?11.2:6.25)||idx===17||idx===0)task=requestAnimationFrame(play);
+ if(t<(idx===4?20.1:idx===10?9.2:idx===2?11.2:6.25)||idx===17||idx===0)task=requestAnimationFrame(play);
 }
 function go(i,instant=false){
- i=Math.min(21,Math.max(0,i|0));cancelAnimationFrame(task);
+ i=Math.min(scenes.length-1,Math.max(0,i|0));cancelAnimationFrame(task);
  video.pause();dance.pause();scenes.forEach((s,n)=>s.classList.toggle('active',i===n));
  idx=i;tourLock=false;angle=0;lock=instant||reduced.matches;
- $('count').textContent=pad(i+1)+' / 22';
+ $('count').textContent=pad(i+1)+' / '+scenes.length;
  flying=[...scenes[i].querySelectorAll('[data-fx]')].map(el=>[el,+el.dataset.t,el.dataset.fx]);
  paths=[...scenes[i].querySelectorAll('[data-line]')].map(el=>[el,+el.dataset.line,+el.dataset.duration]);
  if(i===16||i===19){const media=i===19?dance:video;media.currentTime=lock?9.7:0;if(!lock)media.play().catch(()=>{})}
  if(i===0)parsePose.then(()=>{if(idx===0)paint(lastSec)});
  if(i===17)parsePose.then(()=>{if(idx===17)renderPose(lastSec)});
- started=performance.now();paint(lock?(i===4?23.1:i===2?11.6:9.7):0);if(!lock)task=requestAnimationFrame(play);
+ started=performance.now();paint(lock?(i===4?20.1:i===2?11.6:9.7):0);if(!lock)task=requestAnimationFrame(play);
  if(pane==='notes'||pane==='index')panel(pane);
 }
 function size(){
@@ -104,7 +104,7 @@ function panel(type){
  pane=type;sheet.hidden=!type;document.body.classList.toggle('panel',!!type);if(!type)return;
  let n=NOTES[idx],out='<button id="x" aria-label="닫기">×</button>';
  if(type==='index')out+='<h2>SHAPE의 한 학기</h2>'+NOTES.map((k,i)=>'<button data-page="'+i+'" class="'+(i===idx?'sel':'')+'">'+pad(i+1)+'　'+k.title+'</button>').join('');
- if(type==='notes')out+='<h3>'+pad(idx+1)+' / 22 · '+n.seconds+'초 배정</h3><h2>'+n.title+'</h2><p>'+n.script+'</p><h3>발표할 때</h3><p>'+n.cue+'</p><h3>확인 자료</h3><p>'+n.source+'</p>';
+ if(type==='notes')out+='<h3>'+pad(idx+1)+' / '+scenes.length+' · '+n.seconds+'초 배정</h3><h2>'+n.title+'</h2><p>'+n.script+'</p><h3>발표할 때</h3><p>'+n.cue+'</p><h3>확인 자료</h3><p>'+n.source+'</p>';
  if(type==='help')out+='<h2>발표 조작</h2><a id="saveFile" download="SHAPE.html">발표 파일 저장</a><p>← → 또는 스페이스로 한 장씩 이동합니다. 화면 왼쪽을 누르면 이전 장으로 돌아갑니다.</p><p>F 전체화면　R 다시 재생<br>N 발표 원고　M 목차　E 문구 편집　Esc 닫기<br>Home 처음　End 마지막</p><p>5장은 목록을 눌러 웹 화면을 고릅니다. 11장은 모방학습 실습 순서입니다. 20장은 두 동작을 나란히 반복 재생합니다. 18장은 로봇을 좌우로 돌릴 수 있습니다. 마지막 QR은 클릭해도 열립니다.</p><p>원고를 열면 이 화면을 보는 사람에게도 보입니다.</p><h3>제작 자료와 이용 조건</h3><p>SHAPE · 서울대학교 휴머노이드 로봇 동아리<br>실험 기록과 3D 재생 코드는 <a href="https://github.com/sesepark/smartphone-g1-teleop" target="_blank" rel="noopener">연구팀 저장소</a>를 사용했습니다.</p><details><summary>라이선스 원문</summary><pre id="licenses"></pre></details>';
  sheet.innerHTML=out;sheet.scrollTop=0;$('x').onclick=()=>panel('');
  if($('licenses')){$('licenses').textContent=LICENSES;$('saveFile').href=location.href.split('#')[0];}
@@ -117,7 +117,7 @@ addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  const k=e.key.toLowerCase();
  if(k==='escape')panel('');else if(k==='f')fs();else if(k==='r')go(idx);else if(k==='n')toggle('notes');else if(k==='m')toggle('index');else if(k==='?')toggle('help');
- else if(k==='home')go(0);else if(k==='end')go(21);
+ else if(k==='home')go(0);else if(k==='end')go(scenes.length-1);
  else if(['arrowright','arrowdown',' ','pagedown'].includes(k))go(idx+1);
  else if(['arrowleft','arrowup','pageup','backspace'].includes(k))go(idx-1);else return;
  e.preventDefault()
