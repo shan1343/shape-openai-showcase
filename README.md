@@ -2,6 +2,8 @@
 
 **[22장 발표 보기](https://shan1343.github.io/shape-openai-showcase/talk/)**　·　[오프라인 저장용 HTML](slides/SHAPE.html)　·　[팀 미리보기 영상](https://shan1343.github.io/shape-openai-showcase/talk/preview.mp4)
 
+[장별 화면과 피드백](slides/review.md)　·　[공통 의견 남기기](https://github.com/shan1343/shape-openai-showcase/pull/30)　·　[내 에이전트로 수정하기](AGENTS.md)
+
 서울대학교 휴머노이드 로봇 동아리 SHAPE가 웹 운영과 교육, 대회, G1 연구에서 Codex와 함께한 일들을 모았습니다. 웹 담당자가 정한 예약 규칙은 코드에, 강사가 고친 설명은 다음 수업에 남았습니다. 아래에서 직접 예약하고, 강의 예제의 숫자를 바꾸고, 휴대폰 세 대로 움직인 G1 기록을 돌려 볼 수 있습니다.
 
 <img src="assets/hero-shape-20261212.jpg" alt="왼쪽부터 경진대회에서 바구니를 옮기는 휴머노이드, 시상대의 SHAPE 팀, 휴대폰 세 대로 G1을 움직이는 학생, 휴대폰 한 대로 G1 팔을 움직이는 장면. 사람 얼굴은 흐림 처리" width="800">
