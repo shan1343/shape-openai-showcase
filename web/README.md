@@ -14,7 +14,7 @@ SHAPE 동아리 웹은 소식·로드맵·장비 예약을 한곳에 모은 사�
 
 ## 7장 · 예약이 확정되는 장면
 
-<img src="../docs/evidence/equipment-reserve-20261201.png" alt="12월 1일 비로그인으로 연 AI Worker 예약 양식" width="800">
+<img src="assets/equipment-reserve-20261201.png" alt="12월 1일 비로그인으로 연 AI Worker 예약 양식" width="800">
 
 *12월 1일 비로그인으로 연 운영 사이트 AI Worker 예약 양식. 맨 위에 "운영진 승인 없이 선착순으로 바로 확정됩니다" 안내가 있다.*
 
