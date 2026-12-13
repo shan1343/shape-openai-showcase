@@ -1,6 +1,6 @@
-# SHAPE의 한 학기, Codex와 함께한 네 가지 일
+# SHAPE의 한 학기 · 동아리 운영을 Codex와 함께
 
-**[발표 보기](https://shan1343.github.io/shape-openai-showcase/talk/)**　·　[웹 체험판](https://shan1343.github.io/shape-openai-showcase/)　·　[SHAPE 공식 사이트](https://www.snu-shape.com/)　·　[G1 연구 · 3D 재생](https://sesepark.github.io/smartphone-g1-teleop/)
+**[발표 보기 · 23장](https://shan1343.github.io/shape-openai-showcase/talk/?v=rc4)**　·　[웹 체험판](https://shan1343.github.io/shape-openai-showcase/)　·　[SHAPE 공식 사이트](https://www.snu-shape.com/)　·　[G1 연구 · 3D 재생](https://sesepark.github.io/smartphone-g1-teleop/)
 
 서울대 휴머노이드 로봇 동아리 SHAPE에서 이번 학기 부원 70명이 함께 활동했습니다. 부원들은 Codex와 함께 장비 예약 코드를 고치고, 수업에서 잘 통했던 설명을 다음 강사도 쓸 수 있게 남겼습니다. 로봇이 없어도 아래에서 수업 코드를 바꾸거나 G1의 움직임을 살펴볼 수 있습니다.
 
@@ -13,6 +13,6 @@
 | [대회](competition/README.md) | 모의 경기에서 연습한 상품 진열 동작을 실제 선반 앞에서 조정했습니다. [마트 휴머노이드 챌린지 종합 우승 소식](https://me.snu.ac.kr/%ED%95%99%EB%B6%80%EB%89%B4%EC%8A%A4/document/11326/?mod=document&uid=22492) |
 | [G1 연구](g1/README.md) | [3D 재생기](https://sesepark.github.io/smartphone-g1-teleop/)에서 휴대폰 세 대로 추정한 사람의 자세와 로봇에 보낸 목표 자세를 비교해 보세요. [KRoC 2027 투고 논문 첫 장](g1/assets/kroc2027-paper-p1-20261125.png)도 볼 수 있습니다. |
 
-[오프라인 발표 HTML](https://raw.githubusercontent.com/shan1343/shape-openai-showcase/main/slides/SHAPE.html)　·　[발표 대본](slides/script.md)　·　[전체 슬라이드 미리보기](slides/contact.jpg)
+[오프라인 발표 HTML](https://raw.githubusercontent.com/shan1343/shape-openai-showcase/main/slides/SHAPE.html?v=rc4)　·　발표 화면에서 **N**을 누르면 각 장의 대본이 열립니다.
 
 서울대학교 OpenAI Student Collective · [Final Showcase](https://snu-student-collective.pages.dev/showcase/) · 2026년 12월 22일
