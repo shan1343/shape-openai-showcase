@@ -2,7 +2,7 @@ name: Publish showcase
 on:
   push:
     branches: [main]
-    paths: ['web/mock/**', 'slides/SHAPE.html', 'slides/preview.mp4', '.github/workflows/pages.yml']
+    paths: ['web/mock/**', 'slides/SHAPE.html', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions: {}
 concurrency:
@@ -30,11 +30,10 @@ jobs:
           test -s out/index.html
           test -s out/roadmap/index.html
           grep -Fq '/shape-openai-showcase/_next/' out/index.html
-      - name: Publish the stage deck and the team preview
+      - name: Publish the stage deck
         run: |
           mkdir -p web/mock/out/talk
           cp slides/SHAPE.html web/mock/out/talk/index.html
-          cp slides/preview.mp4 web/mock/out/talk/preview.mp4
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: web/mock/out
@@ -54,7 +53,7 @@ jobs:
         env:
           URL: ${{ steps.publish.outputs.page_url }}
         run: |
-          for path in '' talk/ talk/preview.mp4 roadmap/ equipment/reserve/ mypage/ news/demo-day-preview/; do
+          for path in '' talk/ roadmap/ equipment/reserve/ mypage/ news/demo-day-preview/; do
             for attempt in 1 2 3 4 5 6; do
               code=$(curl -s -o /dev/null -w '%{http_code}' "${URL}${path}")
               [ "$code" = 200 ] && break
